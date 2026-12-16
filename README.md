@@ -1,5 +1,15 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 8 · 17 December 2026
+
+**[Comparing local Toeplitz risks by the geometry of lag increments](v8/output/pdf/comparison.pdf)** · [TeX](v8/comparison.tex) · [中文说明](v8/README.md) · [v8 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v8)
+
+The [single-group comparison](v8/comparison.md) uses phase modulation and fixed tests to remove the logarithmic loss under explicit conditions on the lag counts. The [multi-group extension](v8/groups.md) handles groups with different levels of precision and controlled coordinate projections. The unrestricted minimax ratio remains open.
+
+A [counterexample](v8/audit-upper.md) shows that a coordinatewise proxy can overstate the risk of every ruler in one homometry class by order $\log L/\log\log L$. The actual risk ratios in that class stay bounded. See the [non-reflected construction](v8/example-check.md), [finite geometry checks](v8/example_checks.py) and [matrix checks](v8/comparison_checks.py).
+
+These unsigned AI-assisted drafts and reviews have not been peer reviewed or formally verified. The PDF retains its original post-v7 working title.
+
 ## Version 7 · 16 December 2026
 
 **[A sharp small-sample approximation for local Toeplitz risk](v7/output/pdf/small-sample.pdf)** · [TeX](v7/small-sample.tex) · [中文说明](v7/README.md) · [Reproducible checks](v7/checks.py) · [v7 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v7)

@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype,xcolor}
+\definecolor{navy}{HTML}{153E58}
+\definecolor{teal}{HTML}{116B68}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={},pdftitle={Comparing local Toeplitz risks by lag geometry}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sh}[1]{\section{\texorpdfstring{\color{navy}#1}{#1}}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.8em}
+\pagestyle{myheadings}
+\markright{\small\color{navy}Comparing local Toeplitz risks \hfill Unsigned research note \quad}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{teal}\sffamily WORKING PAPER \quad / \quad POST-V7 \quad / \quad UNSIGNED}\\[9pt]
+{\LARGE\bfseries\color{navy} Comparing local Toeplitz risks\\[4pt] by the geometry of lag increments}
+\end{center}
+\begin{abstract}
+We study minimax estimation of a real Gaussian Toeplitz covariance matrix from two designs with identical lag counts. A bound from coordinatewise risk allocation loses a logarithmic term. We remove this term for designs with a sufficiently accurate complementary set of lags and comparable loss per observed entry on the remaining set. This set can be arbitrarily dispersed. The key steps are to randomize the phase of candidate differences on one design and to test fixed directions on the other. A joint decoding argument extends the comparison to multiple groups with controlled coordinate projections. The general case remains open.
+\end{abstract}
+\sh{Statement}
+
+Use the \href{https://github.com/kanami-strinova/homometric-rulers/blob/v7/v7/upper.md}{v7 model}. For $d\ge2$, the known center $T_0$ has diagonal 1, first off-diagonal $a$ with $|a|\le1/2$, and zero other lags. The parameter is any positive definite real symmetric Toeplitz matrix $T$ with $\|T-T_0\|_{\rm op}\le r$, $0<r\le1$. All lags including the variance may vary. One observes the coordinates in $S\subseteq\{0,\ldots,d-1\}$ of $n\ge1$ independent $N(0,T)$ vectors. Write $m_h=|\{x\in S:x+h\in S\}|$ for $0\le h<d$, including $m_0=k=|S|$. Completeness means $m_h>0$ throughout. Homometry means equality of all these counts. No bound on $k$ is required. Write $t^0$ for the known center coordinates, $T(z)$ for the full $d$-by-$d$ real symmetric Toeplitz matrix with lag vector $z$, and $D_S(z)=T(z)_S$. Set
+\[
+ \begin{gathered}\omega_0=d,\quad\omega_h=2(d-h)\quad(h>0),\quad
+ a_0=k,\quad a_h=2m_h\quad(h>0),\\
+ \|z\|_a^2=\sum a_h z_h^2=\|D_S(z)\|_F^2,\quad
+ \|z\|_\omega^2=\sum\omega_h z_h^2 .\end{gathered}
+\]
+Here $k=|S|$. The symbol $a_h$ denotes a count and is distinct from the MA(1) coefficient $a$. The two norms are common to the two designs. Let $\beta=((1+r)/(1-2|a|+r))^{3/2}$ and let $\mathcal M_S$ be the infimum over all measurable estimators of the worst-case expected squared Frobenius error in the full matrix.
+
+\textbf{Comparison theorem.} Let $J$ be a nonempty set of lags and $P$ its complement in $\{0,\ldots,d-1\}$. Assume for some $s>0$, $D\ge1$ and $C_0\ge0$,
+\[
+ s\le\omega_h/a_h\le Ds\quad(h\in J),\qquad
+ \frac{\log(4d)}{n}\left(1+\frac{\log(4d)}n\right)\sum_{h\in P}\frac1{m_h}\le C_0 r^2 .
+ \tag{1}
+\]
+For any ordered complete homometric pair $A,B$,
+\[
+ \mathcal M_A \ \le\ C(1+C_0)D\,\beta\,\mathcal M_B. \tag{2}
+\]
+The constant $C$ is absolute. There is no assumption on the additive structure, cardinality or position of $J$. In particular the conclusion applies to a dispersed hard set of comparable information per unit of loss. It also applies at $n=1$. This is a sufficient condition and does not establish the unrestricted phase diagram.
+
+The geometric quantity used below is the size of a packing of \textbf{differences between candidate signals} confined to $J$. One does not need the projection of every individual signal to $J$ to have small operator norm. Nor is it necessary to construct different tests for different noisy estimates of the other lags.
+
+\sh{A randomized-modulation packing bound}
+
+Write $H=T_0+rI$, $K_J=\{z:\operatorname{supp}(z)\subseteq J,\ \|T(z)\|_{\rm op}\le r\}$. For a uniform angle $\varphi$ on the circle put $(C_\varphi z)_h=z_h\cos(h\varphi)$. The real part of unitary diagonal phase conjugation gives $\|T(C_\varphi z)\|_{\rm op}\le\|T(z)\|_{\rm op}$. For $0<\alpha\le1/4$ and $z\in K_J$ consider the parameter
+\[
+ T_z=H-rI/4+\alpha T(C_\varphi z).
+\]
+This is in the original parameter set and is at least $H/2$ in Loewner order. In the following lower bound the angle is independent of the packing index and is revealed to the decoder.
+
+Write $J_B(H)$ for the one-observation Fisher information in the full lag model. Its diagonal satisfies $J_B(H)_{hh}\le 2\beta m_h$ as in v7, equation (6). For clarity this follows by changing alternating signs and writing the normalized precision as a nonnegative path walk series. Its row sums are at most $1/\eta$ and its entries at most $1/\sqrt{\eta}$, where $\eta=\beta^{-2/3}$. The latter follows from the diagonal bound by the generating function for central binomial coefficients and positive definiteness. The lag matrix has at most two ones per row and total mass at most $2m_h$.
+
+Let $P_z$ denote the joint law of the angle and $n$ observations under $T_z$ on $B$. Orthogonality of the cosines removes the off-diagonal information entries after averaging. More explicitly, for $U=(H-rI/4)_B$ and $V=\alpha U^{-1/2}D_B(C_\varphi z)U^{-1/2}$, one has $\|V\|_{\rm op}\le1/3$. Therefore
+\[
+ \begin{aligned} D_{\rm KL}(P_z\Vert P_0)&
+ =\tfrac n2\mathbb E_\varphi\operatorname{tr}(V-\log(I+V))
+ \\&\le C n\alpha^2\mathbb E_\varphi (C_\varphi z)^\top J_B(H)(C_\varphi z)
+ \le C n\alpha^2\beta\|z\|_a^2 . \end{aligned}\tag{3}
+\]
+Here $U\succeq3H_B/4$ and inverse tensor order justify the middle comparison.
+
+Let $\rho^2=K\beta\mathcal M_B/s$, for an absolute constant $K$ to be chosen. Take a maximal $\rho/4$-separated family $\mathcal N$ in $K_J\cap\{\|z\|_a\le\rho\}$ for the $a$-norm. The minimax risk is strictly positive by testing two distinct nearby diagonal covariances of overlapping densities. For a uniform index in $\mathcal N$, estimate using a rule with risk $\le2\mathcal M_B$, projecting the output onto the Toeplitz subspace. Subtract the known shifted center. Divide the resulting coordinates in $J$ by $\alpha\cos(h\varphi)$ when $|\cos(h\varphi)|\ge u$, and put all other entries to zero. For $0<u<1/2$, the discarded fraction in expectation costs at most $2u\rho^2$, since the probability for each fixed positive lag is at most $2u$, and lag zero is retained. The mean squared $a$-error is bounded by
+\[
+ 2u\rho^2+\frac{2\mathcal M_B}{s\alpha^2u^2}.
+\]
+Taking $u$ a sufficiently small absolute constant, $\alpha=1/(4\sqrt\beta)$ and $K$ sufficiently large makes nearest-point decoding have error probability at most $1/4$ by Markov's inequality at radius $\rho/8$. The decoder does not need the modulated packing to remain separated for every angle. Fano's inequality and (3), using the common reference $P_0$ for the mutual information upper bound, give
+\[
+ \log|\mathcal N|\le C(1+n\rho^2). \tag{4}
+\]
+If $\sup_{z\in K_J}\|z\|_a>\rho$, the two points $\pm z'$ obtained by scaling a vector to norm $\rho$ also admit decoding with probability of error at most $1/4$. Pinsker and the triangle inequality through $P_0$ then give $n\rho^2\ge c>0$. This removes the additive constant in (4) when it is needed.
+
+\sh{Deterministic tests and a decoder using the same sample}
+
+On $A$ let $\widetilde t_h$ be the empirical average of all lag-$h$ products, pooled over the $n$ observations. Define the error $\xi=\widetilde t-t$. For any fixed vector $v$ the statistic $\langle v,\xi\rangle_a$ is an average of centered quadratic forms with coefficient matrix $D_A(v)$. Since $\|T_A\|_{\rm op}\le3$, diagonalization and the moment generating function of a centered squared standard normal imply, for $w\ge1$,
+\[
+ \Pr\!\left\{|\langle v,\xi\rangle_a|>
+ C\big(\|v\|_a\sqrt{w/n}+\|D_A(v)\|_{\rm op}\,w/n\big)\right\}\le2e^{-w}.
+ \tag{5}
+\]
+Indeed the log moment generating function of the sum before division by $n$ is bounded by $Cn t^2\|D_A(v)\|_F^2$ for $|t|\le c/\|D_A(v)\|_{\rm op}$. Use $-\log(1-z)-z\le Cz^2$ for $|z|\le1/2$ and optimize $t$ in that interval. For a finite collection of $N$ such forms with uniform bounds $F,U$ on the two norms, the squared maximum has expectation at most $C[F^2\log(2N)/n+U^2\log^2(2N)/n^2]$, by the union bound and integration.
+
+Let $\Pi_P$ denote coordinate restriction with zero extension. Put $E=\|T(\Pi_P\xi)\|_{\rm op}/r$. Embedding the Toeplitz matrix into a $2d$ circulant bounds its norm by the maximum absolute value of $2d$ linear combinations of $\xi_h$, $h\in P$, with coefficients at most two. In (5) their vectors have entries given by those coefficients divided by $a_h$. Thus $F^2,U^2\le4\sum_{P}1/m_h$ and $\mathbb E E^2\lesssim C_0$ by (1).
+
+If $\sup_{K_J}\|z\|_a\le\rho$, put $\mathcal V=\varnothing$. Otherwise put $\mathcal V=\mathcal N$. Define $Z=\max_{v\in\mathcal V}|\langle v,\xi\rangle_a|/\rho^2$, taking an empty maximum as zero. Since $F\le\rho$, $U\le r\le1$ for this collection, (4), the two-point observation and (5) give $\mathbb E Z^2\lesssim1$.
+
+Minimize over the compact set $\{t':\|T(t'-t^0)\|_{\rm op}\le r\}$ the criterion
+\[
+ \frac{\|T(\Pi_P(\widetilde t-t'))\|_{\rm op}}r+
+ \max_{v\in\mathcal V}\frac{|\langle v,\widetilde t-t'\rangle_a|}{\rho^2}.
+\]
+A measurable rule within one of the infimum suffices, for instance the first such entry in a fixed countable dense set. Call it $t'$. Its value is at most $1+E+Z$. We output $t'$ on $J$ and the unmodified $\widetilde t$ on $P$. Positivity of the output is not required. The tests use the same data as the high-precision coordinates.
+
+Write $q=\Pi_J(t'-t)$ and $B_*=3+2E+2Z$. Then $\|T(q)\|_{\rm op}\le B_* r$ by the triangle inequality, and for every $v\in\mathcal V$, $|\langle v,q\rangle_a|\le B_*\rho^2$. If $\|q\|_a>B_*\rho$, the rescaled vector $w=\rho q/\|q\|_a$ belongs to $K_J$ and has norm $\rho$. In the case $\sup_{K_J}\|z\|_a\le\rho$, the stronger fact $q/B_*\in K_J$ already gives a contradiction. Otherwise pick $v\in\mathcal N$ within $\rho/4$ of $w$. Then
+\[
+ \tfrac34\rho\|q\|_a\le\langle v,q\rangle_a\le B_*\rho^2 .
+\]
+Thus $\mathbb E\|q\|_\omega^2\lesssim Ds(1+C_0)\rho^2\lesssim (1+C_0)D\beta\mathcal M_B$. All comparisons used a fixed family of directions chosen independently of the noisy center estimate.
+
+\sh{Cost of the complement}
+
+We include a short proof independent of the smooth-prior argument in v7. For $P\ne\varnothing$, put independent fair signs on the amplitudes $\lambda_h=c/\sqrt{\beta n m_h(1+C_0)}$ for $h\in P$, around $H-rI/4$. Take $c>0$ sufficiently small. Hoeffding applied to each of the same $2d$ circulant frequencies and (1) show that at least $15/16$ of the signs give perturbations of operator norm at most $r/4$. Indeed the failure probability is at most $4d\exp[-r^2/(128\sum_P\lambda_h^2)]$. All good vertices are admissible.
+
+For each $h$, at least $7/8$ of the edges in its direction have two good endpoints. On such an edge the two matrices are between $H/2$ and $H$. Their one-coordinate change $2\lambda_h$ has relative entropy for $n$ observations bounded by $C n\lambda_h^2 J_B(H)_{hh}\le C'c^2$, using the Gaussian formula on a relative spectrum in $[1/2,2]$. Pinsker bounds total variation by $1/2$ after decreasing $c$. By Frobenius orthogonal projection we may restrict to symmetric Toeplitz estimators. For each good edge the two squared errors in that coordinate, summed in expectation under their respective laws, are at least $\lambda_h^2/2$ by the sign test. Sum over coordinates and good edges, and divide by the full number of sign vectors. This gives
+\[
+ \mathcal M_B\gtrsim \sum_{h\in P}\omega_h\lambda_h^2.
+\]
+The risk on $P$ of the empirical means is at most $18\sum_P\omega_h/(nm_h)$, proving (2). For empty $P$ this last step is unnecessary.
+
+\subsection*{Interpretation and obstruction}
+
+Condition (1) asks for small noise in the operator norm of the complementary lags and comparable ratios of the two quadratic norms on the remaining lags. There is no count penalty for gaps in the hard set. For a set of unit multiplicities in a fixed interior fraction of the lag range, the norm comparison on $J$ is immediate with a constant $D$. A sufficient criterion for the complement when $n\ge\log(4d)$ is $\sum_P1/m_h\lesssim nr^2/\log(4d)$. The theorem is especially useful when a knapsack risk proxy overestimates both individual risks.
+
+The missing case has poorly measured lags at many different values of $\omega_h/a_h$. Repeating this argument for each band without verifying the complementary constraint would be invalid. Even if each band could be bounded in isolation, adding the resulting estimates of the same denominator would introduce another factor. Neither difficulty is resolved by (2) alone.
+
+\sh{Several groups under a common prior}
+Let $P$ obey the second inequality in (1). Partition its complement $J$ into $p\ge1$ nonempty groups $J_i$. The formulas below assume $p\ge1$. For empty $J$, Section 4 alone gives the bound with factor $C(1+C_0)\beta$. Suppose
+
+\[
+ s_i\le\omega_h/a_h\le D_i s_i\quad(h\in J_i),\qquad
+ \|T(\Pi_{J_i}z)\|_{\rm op}\le\Gamma_i\|T(z)\|_{\rm op}
+ \quad(\operatorname{supp}z\subseteq J)
+ \tag{M1}
+\]
+
+with $s_i>0$, $D_i,\Gamma_i\ge1$. The second requirement is \textbf{only on the span of the active coordinates}. For any ordered complete homometric pair at the given counts, set $D_*=\max_i D_i\Gamma_i^2$. Then
+
+\[
+ \boxed{\displaystyle
+ \mathcal M_A/\mathcal M_B
+ \lesssim (1+C_0)D_*\,\beta
+ \left\lceil\frac{p}{\lfloor\sqrt{\beta}\rfloor}\right\rceil .}
+ \tag{M2}
+\]
+
+In particular $p=O(\sqrt{\beta})$ groups with $C_0,D_*=O(1)$ incur no logarithmic penalty even when $p$ tends to infinity and their precision ratios are arbitrarily far apart.
+
+A sufficient condition for $\Gamma_i\le C$ is a signed measure of total variation at most $C$ whose cosine coefficients agree with $\mathbf1_{J_i}$ on $J$. This follows by integrating the phase contractions $C_\varphi$. Even and odd classes have $\Gamma_i=1$. For the pair of residue classes $\pm j\bmod m$, use the uniform grid $2\pi l/m$ with weights $2\cos(2\pi jl/m)/m$, halving these weights when $j\equiv-j\bmod m$. Thus $\Gamma_i\le2$. These examples verify the multiplier part only. The ratio and complement conditions still need to be checked.
+
+\sh{A scale for each group independent of either design}
+
+For $\rho>0$ let $N_i(\rho)$ be the largest cardinality of a $\rho/4$-separated set in $K_{J_i}\cap\{\|z\|_a\le\rho\}$ in the $a$-norm. Define
+\[
+ t_i=\sup\{\rho>0:\log N_i(\rho)\ge n\rho^2\},\qquad
+ R_i=s_i t_i^2 .
+\]
+These numbers are positive by taking a sufficiently short segment on one lag. Compactness bounds them from above. No monotonicity in $\rho$ is needed.
+
+At $\rho_i=2t_i$ choose a maximal separated net with at most $N_i(\rho_i)$ elements. It covers at radius $\rho_i/4$. Use no tests if $\sup_{z\in K_{J_i}}\|z\|_a\le\rho_i$. Otherwise the packing has at least two possible points and $n\rho_i^2>\log N_i(\rho_i)\ge\log2$, so (5) gives $\mathbb E Z_i^2\lesssim1$ for the squared normalized maximum as in Section 3. Its argument uses $\|D_A(v)\|_{\rm op}\le r\le1$ on the net.
+
+Use a separate candidate $t'_i$ for each group. Minimize to within one the sum of the common complementary operator error and just group $i$'s test error. No candidate needs to pass every group's tests. For $z=\Pi_J(t'_i-t)$ this gives $\|T(z)\|_{\rm op}\le (3+2E+2Z_i)r$, where $\mathbb E E^2\lesssim C_0$. By (M1) the same bound with an extra factor $\Gamma_i$ applies to $\Pi_{J_i}z$. The tests are supported in $J_i$. The rescaling argument in Section 3 applied to $\Pi_{J_i}z$ now gives
+\[
+ \mathbb E\|\Pi_{J_i}(t'_i-t)\|_\omega^2\lesssim(1+C_0)D_i\Gamma_i^2 R_i.
+\]
+Combine those individual coordinates with the empirical estimator on $P$. Section 4 controls its risk. Thus
+\[
+ \mathcal M_A\lesssim(1+C_0)
+ \left(\beta\mathcal M_B+\sum_i D_i\Gamma_i^2 R_i\right). \tag{M3}
+\]
+
+\sh{Simultaneous decoding with side information}
+
+Take any subset $I$ of at most $\lfloor\sqrt\beta\rfloor$ groups. For each choose $\tau_i>t_i/2$ in the defining set for $t_i$, and a packing of size $N_i=N_i(\tau_i)$. Independently draw a uniform packing point $z_i$ and uniform angle $\varphi_i$. Use the \textbf{same} prior for all group losses,
+\[
+ T=H-rI_d/4+\alpha\sum_{i\in I} T(C_{\varphi_i}z_i),\qquad
+ \alpha=c/\sqrt\beta ,
+\]
+where $c>0$ is sufficiently small. By the triangle inequality the perturbation around $H-rI_d/4$ has norm at most $cr\le r/4$, hence all matrices are in the ball and dominate $H/2$.
+
+For the error in decoding index $i$ we may reveal all other indices and all angles. Compare to the reference with the $i$th summand omitted. The reference still dominates $H/2$. Conditional on the other groups the same quadratic bound as (3) holds with a possibly larger absolute constant. Indeed the omitted term has norm at most $\alpha r$ and the reference has minimum eigenvalue at least $r/2$. Apply inverse tensor order against $H$ before averaging over the independent angle $\varphi_i$. The joint KL to the reference, including the revealed variables, is at most
+\[
+ C n\alpha^2\beta \tau_i^2\le C c^2\log N_i .
+\]
+Consequently any decoder has probability of error at least $1/4$ by Fano when $N_i\ge4$. For $2\le N_i<4$, compare each hypothesis to the common reference by Pinsker. The average success probability is at most $1/N_i+\sqrt{Cc^2\log N_i/2}\le3/4$. Use the same absolute $c$ for both cases.
+
+For any given estimator of the full matrix first project onto the symmetric Toeplitz space. Write $r_i'$ for its average squared $\omega$-error in $J_i$ under this one prior. Thresholding the cosines at $u$ as in Section 2, the average squared $a$-error in reconstructing the packing vector is at most
+\[
+ 2u\tau_i^2+\frac{r_i'}{s_i\alpha^2 u^2}.
+\]
+This uses disjoint coordinate supports. Nearest-point decoding must have at least $1/4$ probability of error, and such errors require distance at least $\tau_i/8$. Fix $u<1/1024$. It follows that $r_i'\gtrsim s_i\alpha^2\tau_i^2\gtrsim R_i/\beta$. The revealed information may differ across decoders, but the risks being summed belong to a single estimator under a single joint prior. Hence
+\[
+ \sum_{i\in I}R_i\lesssim \beta\mathcal M_B. \tag{M4}
+\]
+Partition the groups into batches and use (M4) once per batch in (M3). This proves (M2).
+
+\sh{A finer capacity criterion}
+
+Define $w_i=\min\{1,\sqrt2 t_i(\sum_{h\in J_i}1/m_h)^{1/2}/r\}$. The proof of (M4) also works for every subset with $\sum_{i\in I}w_i\le\sqrt\beta$, irrespective of its cardinality. Indeed $\|T(z_i)\|_{\rm op}\le |z_{i,0}|+2\sum_{h>0}|z_{i,h}|\le\sqrt 2\|z_i\|_a(\sum_{h\in J_i}1/m_h)^{1/2}$ by Cauchy--Schwarz and $\tau_i\le t_i$. Phase modulation preserves the bound. Since $w_i\le1\le\sqrt\beta$, grouping successive terms until the next would overflow gives at most $1+2\sum_i w_i/\sqrt\beta$ batches. Thus
+\[
+ \frac{\mathcal M_A}{\mathcal M_B}\lesssim
+ (1+C_0)D_*\left(\beta+\sqrt\beta\sum_i w_i\right). \tag{M5}
+\]
+One can use the smaller of (M2) and (M5). This is not yet an unconditional bound by $C\beta$. In particular the number of bands, their multiplier costs and their combined operator radii may all be large. No argument here shows that a partition with the desired costs exists for every complete homometric pair.
+
+\sh{An improvement for groups of small radius}
+
+Write $b_i=D_i\Gamma_i^2$, $\ell=\lceil\log(16d)\rceil$ and $b_*=\max_i b_i$. The following refinement of (M5) also accounts for heterogeneity of projection costs:
+\[
+ \frac{\mathcal M_A}{\mathcal M_B}
+ \lesssim (1+C_0)\left(\beta b_*+
+ \sum_i b_i\min\{\sqrt\beta\,w_i,\ell w_i^2\}\right).
+ \tag{M6}
+\]
+
+To prove this, first extend (M4) to sets satisfying $\ell\sum_{i\in I}w_i^2\le\beta$. Recall the independent variables in the proof of (M4). Multiply the matrices $X_i=T(C_{\varphi_i}z_i)$ by independent uniform signs $\epsilon_i$ and reveal the signs. Write $S_*=\sum_{i\in I}\epsilon_i X_i$. Conditional on the matrices, expand the trace of the even power. Every surviving word admits at least one pairing of equal indices. Bound the absolute trace by $d$ times the product of the operator norms, then sum over all pairings, allowing overcounting. This gives
+\[
+ \mathbb E_\epsilon\|S_*\|_{\rm op}^{2\ell}
+ \le\mathbb E_\epsilon\operatorname{tr}(S_*^{2\ell})
+ \le d(2\ell-1)!!\left(r^2\sum_{i\in I}w_i^2\right)^\ell .
+\]
+Decrease $c$ in $\alpha=c/\sqrt\beta$ so that $c\le1/16$ and $128c^2\le e^{-1}$. The event $G_0=\{\|\alpha S_*\|_{\rm op}\le r/8\}$ has failure probability at most $d(128c^2)^\ell\le1/16$, by Markov and $(2\ell-1)!!\le(2\ell)^\ell$.
+
+Conditioning on this event before decoding might destroy independence. Instead construct an auxiliary experiment for each $i$ under the original, unconditioned sampling of all indices, angles and signs. Put $S_{-i}=S_*-\epsilon_iX_i$. If $\|\alpha S_{-i}\|_{\rm op}\le r/4$, use covariance $H-rI_d/4+\alpha S_*$ and delete term $i$ in its reference law. Otherwise use $H-rI_d/4$ in both laws. The branch is independent of index $i$ and its angle. In the first branch the reference dominates $H/2$, and the relative perturbation has norm at most $2c$. The covariance is therefore positive definite even if it leaves the parameter ball off $G_0$. The KL argument for (M4) still applies, with zero contribution in the second branch. Hence each decoder fails with probability at least $1/4$.
+
+On $G_0$ the first branch is taken for every $i$ since $\alpha\|X_i\|_{\rm op}\le r/16$. All experiments now have the same admissible covariance. Each decoding error intersects $G_0$ with probability at least $3/16$. Use the same threshold reconstruction as before, also dividing by the revealed sign. Its mean squared error multiplied by $\mathbf1_{G_0}$ is at least $3\tau_i^2/1024$. The unconditional cost of discarded cosines is at most $2u\tau_i^2$ with $u<1/1024$. Thus the group risk restricted to $G_0$ is still at least a constant times $R_i/\beta$. Summing the restricted risks costs at most the worst-case risk, proving (M4) for this second capacity constraint.
+
+For each $x\in[0,b_*]$, split $\{i:b_i>x\}$ according to which cost in (M6) is smaller. Apply the batching argument separately to the two lists with item costs $\sqrt\beta\,w_i$ and $\ell w_i^2$, respectively, and capacity $\beta$. Every chosen cost is at most $\sqrt\beta\le\beta$. By (M4),
+\[
+ \sum_{b_i>x} R_i\lesssim\mathcal M_B
+ \left(\beta+\sum_{b_i>x}\min\{\sqrt\beta\,w_i,\ell w_i^2\}\right).
+\]
+Integrate over $x$ and apply (M3). This proves (M6).
+
+\sh{A scale for the risk of one design}
+
+Let $U=\sum_{h\in P}\omega_h/(nm_h)+\sum_i R_i$. The upper bound before using the complement lower bound, the good-sign argument for $P$ and (M4) imply
+\[
+ \frac{cU}{\beta(1+C_0+\lceil p/\lfloor\sqrt\beta\rfloor\rceil)}
+ \le\mathcal M_S\le C(1+C_0)b_* U . \tag{M7}
+\]
+In particular, if $\beta,C_0,b_*$ and $p$ are bounded, $U$ describes the individual risk up to constants. All its ingredients depend only on lag counts, the loss, the operator ball and the sample size. The local packing numbers may be difficult to compute. This characterization does not assert that the simpler coordinatewise proxy in v7 has the same property.
+
+\sh{Windows with a transition region}
+
+There is also a version that permits leaving out inconvenient lags. Take disjoint nonempty $J_i\subseteq P^c$ without requiring that they cover $P^c$. Retain the second inequality of (1) and the norm ratio condition on each $J_i$. Replace the projection condition by a real coordinate multiplier $\psi_i$ supported on $J_i$ when restricted to $P^c$, with
+\[
+ \|T(\psi_i z)\|_{\rm op}\le\Gamma_i\|T(z)\|_{\rm op}
+ \quad(\operatorname{supp}z\subseteq P^c),\qquad
+ |\psi_i(h)|\ge1\quad(h\in C_i\subseteq J_i).
+\]
+Here $\psi_i z$ denotes coordinatewise multiplication. Take $\Gamma_i\ge1$. The remaining set $V=P^c\setminus\bigcup_i C_i$ includes all transition regions. Put
+\[
+ G_V=\max\left\{\sum_{h\in V}\omega_h u_h:
+ 0\le u_h\le1/(nm_h),\ \sum_{h\in V}u_h\le r^2\right\}.
+\]
+Then
+\[
+ \mathcal M_A\lesssim (1+C_0)\mathcal M_B
+ \left(\beta b_*+\sum_i b_i\min\{\sqrt\beta\,w_i,\ell w_i^2\}\right)+G_V .
+ \tag{M8}
+\]
+
+Indeed, for the net in $K_{J_i}$ test along $\psi_i v$ and normalize by $\Gamma_i\rho_i^2$. The single-lag input gives $|\psi_i(h)|\le\Gamma_i$ on $P^c$. The bounds for (5) become $F\le\Gamma_i\rho_i$, $U\le\Gamma_i r$, so the normalized maximum still has bounded second moment. The fitted difference $q=\Pi_{P^c}(t'_i-t)$ obeys the same operator bound as before. Apply the net argument to $\psi_i q$ using $\langle v,\psi_i q\rangle_a=\langle\psi_i v,q\rangle_a$. This bounds the error on $C_i$ by the original group estimate. All lower bounds use the entire disjoint sets $J_i$ and are unchanged.
+
+On $V$, use the empirical estimate shrunk toward the center with empirical weight $(1-s/\omega_h)_+$. The first column gives $\sum_h(t_h-t_h^0)^2\le r^2$. The risk on $V$ is at most $18[sr^2+\sum_{h\in V}(\omega_h-s)_+/(nm_h)]$. Minimize over $s\ge0$ to obtain $18G_V$, by filling the largest weights first. In particular, (M8) gives an order-$\beta$ comparison if its first term has that order and $G_V\lesssim \beta\mathcal M_B$. An entirely count-based sufficient test for the latter is
+\[
+ G_V\lesssim\frac{\sum_{h\in P}\omega_h/(nm_h)+\sum_i R_i}
+ {1+C_0+\lceil p/\lfloor\sqrt\beta\rfloor\rceil},
+\]
+by the lower bound of (M7), which did not require covering $P^c$.
+
+For an explicit cutoff let $b$ be a positive integer with $2b<d$. For normalized circle measure $\mu$, let $F_m(\theta)=|\sum_{j=0}^{m-1}e^{ij\theta}|^2/m$. Take the cosine coefficients of
+\[
+ \delta_0-2\cos(d\theta)(2F_{2b}(\theta)-F_b(\theta))\,d\mu(\theta)
+\]
+where $\delta_0$ is unit point mass. Its total variation is at most seven. The coefficients of $2F_{2b}-F_b$ are one on $|h|\le b$ and zero on $|h|\ge2b$. Thus the multiplier equals one on $0\le h\le d-2b$ and zero on $d-b\le h<d$. Use $J_1=P^c\cap[0,d-b)$ and $C_1=P^c\cap[0,d-2b]$ if nonempty. Then $G_V\le\min\{(4b-2)r^2,2b(2b-1)/n\}$ by summing the weights on the last $2b-1$ lags or using their maximum. This construction avoids a sharp projection at the boundary. The norm ratio condition must still hold on $J_1$.
+
+\sh{What this resolves}
+Write $L=d/(nr^2)$ and let $\mathcal R$ be the largest ordered risk ratio under $k^2\le Qd$, allowing identical complete rulers. For $d\ge Q$ and sufficiently large $Q$, the
+\href{https://github.com/kanami-strinova/homometric-rulers/blob/v7/v7/replicated.md}{replicated lower bound}
+and the
+\href{https://github.com/kanami-strinova/homometric-rulers/blob/v7/v7/upper.md}{previous upper bound}
+together with the
+\href{https://github.com/kanami-strinova/homometric-rulers/blob/v6/v6/minimax/minimax.tex}{budget bounds}
+give the following interval.
+\[
+ c(1+\min\{Q^{3/5},\beta,Q/L\})\ \le\ \mathcal R
+ \ \le\ C(1+\min\{Q^{3/5},\beta+\log(1+L),Q/L\}).
+\]
+These are inputs for interpretation only. The comparison proofs above do not invoke the replicated construction or the budget bound. A new obstruction to matching the endpoints must allow all three ratios
+\[
+ Q^{3/5}/\beta,\qquad Q/(L\beta),\qquad \log(1+L)/\beta
+\]
+to become unbounded along a common sequence. By (M6), it must also evade every partition with $C_0,b_*=O(1)$ and $\sum_i b_i\min\{\sqrt\beta\,w_i,\ell w_i^2\}=O(\beta)$.
+
+\paragraph{A dispersed example.}
+Suppose $a=0$, $r=1$, $n=j^3$, $\log d\asymp j\log j$ and all exceptional lags are in $[d/2,3d/4]$, with $m_h=1$ there on the exceptional set $J$. Assume $\sum_{h\notin J}m_h^{-1}=O(\log d)$. Then one can take $s=d/4$, $D=2$ and $C_0=O((\log j)^2/j)$. The ratio is bounded even when the exceptional lags have no short arithmetic description. The companion construction notes give non-reflected realizations. The conditional implication here follows directly from (1)--(2).
+
+\paragraph{Methodological context.}
+\href{https://arxiv.org/abs/2201.07329}{Neykov's local entropy theorem} treats a Gaussian sequence experiment with squared Euclidean loss. We use the packing idea directly in a different experiment. Phase averaging controls the information of the sampled covariance and a separate loss comparison is required on each group.
+
+\paragraph{Scope.}
+The tests need neither a sample split nor a Gaussian sequence equivalence. Their computational cost may be high. The risk scale in (M7) uses local packing in the measurement norm on each group. Applying one such packing directly to a loss with arbitrary weights would require another argument. No claim is made that every count table admits a partition of bounded cost.
+
+\smallskip
+\noindent{\small\color{teal}Background materials and public version history:
+\href{https://github.com/kanami-strinova/homometric-rulers/releases/tag/v7}{Homometric rulers, release v7}. This note is a subsequent draft.}
+\end{document}

@@ -1,0 +1,12 @@
+Fejer windows d=3..64, all positive integer b with 2b<d: 992
+d=3..16; include both endpoints; enumerate all interiors; seed=7162026
+complete rulers (including reflections): 15726
+unordered nonmirror homometric pairs, representatives modulo reflection: 47
+design / MA center / radius combinations: 376
+cosine projection checks: 1316
+signed matrix sums: 1504 ; moment bounds: 376
+max normalized residual of equalities: 4.02e-14
+max phase contraction ratio (zero angle included): 1.000000000
+max diagonal J_hh/(2 beta m_h): 0.168202401
+max grid-average KL/(alpha^2 beta ||r z||_a^2): 0.068899407
+PASS. Only finite identities and inequalities checked, no risk or asymptotic estimates.
