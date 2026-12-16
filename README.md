@@ -1,5 +1,15 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 7 · 16 December 2026
+
+**[A sharp small-sample approximation for local Toeplitz risk](v7/output/pdf/small-sample.pdf)** · [TeX](v7/small-sample.tex) · [中文说明](v7/README.md) · [Reproducible checks](v7/checks.py) · [v7 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v7)
+
+For $x=nQr^2/d$ tending to zero, the new research note derives a uniform approximation to the normalized local minimax risk of one sampling design. It permits fixed radii. A sequence of [complete rulers](v7/sharpness.md) shows that the $x^{1/5}$ remainder for the continuum benchmark cannot be improved uniformly. The best remainder for the ratio of two risks is a separate question.
+
+Two further proof notes address all sample sizes. With $L=d/(nr^2)$ and $\beta=((1+r)/(1-2|a|+r))^{3/2}$, the [replicated construction](v7/replicated.md) gives a proposed lower bound of order $1+\min\{Q^{3/5},\beta,Q/L\}$. The [upper bound](v7/upper.md) replaces the spectral term $\beta$ by $\beta+\log(1+L)$. The necessity of this extra term remains open in this version.
+
+These unsigned, AI-assisted drafts await independent human review. The [finite checks](v7/checks.txt) test selected identities. The Lean results in v6 do not cover the new minimax proofs. The [review](v7/referee.md) addresses v6 and includes a preliminary weaker approximation.
+
 ## Version 6 · 16 December 2026
 
 **[Local minimax separation for homometric rulers near a spectral zero](v6/minimax/output/pdf/minimax.pdf)** · [TeX](v6/minimax/minimax.tex) · [Lean theorems](v6/lean/proofs/EndToEnd.lean) · [Verification log](v6/lean/verification.txt) · [中文说明](v6/minimax/README.md) · [v6 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v6)

@@ -1,0 +1,13 @@
+NumPy 2.4.4
+integer lag cases, matched endpoint pairs, nonzero carries: 19800 2527200 450
+spectral displacement block checks: 1072
+conditional inverse comparisons: 3756
+ell, d, d*(1-B), rigorous upper bound on d*(1-normalized risk)
+3 10 0.2402131825 2.03646753
+6 37 0.2400937471 0.595023383
+15 226 0.2400846028 0.0996782995
+50 2501 0.2400843530 0.00904373037
+150 22501 0.2400843510 0.00100557359
+500 250001 0.2400843510 9.05089439e-05
+theoretical limit 0.2400843510
+PASS
