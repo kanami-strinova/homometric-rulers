@@ -1,0 +1,5 @@
+NumPy 2.4.4 SymPy 1.14.0
+Embedded cosine priors: 2580 tests; largest Gram error 2.6e-16
+Fourier prior, positivity, compressed trace and one-sign KL: 4236 tests
+Exact rational Fisher matrices: 366 isolated positive lags: 12
+PASS

@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype,xcolor,booktabs}
+\definecolor{navy}{HTML}{153E58}
+\definecolor{teal}{HTML}{116B68}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={},pdftitle={Local minimax separation for homometric rulers}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\R}{\mathcal R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\sh}[1]{\section{\texorpdfstring{\color{navy}#1}{#1}}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.7em}
+\pagestyle{myheadings}
+\markright{\small\color{navy}Local minimax separation \hfill Unsigned research draft \quad}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Statistical decision theory}\hfill Research draft \quad 16 December 2026}
+\par\smallskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{navy} Local minimax separation for homometric\\[3pt] rulers near a spectral zero\par}
+\medskip
+\noindent Two sampling designs can have exactly the same number of observations at every lag and very different minimax risks. We determine the full sample-size dependence near the spectral zero of a first-order moving average. A single prior supported on an arithmetic progression of lags makes the lower bound effective even when a full-dimensional information bound loses a power of the budget.
+\sh{Model and principal result}
+Let $T(t)_{ij}=t_{|i-j|}$ for $0\le i,j<d$. A design $S\subseteq\{0,\ldots,d-1\}$ is complete if $m_h(S)=|\{i\in S:i+h\in S\}|>0$ for every $0\le h<d$. We observe $n$ independent real Gaussian vectors with known mean zero and covariance $T_S$, the principal submatrix of $T$ on $S$. The center $T_0$ is known. For $0<r\le1$ put
+\[
+ \cC_r=\{T=T(t)\succ0:\|T-T_0\|_{\op}\le r\},\qquad
+ \M_S=\inf_{\widehat T}\sup_{T\in\cC_r}\E_T\|\widehat T-T\|_F^2.
+\]
+All measurable estimators are allowed. The parameter has $d$ free coordinates, including the variance. Write $\R$ for the maximum of $\M_A/\M_B$ over ordered pairs of complete designs with $m_h(A)=m_h(B)$ for all $h$ and $|A|^2\le Qd$. Identical designs are allowed. The MA(1) center has $t_0=1$, $t_1=a$, $|a|\le1/2$ and other lags zero. Write
+\[
+ \delta=1-2|a|,\qquad \eta=\frac{\delta+r}{1+r},\qquad L=\frac{d}{nr^2}.
+\]
+Only the center is required to have this short covariance sequence.
+\begin{theorem}\label{main}
+For every sufficiently large real $Q$, every integer $d\ge Q$ and every integer $n\ge1$, at an MA(1) center with $\eta\le Q^{-2/5}$,
+\[
+ \boxed{\displaystyle\R\asymp 1+\min\{Q^{3/5},\, nQr^2/d\}.}
+\]
+The constants are absolute. The upper bound holds for all $|a|\le1/2$.
+\end{theorem}
+In particular, at $\delta=0$ and $r=Q^{-2/5}$, a ratio of order $Q^{3/5}$ is attained for $n\ge c dQ^{2/5}$ with any fixed $c>0$. It is impossible for $n=o(dQ^{2/5})$. The result is a comparison of worst-case design risks. It does not predict the ratio for an arbitrary fixed pair.
+
+\paragraph{The low-sample endpoint.}
+The bounded part of the rate has a more precise interpretation. Theorem \ref{weak} shows that $\R\to1$ if $r\to0$ and $nQr^2/d\to0$. In particular, when $r=Q^{-2/5}$ the small-sample limit holds for $n=o(dQ^{-1/5})$. Between this scale and $dQ^{2/5}$ the worst ratio grows proportionally to $nQ^{1/5}/d$ up to absolute factors at $\delta=0$.
+\newpage
+\sh{A finite-sample comparison for one design}
+For this section let $T_0$ be any positive definite real symmetric Toeplitz center with $\|T_0\|_{\op}\le2$ and $d\ge2$. Put $H=T_0+rI$, $D_j=T(e_j)_S$, $D(x)=\sum_j x_jD_j$,
+\[
+ J_S(T)_{ij}=\tfrac12\tr(T_S^{-1}D_iT_S^{-1}D_j),\qquad
+ F_S(T)=\tr(\Omega J_S(T)^{-1}),
+\]
+where $\Omega=\operatorname{diag}(\omega_h)$, $\omega_0=d$ and $\omega_h=2(d-h)$ for $h>0$. Orthogonal projection onto the symmetric Toeplitz subspace can only decrease loss. The projected loss is $\sum_h\omega_h(\widehat t_h-t_h)^2$. Completeness ensures invertibility because the $D_h$ are nonzero and mutually orthogonal in Frobenius inner product.
+\begin{theorem}\label{one}
+Every complete design satisfies
+\[
+ \frac{F_S(H)}{\big[n^{1/3}+(72\pi^2d/r^2)^{1/3}\big]^3}
+ \ \le\ \M_S\ \le\ \frac{F_S(H)}{n}.
+\]
+Consequently $n\M_S/F_S(H)\to1$ uniformly if $nr^2/d\to\infty$.
+\end{theorem}
+\paragraph{Upper bound.}
+For one observation $Y$ define $q_j=Y^\top C^{-1}D_j C^{-1}Y/2$, $C=H_S$. Then $\E_Tq=J_S(H)t$. For $A=C^{-1}D(x)C^{-1}$,
+\[
+ \Var_T(x^\top q)=\tfrac12\tr(AT_SAT_S)\le\tfrac12\tr(ACAC)=x^\top J_S(H)x.
+\]
+The equality follows by diagonalizing the quadratic form of a standard normal. The inequality follows from $0\preceq T_S\preceq C$ by tensor product order, valid even for indefinite $A$. Indeed $C\otimes C-T_S\otimes T_S=(C-T_S)\otimes C+T_S\otimes(C-T_S)$. Apply $J_S(H)^{-1}$ to the sample mean of $q$ and take the weighted trace. At $T=H$ this estimator has risk $F_S(H)/n$. The same variance calculation for the centered likelihood score gives the stated Gaussian Fisher matrix.
+\paragraph{A prior in an operator ball.}
+For $q\ge1$ take $\theta_j=(j+1/2)\pi/q$, $0\le j<q$, and $B_{hj}=q^{-1}\cos(h\theta_j)$, $0\le h<q$. The matrices $P_j=(\cos((s-t)\theta_j))_{s,t=0}^{q-1}$ are positive semidefinite by the cosine subtraction formula. Summing the geometric progression gives $\sum_j\cos(\ell\theta_j)=0$ for $1\le\ell<2q$. Thus
+\[
+ q^{-1}\sum_jP_j=I,\quad BB^\top=\operatorname{diag}(1/q,1/(2q),\ldots,1/(2q)),
+ \qquad T_q(Bu)=q^{-1}\sum_j u_jP_j.
+\]
+For $\|u\|_\infty\le b$ this last matrix lies between $-bI$ and $bI$. Give the coordinates $u_j$ independent densities $b^{-1}\cos^2(\pi u_j/(2b))$ on $[-b,b]$ and zero elsewhere. Their scalar Fisher information is $\pi^2/b^2$ by direct integration. The prior information of the translated coordinates $Bu$ is
+\[
+ J_\pi=(\pi^2/b^2)(BB^\top)^{-1}\preceq 2\pi^2 q b^{-2} I .
+\]
+\newpage
+\paragraph{Lower bound in Theorem \ref{one}.}
+Take $q=d$, $0<b<r/2$ and $T=H-bI+T_d(Bu)$. The support satisfies
+\[
+ T_0\preceq H-2bI\preceq T\preceq H,\qquad T\succeq(1-2b/r)H.
+\]
+The first display puts the entire support in $\cC_r$. The second inequality uses $H\succeq rI$. Let $Z$ be the score of the joint density of the parameter and observations with respect to the lag coordinates. The data score has conditional mean zero. Tensor order after inversion gives
+\[
+ K=\E ZZ^\top=n\E J_S(T)+J_\pi
+ \preceq n(1-2b/r)^{-2}J_S(H)+2\pi^2 d b^{-2}I.
+\]
+Integration by parts gives $\E[(\widehat t-t)Z^\top]=I$. The compactly supported density extends to a continuously differentiable function vanishing at the boundary, and $T\succeq(r-2b)I$ throughout the support. These facts justify the integration first for bounded estimators. Truncation and Cauchy--Schwarz give the identity for finite Bayes risk. Infinite Bayes risk is immediate. Expanding the second moment of $\widehat t-t-K^{-1}Z$ proves the matrix van Trees bound $\M_S\ge\tr(\Omega K^{-1})$.
+
+Since $\|H\|_{\op}\le3$, $J_S(H)\succeq\operatorname{diag}(|S|,2m_1,\ldots,2m_{d-1})/18\succeq I/9$. With $z=2b/r$ we can bound $K$ by $J_S(H)$ times
+\[
+ n/(1-z)^2+(72\pi^2 d/r^2)/z^2.
+\]
+For $A,B>0$, the minimum of $A/(1-z)^2+B/z^2$ is $(A^{1/3}+B^{1/3})^3$ at $z=B^{1/3}/(A^{1/3}+B^{1/3})$. This proves Theorem \ref{one}. We will also need the unoptimized matrix bound at $b=r/4$,
+\begin{equation}\label{matrix}
+ U_S=4J_S(H)+32\pi^2 L I,\qquad
+ \lambda_S:=n\M_S/d^2\ \ge\ d^{-2}\tr(\Omega U_S^{-1}).
+\end{equation}
+
+\paragraph{Why reduce the prior dimension?}
+For any regular prior supported in a radius-$b$ Toeplitz operator ball in $d$ coordinates, the first column has Euclidean radius at most $b$, so $\tr\operatorname{Cov}(t)\le b^2$. Integration by parts against the prior score gives $J_\pi\succeq\operatorname{Cov}(t)^{-1}$ for a nonsingular prior with zero boundary density. In particular $\lambda_{\max}(J_\pi)\ge d/b^2$. A full-dimensional isotropic bound on prior information therefore cannot save a factor tending to infinity. A suitable submodel can.
+\begin{lemma}\label{ap}
+Let $1\le p\le d$ be an integer, $q=\lceil d/p\rceil$, and $E\subseteq\{0,p,\ldots,(q-1)p\}$. Then
+\[
+ \M_S\ \ge\ \sum_{h\in E}
+ \frac{\omega_h}{4nJ_S(H)_{hh}+32\pi^2 q/r^2}.
+\]
+\end{lemma}
+\newpage
+\begin{proof}
+Embed the $q$-dimensional prior above into the lags $0,p,\ldots,(q-1)p$, with $b=r/4$. Denote the perturbation by $P$. Set all remaining perturbation coordinates to zero. Permuting the indices by residue modulo $p$ makes $P$ a direct sum of copies of $T_q(Bu)$ and its leading principal submatrix of size $q-1$. Thus $\|P\|_{\op}\le b$, and $H-bI+P$ is admissible. Only the perturbation has to split into blocks. The sampled covariance need not do so.
+
+Apply the preceding information inequality in these $q$ coordinates. The other parameters are fixed, so the data information is the corresponding principal submatrix. Keep only the losses indexed by $E$ and use $(K^{-1})_{jj}\ge1/K_{jj}$. This argument integrates every retained term against the same prior.
+\end{proof}
+\sh{An obstruction for small samples}
+Return to the MA(1) center. Its eigenvalues are $1+2a\cos(\pi j/(d+1))$, $1\le j\le d$, so it remains positive definite at $|a|=1/2$ in finite dimensions.
+\begin{theorem}\label{small}
+For $d\ge6$, every complete design with $k=|S|$ and $k^2\le Qd$ satisfies
+\[
+ \frac{d^2}{384(nQ+\pi^2d/r^2)}
+ \le \M_S\le dr^2.
+ \qquad\text{Consequently}\qquad
+ \R\le384(\pi^2+Q/L).
+\]
+\end{theorem}
+\begin{proof}
+Outputting the center gives the upper bound. For $2\le h\le\lfloor d/2\rfloor$ put
+\[
+ \alpha=\frac{a}{1+r},\quad z=e_h+\alpha(e_{h-1}+e_{h+1}),\quad
+ X_h=m_{h-1}+m_h+m_{h+1}.
+\]
+The symbol of $T(z)$ is $2\cos(h\theta)(1+2\alpha\cos\theta)$. Multiplying its pointwise bounds by the squared modulus of a test polynomial and integrating gives $-2H/(1+r)\preceq T(z)\preceq 2H/(1+r)$. Thus $H_S^{-1/2}D(z)H_S^{-1/2}$ has operator norm at most $2$ and rank at most $2X_h$, since $D(z)$ has at most that many nonzero entries. Hence $z^\top J_S(H)z\le4X_h$. Using $\|z\|^2\le3/2$ and $z_h=1$ gives
+\[
+ (U_S^{-1})_{hh}\ge 1/(z^\top U_S z)\ge 1/(16X_h+48\pi^2L).
+\]
+There are $u=\lfloor d/2\rfloor-1$ terms, $d/4\le u\le d/2$, all with $\omega_h\ge d$. Each positive lag occurs at most three times, so $\sum X_h\le3k(k-1)/2\le3Qd/2$. By Cauchy--Schwarz and \eqref{matrix},
+\[
+ \lambda_S\ge\frac{u^2}{d(24Qd+48\pi^2Lu)}
+ \ge\frac{1}{384(Q+\pi^2 L)}.\qedhere
+\]
+\end{proof}
+\newpage
+\sh{An exact limit at very small sample sizes}
+Theorem \ref{small} only bounds the risk ratio by a constant when $Q/L$ is small. A prior on Fourier projections identifies the limiting constant. This argument is independent of the ruler construction.
+\begin{theorem}\label{weak}
+Let $d\ge6$ and $x=nQr^2/d$. For $4r\le\varepsilon<1$, every complete design with $k^2\le Qd$ and every MA(1) center satisfy
+\[
+ 1-3\sqrt{\varepsilon}-8\sqrt{2x/\varepsilon}
+ \ \le\ \frac{\M_S}{dr^2}\ \le\ 1 .
+\]
+In particular, if $r\to0$ and $x\to0$, then $\R\to1$ uniformly over nonempty design classes.
+\end{theorem}
+\begin{proof}
+Use the mutually orthogonal real Fourier projectors $P_j$ on the cyclic group of order $d$, grouping conjugate frequencies. Each has rank $b_j\in\{1,2\}$ and entries $(b_j/d)\cos(2\pi j(u-v)/d)$, hence is Toeplitz. We choose a set $J$ with
+\[
+ P_J=\sum_{j\in J}P_j\preceq 2T_0/\varepsilon,\qquad
+ \sum_{j\in J}b_j\ge d(1-3\sqrt{\varepsilon}).
+\]
+If $d\sqrt{\varepsilon}\le1$, take all modes since
+$\lambda_{\min}(T_0)\ge 1-\cos(\pi/(d+1))\ge2/(d+1)^2\ge\varepsilon/2$.
+Otherwise add corner entries $a$ or $-a$ to $T_0$. Both resulting matrices are positive semidefinite by diagonal dominance, so $T_0$ dominates half the periodic one. Retain the modes with $1+2a\cos(2\pi j/d)\ge\varepsilon$. All discarded frequencies have angular distance $u$ from the minimum satisfying $2u^2/\pi^2\le1-\cos u<\varepsilon$. Their count with multiplicity is at most $d\sqrt{\varepsilon}+2\le3d\sqrt{\varepsilon}$.
+
+For independent fair signs $\sigma_j$ put $T_\sigma=T_0+r\sum_{j\in J}\sigma_jP_j$. This prior lies in $\cC_r$ and $T_\sigma\succeq T_0/2$. Write $\tau_j=\tr((T_0)_S^{-1}(P_j)_S)$, so $\sum\tau_j\le4k/\sqrt{\varepsilon}$. Indeed, in an eigenbasis of $(T_0)_S$ the trace sum is at most $\sum_i\min(1/\lambda_i,2/\varepsilon)$ by $P_J\preceq I$ and $P_J\preceq2T_0/\varepsilon$. On each consecutive run of length $m$, the $i$th smallest eigenvalue is at least $\min(1,2i^2/(m+1)^2)$ by the path eigenvalue formula. Hence the run contributes at most
+\[
+ m+\int_0^\infty\min\{(m+1)^2/(2t^2),2/\varepsilon\}\,dt
+ =m+2(m+1)/\sqrt{\varepsilon}.
+\]
+For $m\ge2$ this is at most $4m/\sqrt{\varepsilon}$ and a singleton contributes at most one. With all other signs fixed, let $C_-$ denote the sampled covariance at sign $-1$. Whitening by $C_-$ gives the positive increment $V=2r C_-^{-1/2}(P_j)_S C_-^{-1/2}$, with $\tr V\le4r\tau_j$. Thus
+\[
+ D_{\rm KL}(\mathbb P_+\Vert\mathbb P_-)
+ =\tfrac n2\tr(V-\log(I+V))\le\tfrac n4(\tr V)^2\le4nr^2\tau_j^2 .
+\]
+By Pinsker and convexity, total variation is at most $\sqrt{2n}\,r\tau_j$ also after mixing the other signs. This mixed distance equals $\E|m_j|$ for the posterior mean $m_j$ of the fair sign, by the density formula for the posterior. Orthogonality gives Bayes risk $r^2\sum b_j(1-\E m_j^2)$. Use $m_j^2\le |m_j|$, $b_j\le2$ and $k\le\sqrt{Qd}$ to obtain the bound. Taking $\varepsilon=\max(4r,\sqrt x)$ gives a uniform deficit $O(\sqrt r+x^{1/4})$.
+\end{proof}
+\newpage
+\sh{The upper bound for all sample sizes}
+Put $W=\sum_h\omega_h/m_h$. This quantity is common to a homometric pair. From $J_S(H)\succeq\operatorname{diag}(k,2m_1,\ldots,2m_{d-1})/18$ and Theorem \ref{one}, $\lambda_A\le18W/d^2$. Write $t=Q^{1/5}$. If $L\ge t^2$, Theorem \ref{small} gives the desired bound. Assume $L\le t^2$ and consider design $B$.
+
+\paragraph{A test that survives the prior penalty.}
+Conjugating by alternating signs lets us assume $a\le0$. This is an isometry of the experiment and loss after changing the sign of every odd lag. Let $T_*$ denote the MA(1) matrix at $a=-1/2$. Then
+\[
+ H=(1+r)((1-\eta)T_*+\eta I)\succeq T_*/2,\qquad
+ J_B(H)\preceq4J_B(T_*),
+\]
+since $T_*\preceq2I$. Split the positive lags by $D\le m_h<2D$, $D=1,2,4,\ldots$. For an interior lag $h$ with immediate neighbors $g<h<j$ in its own ordered class, let $x=j-g$, $\gamma=(j-h)/x$ and $z=e_h-\gamma e_g-(1-\gamma)e_j$. The three-lag rectangle estimate in \cite[Sec.~2, Eq.~(3)]{v5} gives
+\begin{equation}\label{three}
+ z^\top J_B(T_*)z\ \lesssim\ \min(D^3 x,Dx^3).
+\end{equation}
+Indeed, the sampled boundary covariance splits over consecutive runs. On each ordered pair of runs, the squared Frobenius norm of the three positive diagonals weighted on both sides by the run precision square roots is $O(\min(m^3x,mx^3))$, where $m$ counts the three diagonals in that rectangle. Sum over rectangles using $\sum m<6D$ and include their transposes by the squared triangle inequality. This uses the quadratic-form estimate itself. A bound on the unregularized inverse diagonal alone would not justify the next step.
+
+Since $\|z\|^2\le2$, \eqref{matrix} and \eqref{three} give, for $v_h=(U_B^{-1})_{hh}$,
+\[
+ v_h\ge1/(z^\top U_B z)\gtrsim
+ \big[\min(D^3x,Dx^3)+L\big]^{-1}.
+\]
+If $\min(D^2x,x^3)\le t^3$, then $1/m_h\lesssim t^3 v_h$ since $L\le t^2\le Dt^3$. Otherwise $x>t$ and $D^2x>t^3$. In this case
+\[
+ 1/m_h\le\frac{6x}{t}\,b_t(D),\qquad
+ b_t(D)=\frac{D}{(t+D)(t+2D)}=\frac1{t+D}-\frac1{t+2D}.
+\]
+For $D\le t$ use $(t+D)(t+2D)\le6t^2$ and $D^2x>t^3$. For $D\ge t$ use $(t+D)(t+2D)\le6D^2$ and $x>t$.
+\paragraph{Summation.}
+Each within-class gap enters at most two spans, giving $\sum x\le2d$ per class. Use $\omega_h\le2d$ and $\sum_D b_t(D)=1/(t+1)$. The at most two endpoints in each class cost at most $4/(dD)$ in $W/d^2$, including singleton classes. Lag zero costs at most $1/d$. Hence
+\[
+ W/d^2\le C t^3\lambda_B+9/d+24/t^2.
+\]
+Theorem \ref{small} gives $\lambda_B\gtrsim1/Q$ because $L\le t^2$. With $d\ge Q=t^5$ the remainder is $O(t^3\lambda_B)$. Therefore $\R\lesssim t^3$ in this range. Combining both ranges proves the upper bound of Theorem \ref{main}.
+
+\newpage
+\sh{A common progression gives the matching lower bound}
+We specify the geometric input, since the ratio of inverse information traces by itself would not suffice. At the normalized center $\widetilde H=H/(1+r)$ the spectral minimum is $\eta$. Put $X=\min(Q^{1/5},\eta^{-1/2})$. For sufficiently large $X$, the construction of \cite[Secs.~3--6]{v5} gives an admissible homometric pair $(A,B)$ and a multiple $M$ of ten with
+\[
+ M\asymp X,\quad p=100(6M+6),\quad N=pM^4\le d,\quad
+ F_B(\widetilde H)\lesssim d^2/N .
+\]
+There is a set $E\subseteq p\mathbb N\cap[1,d/2]$ of size $\gtrsim d/p$. At each $h\in E$ there are exactly $M-2$ pairs in $A$, and every endpoint of these pairs has no neighbor at distance one in $A$. The divisibility follows because the period and high shifts are multiples of $N$ and the selected low remainder is a multiple of $p$. The accompanying Lean result \texttt{Lower.arithmetic\_design} records these properties for $M$ between $cX-10$ and $cX$, with an absolute $c>0$. It uses $\eta X^2\le1$ and $X^5\le Q\le d$.
+
+For each $h\in E$, $D_h$ acts only on isolated coordinates. On these coordinates $H_A$ equals $(1+r)I$ and all cross-covariances with the remaining coordinates vanish. Thus
+\[
+ J_A(H)_{hh}=\frac{\|D_h\|_F^2}{2(1+r)^2}=\frac{M-2}{(1+r)^2}.
+\]
+Use Lemma \ref{ap} with this same $p$ for every lag in $E$. Since $q\le2d/p$ and $\omega_h\ge d$ there, while $F_B(H)=(1+r)^2 F_B(\widetilde H)$, we obtain
+\[
+ \M_A\gtrsim\frac{d^2}{npM+d/r^2},\qquad
+ \M_B\lesssim\frac{d^2}{nN}.
+\]
+Consequently, using $\R\ge1$,
+\begin{equation}\label{general}
+ \R\gtrsim 1+\frac{N}{pM+L}\asymp 1+\min\{X^3,X^5/L\}.
+\end{equation}
+If $X$ is bounded, the last lower bound follows from $\R\ge1$ and feasibility at a sufficiently large fixed scale. For $\eta\le Q^{-2/5}$ we have $X=Q^{1/5}$, proving Theorem \ref{main}.
+
+\paragraph{How the sample threshold changes.}
+The full-dimensional estimate in Theorem \ref{one} would require $L=O(1)$ to yield a constant fraction of the inverse-information ratio. At the spectral edge the number of useful lags is only of order $d/p$. Restricting the perturbation to the corresponding progression reduces the dimension of the prior by the same factor. The denominator $pM+L$ then permits $L$ as large as order $Q^{2/5}$, while Theorem \ref{small} rules out the maximal rate if $L/Q^{2/5}$ diverges.
+\newpage
+\sh{Scope and related work}
+\paragraph{Beyond the critical window.}
+If $L\le1$, Theorem \ref{one} transfers the entire inverse-information comparison of \cite[Thm.~1]{v5}, giving $\R\asymp X^3$. For general $L$, one further upper bound is useful. After changing signs, the inverse of $\widetilde H_B$ is the nonnegative series $\sum_{j\ge0}(|a|/(1+r))^j A_B^j$, where $A_B$ is nearest-neighbor adjacency. Its row sums are at most $1/\eta$. Counting closed walks by comparison with the integer line bounds the diagonal by
+\[
+ \sum_{j\ge0}\binom{2j}{j}\left(\frac{|a|}{1+r}\right)^{2j}
+ =\big(1-4a^2/(1+r)^2\big)^{-1/2}\le\eta^{-1/2}.
+\]
+Positive definiteness bounds every entry by the same quantity. Each row of $D_h$ has at most two ones and its total mass is at most $2m_h$. The trace formula then gives $J_B(H)_{hh}\le2m_h\eta^{-3/2}$. Using $(U_B^{-1})_{hh}\ge1/(U_B)_{hh}$ in \eqref{matrix} yields
+\[
+ \R\lesssim\min\{1+Q/L,\, Q^{3/5},\,\eta^{-3/2}+L\}.
+\]
+For the $Q^{3/5}$ term when $L\ge t^2$ use Theorem \ref{small}. Comparison with \eqref{general} leaves a gap in parts of the region $\eta>Q^{-2/5}$ and $L>1$. No universal claim about its critical sample size is made here.
+
+\paragraph{What changes relative to earlier results.}
+Fixed-ruler sampling and lower bounds near the identity appear in \cite{eldar,cheng}. The use of independent Fourier coordinates in circulant submodels also has a precedent in \cite{eldar}. In particular the lower bound of \cite[Remark 5.12]{cheng} applies to unquantized data as well. Its target is operator-norm error in a balanced regime. Quadratic estimation with inverse Fisher weights has a direct precedent in \cite[Eqs.~(24)--(30)]{tegmark}, and the matrix Bayes bound is classical \cite[Thm.~12]{trees}. The proposed contribution is the sharp finite-sample risk ratio under equality of every multiplicity, including the arithmetic submodel in Lemma \ref{ap}. The machine verification covers the ruler construction and finite Fisher algebra. The statistical arguments in this draft require separate review.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{cheng} Z. Cheng and S. Chen. Fixed-threshold one-bit Toeplitz covariance estimation under sparse-ruler sampling. \href{https://arxiv.org/abs/2606.11110}{arXiv:2606.11110}.
+\bibitem{eldar} Y. C. Eldar, J. Li, C. Musco and C. Musco. Sample efficient Toeplitz covariance estimation. \href{https://arxiv.org/abs/1905.05643}{arXiv:1905.05643}.
+\bibitem{trees} E. Gassiat and G. Stoltz. The van Trees inequality in the spirit of H\'ajek and Le Cam. \href{https://arxiv.org/abs/2402.06431}{arXiv:2402.06431}.
+\bibitem{tegmark} M. Tegmark. How to measure CMB power spectra without losing information. \href{https://arxiv.org/abs/astro-ph/9611174}{arXiv:astro-ph/9611174}.
+\bibitem{v5} Sharp joint ratios for a spectral gap and an MA(1) zero. \href{https://github.com/kanami-strinova/homometric-rulers/releases/tag/v5}{Research addendum, release v5}, 16 December 2026.
+\end{thebibliography}
+\end{document}
+

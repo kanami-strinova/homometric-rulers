@@ -1,5 +1,15 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 6 · 16 December 2026
+
+**[Local minimax separation for homometric rulers near a spectral zero](v6/minimax/output/pdf/minimax.pdf)** · [TeX](v6/minimax/minimax.tex) · [Lean theorems](v6/lean/proofs/EndToEnd.lean) · [Verification log](v6/lean/verification.txt) · [中文说明](v6/minimax/README.md) · [v6 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v6)
+
+The [Lean verification](v6/lean/README.md) proves the MA(1) joint Fisher lower bound of order $Q^{3/5}$ from the finite Gaussian information formula. For all sufficiently large real budgets $Q$ and every integer $d\ge Q$, it supplies a complete homometric pair satisfying the budget. The final theorem has no geometric construction hypothesis. A fresh Lean 4.19.0 build checked 51 modules and audited the axioms of 253 declarations. The [progression theorem](v6/lean/proofs/Progression.lean) records additional properties needed for the statistical lower bound.
+
+The new unsigned research draft studies all measurable estimators on a known-center Toeplitz operator-norm ball of radius $r$. For an MA(1) center of first-lag correlation $a$, it derives a worst-case squared Frobenius risk ratio of order $1+\min\{Q^{3/5},nQr^2/d\}$ when $(1-2|a|+r)/(1+r)\le Q^{-2/5}$. Here $n$ counts independent Gaussian samples. At $|a|=1/2$ and $r=Q^{-2/5}$, the sample-size threshold for a ratio of order $Q^{3/5}$ is of order $dQ^{2/5}$.
+
+The minimax results are mathematical arguments pending independent human review. They have not been formalized. The [finite checks](v6/minimax/checks.txt) test intermediate identities. The Lean scope excludes the probability-theoretic derivation of the Gaussian formulas and the complete two-sided statistical theorem. This research was developed with extensive AI assistance.
+
 **[Revised main paper, 42 pages](v5/paper/main-review.pdf)** · **[Revised addendum, 14 pages](v5/paper/addendum-review.pdf)** · [Lean proofs](v5/proofs) · [中文复核记录](v5/README.md) · [v5 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v5)
 
 ## Version 5 · 16 December 2026
