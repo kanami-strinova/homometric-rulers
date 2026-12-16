@@ -1,38 +1,46 @@
-# Sharp risk ratios for homometric sampling in Toeplitz covariance estimation
+# Homometric sampling of Toeplitz covariances
 
-**[Read the manuscript (PDF)](homometric.pdf)** · [LaTeX source](src/homometric.tex) · [Reproducibility notes](supplement/README.md) · [Checksums](SHA256SUMS.txt)
+**[Read the v2 manuscript](v2/output/pdf/budget.pdf)** · [Source and checks](v2/README.md) · [Additional verification](verification/README.md) · [Checksums](SHA256SUMS.txt)
 
-**Version 1 — unsigned research manuscript, 16 December 2026.** This draft has not undergone journal peer review. The acknowledgments describe the extensive use of OpenAI Codex in the research, proofs, writing and verification.
+Two sampling sets may contain exactly the same number of pairs at every distance. Can their estimation errors differ? Can the better design change when an estimator uses several lags jointly?
 
-Two sampling sets are homometric if they have the same number of pairs at every separation. How far apart can their estimation errors be when both sets measure every lag?
+## Version 2 · 16 December 2026
 
-## Results
+*Risk and information in homometric sampling of Toeplitz covariances* extends the original paper. Both manuscripts are unsigned research drafts without journal peer review. Their acknowledgments describe extensive use of AI in the research, proofs, writing and checks.
 
-The paper studies equal-lag averaging for centered real stationary Gaussian observations. The loss is expected squared Frobenius error, with the diagonal estimated. Both designs use the same process, the same number of marks and the same lag multiplicities.
+For the six-mark rulers $A=\{0,1,2,6,8,11\}$ and $B=\{0,1,6,7,9,11\}$, the following values are for a real Gaussian process with unit variance and only one nonzero positive-lag correlation, $r_1=1/3$. All covariance coordinates are estimated, including the diagonal. Smaller values are preferable.
 
-- When the sampling cap $K_d$ satisfies $K_d/\sqrt d\to\infty$ and $K_d/d\to0$, the maximum risk ratio converges to $J=\sum_{t\in\mathbb Z} r_t^2$ for every fixed atomless spectrum. The limit can be infinite. Both growth conditions are necessary for the formula to hold for every square-summable correlation sequence.
-- When the only nonzero positive-lag correlation is $r_2=\delta$, the excess of the maximum ratio over one has order $\delta^2+(K/d)^2|\delta|$ for $|\delta|\le 1/2$ and $C_*\sqrt d\le K\le d$.
-- For $r_t=(1+|t|)^{-1/2}$, the maximum ratio grows logarithmically in $K^2/d$ as this budget diverges.
+| Criterion | A | B | Preferred |
+|---|---:|---:|:---:|
+| Equal-weight squared Frobenius risk | 104.7407 | 104.1852 | B |
+| Optimal signed unbiased weighting within each lag | 104.7147 | 104.1746 | B |
+| Weighted inverse Fisher information for joint estimation | 97.9768 | 99.9859 | A |
 
-## Reproduce the examples
+The reversal holds for $0<|r_1|\le1/2$ in this model. See Section 6.5 and the [rational certificate](v2/check_fisher.py). The example uses a published pair of rulers credited in the paper.
 
-Run the following from the repository root with Python 3.10 or later. No additional packages are required for verification.
+### Main results
+
+- **Optimal weighting.** For a fixed Gaussian input with spectral density bounded below by a positive constant, suppose $K/\sqrt d\to\infty$ and $K/d\to0$. The worst risk ratio after optimal unbiased weighting within each lag tends to $J=\sum_{t\in\mathbb Z}r_t^2$. The lower limit of the worst ratio of weighted inverse Fisher information bounds is at least $J$. The latter concerns the full local covariance model and does not imply a pointwise lower bound for arbitrary biased procedures.
+- **Sampling budget.** With $K=B\sqrt d$ and fixed first-order moving average correlation $a\ne0$, the asymptotic equal-weight gap from $J$ has order $a^2/B^2$ as $B$ increases after taking dimension limits. For $r_t=(1+|t|)^{-1/2}$ the worst equal-weight ratio is asymptotic to $2\log Q$ whenever $Q=K^2/d\to\infty$ and $Q\le d$.
+- **Linear processes.** For a fixed square-summable filter with independent identically distributed innovations of finite fourth moment, the equal-weight risk differs from its Gaussian counterpart by at most $|\kappa|d$, where $\kappa$ is the innovation excess kurtosis. An all-pass example shows why the sampling density matters.
+
+### Reproduction
+
+Run the following from the repository root with Python 3.10 or later and NumPy. The first command runs the seven v2 checks. The second runs the additional finite checks on v1.
 
 ```sh
-python supplement/verify.py
+python v2/verify.py
+python verification/replay.py --only tests
 ```
 
-Compare the output with [the reference run](supplement/results.txt). These finite checks illustrate the proofs.
+[Build the new paper](v2/README.md) · [Review the sharper lag-two bound and optional Lean proofs](verification/README.md)
 
-## Build the manuscript
+## Version 1 · 16 December 2026
 
-```sh
-cd src
-tectonic homometric.tex
-```
+[Sharp risk ratios for homometric sampling in Toeplitz covariance estimation](homometric.pdf) · [Original release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v1) · [Original README](https://github.com/kanami-strinova/homometric-rulers/blob/v1/README.md) · [Original checks](supplement/README.md)
 
-The vector figure is included. To redraw it, run `python draw_starts.py` in the source directory with ReportLab installed. The unmodified [Bernoulli LaTeX support files](https://github.com/vtex-soft/texsupport.ims_supported-bj) are distributed under their [original license](src/LICENSE-imsart).
+The first manuscript studies equal-lag averaging for real stationary Gaussian observations. Its PDF and source remain at their original paths. Proposition 7.1 of v2 uses a construction from Section 8 of v1.
 
 ## 中文简介
 
-两把尺子的每种距离及其出现次数都完全相同时，采样点的排列仍会影响协方差估计精度。本文研究这一差距在不同采样预算下的最大值，并给出白噪声附近的双参数估计。第 4 节讨论怎样把构造推广到每个充分大的维数，第 7 节给出预算界，第 8 节说明正采样密度下的变化。
+两把尺子能测量的距离和每种距离出现的次数完全相同，采样位置仍会影响估计精度。第 6.5 节给出一对只有六个刻度的尺子。等权平均与逐滞后最优无偏加权都偏好 B，允许跨滞后联合估计时，加权逆 Fisher 信息界却偏好 A。第 5 节研究采样预算，第 7 节讨论非高斯线性过程。附录中的 Lean 证明只覆盖部分有限维命题。

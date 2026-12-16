@@ -1,0 +1,6 @@
+q 3 c 2 T 18 counts tested 12600
+q 5 c 4 T 40 counts tested 28000
+q 7 c 2 T 63 counts tested 35280
+q 4 c 3 T 20 counts tested 14000
+q 2 c 5 T 16 counts tested 13440
+Total end checks 103320
