@@ -1,0 +1,22 @@
+Opening example: 765839/7500 765017/7500 ratio 765839/765017
+Sparse quadratic coefficient for U: 1/69
+Transferred pair, d, k, normalized quadratic coefficient: 104 45 0.00484891
+Transferred pair, d, k, normalized quadratic coefficient: 105 45 0.0045233
+Transferred pair, d, k, normalized quadratic coefficient: 118 45 0.0035368
+Transferred pair, d, k, normalized quadratic coefficient: 127 45 0.0061815
+Transferred pair, d, k, normalized quadratic coefficient: 128 45 0.00592216
+Transferred pair, d, k, normalized quadratic coefficient: 149 45 0.00748081
+Transferred pair, d, k, normalized quadratic coefficient: 555 90 0.00770174
+Transferred pair, d, k, normalized quadratic coefficient: 2300 180 0.01054234
+Transferred pair, d, k, normalized quadratic coefficient: 10000 378 0.01246021
+Transferred pair, d, k, normalized quadratic coefficient: 50000 846 0.01338993
+Transferred pair, d, k, normalized quadratic coefficient: 130000 1359 0.01385357
+Terminal remainders and weights: 3760
+Small rulers: 36 parameter pairs. Figure 1 and reciprocal multiplicities verified.
+Motif, d, rho (0 for skeleton), k, W/d: 22533 0 5904 828.5978
+Motif, d, rho (0 for skeleton), k, W/d: 22534 0 5904 955.0208
+Motif, d, rho (0 for skeleton), k, W/d: 22535 0 5943 820.3576
+Motif, d, rho (0 for skeleton), k, W/d: 65571 1 11781 342.9606
+Motif, d, rho (0 for skeleton), k, W/d: 100034 0.75 15120 386.4797
+Motif, d, rho (0 for skeleton), k, W/d: 150034 0.5 18720 478.3991
+All checks passed.
