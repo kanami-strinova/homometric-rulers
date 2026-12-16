@@ -1,5 +1,20 @@
 # Homometric sampling of Toeplitz covariances
 
+**[Read the 11-page v4 addendum](v4/addendum.pdf)** · [Main paper (v3)](v3/output/pdf/extended.pdf) · [中文说明](v4/README.md) · [Release history](https://github.com/kanami-strinova/homometric-rulers/releases) · [Checksums](SHA256SUMS.txt)
+
+## Version 4 · 16 December 2026
+
+*Sharp joint ratios for a spectral gap and an MA(1) zero* is a research addendum to v3. Theorem 1 gives two growth rates for complete rulers with identical difference counts at every lag. Write $Q=K^2/d$ for the sampling budget. The comparison uses the weighted trace of inverse Fisher information in the full local real Gaussian Toeplitz model with unknown variance.
+
+- **Spectral gap.** For a bounded spectral density that vanishes on one open arc and has a positive lower bound on another, the worst joint ratio has order $Q$ for all sufficiently large $Q$ and every $d\ge Q$. This removes the earlier sufficient condition $d\ge Q^{600}$.
+- **MA(1).** For first-lag correlation $a$ with $|a|\le 1/2$, the worst joint ratio has order $\min\{Q^{3/5},(1-2|a|)^{-3/2}\}$ uniformly in $a$. At $|a|=1/2$ the order is $Q^{3/5}$.
+
+The addendum uses equation (36), Section 10.1 and Lemma 11.2 of the [v3 manuscript](v3/output/pdf/extended.pdf). It is an unsigned AI-assisted research draft pending independent human verification and peer review. The bounds concern the local information criterion and do not cover arbitrary biased estimators.
+
+Run `python v4/verify.py` from the repository root with Python 3.10+ and NumPy to check the v4 file hashes and repeat four sets of finite calculations. These computations test selected parts of the proofs.
+
+[LaTeX source](v4/addendum.tex) · [v4 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v4) · [v4 file checksums](v4/SHA256SUMS.txt)
+
 **[Read the 42-page v3 manuscript](v3/output/pdf/extended.pdf)** · [Source and 13 checks](v3/README.md) · [中文说明](v3/research_zh.md) · [Release history](https://github.com/kanami-strinova/homometric-rulers/releases) · [Checksums](SHA256SUMS.txt)
 
 ## Version 3 · 16 December 2026
@@ -56,6 +71,8 @@ python verification/replay.py --only tests
 The first manuscript studies equal-lag averaging for real stationary Gaussian observations. Its PDF and source remain at their original paths. Proposition 7.1 of v2 uses a construction from Section 8 of v1.
 
 ## 中文简介
+
+[第 4 版研究附录](v4/README.md) 去掉了谱隙结果中额外的维数限制，并给出 MA(1) 在整个相关系数范围内的统一增长阶。边界情形的最坏联合信息比为 $Q^{3/5}$ 阶。请结合第 3 版正文阅读。
 
 [第 3 版](v3/research_zh.md) 增加第 9 至 11 节。在谱密度存在整段缺口并满足定理条件时，联合信息界最坏比值可以随预算线性增长。说明中列出了维数要求和有限核查的范围。
 

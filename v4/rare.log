@@ -1,0 +1,16 @@
+M=10 p=6600 n=6600 z=5 T=86625000
+  nonzero cyclic shifts=6599, minimum filler count=183, main multiplicity at least 183 outside the rare class
+  rare low digits=25, selected count=8, consecutive reflected subrun=6
+  tent width=2, core variance=1/9, nuisance masses all zero
+  correction terms=1715, variance of full estimate in [112929501073, 112929501074] * 10^(-12)
+M=20 p=12600 n=25200 z=6 T=476280000
+  nonzero cyclic shifts=12599, minimum filler count=350, main multiplicity at least 700 outside the rare class
+  rare low digits=60, selected count=18, consecutive reflected subrun=16
+  tent width=5, core variance=1/289, nuisance masses all zero
+  correction terms=26118, variance of full estimate in [5137705127, 5137705128] * 10^(-12)
+M=40 p=24600 n=49200 z=7 T=1265670000
+  nonzero cyclic shifts=24599, minimum filler count=729, main multiplicity at least 1458 outside the rare class
+  rare low digits=70, selected count=38, consecutive reflected subrun=36
+  tent width=10, core variance=1/4489, nuisance masses all zero
+  correction terms=118856, variance of full estimate in [1954203999, 1954204000] * 10^(-12)
+All MA(1) main-block and rational filter checks passed.
