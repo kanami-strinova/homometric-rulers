@@ -1,0 +1,1197 @@
+\documentclass[bj,numbers,preprint,noshowframe]{imsart}
+\usepackage{graphicx}
+% The stock header says "Submitted to Bernoulli" even in preprint mode.
+% Do not imply a submission in this unsigned review copy.
+\setpkgattr{copyright}{text}{\textit{Unsigned manuscript}}
+\makeatletter\def\journal@name{Unsigned manuscript}\makeatother
+\startlocaldefs
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiurl}[2]{\href{https://doi.org/#1}{#2}}
+\endlocaldefs
+\begin{document}
+\begin{frontmatter}
+\title{Risk and information in homometric sampling of Toeplitz covariances}
+\runtitle{Risk and information in homometric sampling}
+\begin{aug}
+\runauthor{Unsigned manuscript}
+\end{aug}
+\begin{abstract}
+How much can the locations of observed pairs matter when their counts agree at every lag? For a stationary real Gaussian process we compare the squared Frobenius risks of Toeplitz covariance estimates on two such sampling sets. With equal weights and an atomless spectrum, the largest risk ratio tends to the sum of squared correlations when the sampling cap grows faster than the square root of dimension but sublinearly. These budget conditions are necessary for the conclusion to hold for all processes of finite correlation energy. At positive density a perturbation of white noise can change the ratio to first order. We quantify the rate of approach for moving averages and power laws. Under a positive lower bound on the spectral density the sparse limit persists with optimal signed weights within each lag, and the corresponding ratio of weighted inverse Fisher information bounds has lower limit at least as large. A six-point example exhibits a reversal of the design ranking under joint estimation. For linear processes the equal-weight comparison transfers uniformly at sublinear caps, but innovation kurtosis can matter at positive density even with white covariance.
+\end{abstract}
+\begin{keyword}[class=MSC2020]
+\kwdgroup[type=primary]{\kwd{62M10}}
+\kwdgroup[type=secondary]{\kwd{62H12}\kwd{05B10}\kwd{62B10}}
+\end{keyword}
+\begin{keyword}
+\kwd{autocovariance estimation}
+\kwd{difference bases}
+\kwd{homometric sets}
+\kwd{sparse rulers}
+\kwd{Toeplitz covariance}
+\end{keyword}
+\end{frontmatter}
+
+\section{Problem and results}\label{sec:intro}
+Consider two sets of observed coordinates,
+\begin{equation}\label{eq:sixpair}
+ A=\{0,1,2,6,8,11\},\qquad B=\{0,1,6,7,9,11\},
+\end{equation}
+from Example~6.3 of \cite{mandereau}. Both realize every separation from one to eleven, twice at separations $1,2,5,6$ and once elsewhere. At lag one the observed products for $A$ share a coordinate, whereas those for $B$ use disjoint coordinates six positions apart. Thus a count of pairs leaves out information about the covariance between their products. We ask how large a discrepancy in estimation accuracy can be hidden by equality of \emph{all} the counts. Section~\ref{sec:six} returns to this example to show how the answer depends on the estimator.
+
+\subsection{Sampling model}
+A complete ruler of span $d-1$ is a set $S\subseteq[0,d-1]$ whose differences include all integers in $[1-d,d-1]$. Intervals in the definitions of rulers and blocks are integer intervals. For each signed lag put
+\[
+ P_h(S)=\{x:x,x+h\in S\},\quad m_h=|P_h(S)|,\quad w_h=d-|h|.
+\]
+Two rulers are homometric if their $m_h$ agree for every $h$. This includes $k=|S|=m_0$.
+
+Let $X$ be a centered real stationary Gaussian process of variance one with correlations $r_t=\E X_0X_t=\int_{\T}e^{it\theta}\,d\mu(\theta)$, where $\mu$ is a symmetric probability measure on the circle $\T=\mathbb R/(2\pi\Z)$. Spectral densities are relative to normalized Haar measure. The mean is known and unit variance sets the scale. From one observation on $S$ estimate each lag by
+\[
+ \widehat r_h=m_h^{-1}\sum_{x\in P_h(S)}X_x X_{x+h},\qquad
+ L_S=\sum_{|h|<d}w_h\,\E(\widehat r_h-r_h)^2 .
+\]
+Thus $L_S$ is the mean squared Frobenius error of the Toeplitz matrix estimate, including the estimated diagonal. Averaging over independent replicates multiplies both losses by the same factor. We compare both designs on the same process, before projection or regularization.
+
+Write $R_d(Q)$ for the maximum of $L_A/L_B$ over ordered homometric complete pairs with $k^2/d\le Q$. The cap is $B_0\sqrt d$ in the alternative parametrization $B_0=\sqrt Q$. Define
+\[
+ R_-(Q)=\liminf_{d\to\infty} R_d(Q),\qquad
+ R_+(Q)=\limsup_{d\to\infty} R_d(Q).
+\]
+It suffices to consider $0<Q\le d$. An equivalent upper bound on the number of marks is $K=\sqrt{Qd}$. We allow $A=B$ and require no exact cardinality. The feasible class is eventually nonempty for every fixed $Q>16$ by Theorem~\ref{th:comb}.
+
+\subsection{Which budgets give a universal limit?}
+Write $J=\sum_{t\in\Z}r_t^2$. The condition $J<\infty$ is equivalent to $\mu$ having a density $f$ in $L^2$, in which case $J=\int f^2$ with respect to normalized Haar measure. This follows by Parseval and uniqueness of Fourier coefficients of finite measures.
+
+\begin{theorem}\label{th:main}
+For any sequence $0<Q_d\le d$ the following are equivalent.
+\begin{enumerate}
+\item The class is eventually nonempty and $R_d(Q_d)\to J$ for every fixed real stationary Gaussian input of finite correlation energy.
+\item The budgets satisfy
+\begin{equation}\label{eq:cap}
+ Q_d\longrightarrow\infty,\qquad Q_d=o(d).
+\end{equation}
+\end{enumerate}
+For each fixed input with $1<J<\infty$, convergence to $J$ already requires $Q_d\to\infty$. Whenever $Q_d\to\infty$, even if the second condition in \eqref{eq:cap} fails, a single sequence of feasible pairs independent of the process attains ratios tending to $J$ simultaneously for all fixed inputs of finite energy. For each fixed atomless spectrum with $J=\infty$ the maximum then tends to infinity. If there are spectral atoms, every ratio is at most $2/\sum_\theta\mu(\{\theta\})^2$.
+\end{theorem}
+
+The two conditions in \eqref{eq:cap} say that $K_d/\sqrt d\to\infty$ and $K_d/d\to0$. The distinction between a single sequence of pairs and a sequence of maxima is essential. Theorem~\ref{th:nonuniv} rules out a common sequence forcing divergence for the entire infinite-energy class. For proper complex observations the finite-energy upper bound holds at every cap (Corollary~\ref{cor:complex}).
+
+To see why positive density matters in the real case, perturb white noise at lag \emph{two}. Take
+\begin{equation}\label{eq:perturb}
+ r_0=1,\qquad r_{\pm2}=\delta,\qquad r_t=0\quad(|t|\notin\{0,2\}),\qquad |\delta|\le1/2 .
+\end{equation}
+The density is $1+2\delta\cos(2\theta)$ and $J=1+2\delta^2$.
+
+\begin{theorem}\label{th:dense}
+There are absolute constants $C_*,c>0$ such that for $C_*\sqrt d\le K\le d$, $\rho=K/d$ and $\delta_-=\max(-\delta,0)$, the process \eqref{eq:perturb} satisfies
+\begin{equation}\label{eq:twoscale}
+ c(\delta^2+\rho^2|\delta|)\ \le\ R_d(K^2/d)-1\
+ \le\frac{2\delta^2+\rho^2|\delta|}{1-\rho^2\delta_-}.
+\end{equation}
+\end{theorem}
+Both $\rho$ and $\delta$ may depend on $d$. At every fixed positive cap density, a sufficiently small fixed nonzero perturbation gives a lower limit strictly above $J$. The linear term comes from triples of consecutive marks. Section~\ref{sec:dense} proves the theorem and a finite bound retaining the individual counts.
+
+\subsection{What changes under optimal weighting?}
+For a Gaussian input with spectral density bounded below by a positive constant, consider $Q_d\to\infty$, $Q_d=o(d)$. Even with optimal signed unbiased weights chosen separately for every lag of each design, the worst ratio tends to the energy $J=\sum_{t\in\Z}r_t^2$. When all covariance parameters are fitted jointly, the supremum of the corresponding ratios of weighted inverse information has lower limit at least $J$ (Theorem~\ref{th:jointcr}). Both comparisons can diverge. Yet a finite pair can have opposite rankings under separate and joint estimation (Section~\ref{sec:six}). For equal weights, Section~\ref{sec:linear} extends the sparse limit to linear processes and exhibits a dense counterexample with white covariance.
+
+\subsection{A sharp order for moving averages}
+For a standardized moving average of order one the only possibly nonzero positive-lag correlation is $r_1=a$, with $0<|a|\le1/2$. Its correlation energy is $J=\sum_{t\in\Z}r_t^2=1+2a^2$.
+
+\begin{theorem}\label{th:ma}
+For this process,
+\begin{equation}\label{eq:ma}
+ \sqrt{27/2}
+ \le\liminf_{Q\to\infty}\frac{Q(J-R_+(Q))}{J-1}
+ \le\limsup_{Q\to\infty}\frac{Q(J-R_-(Q))}{J-1}
+ \le16 .
+\end{equation}
+In particular both gaps are of order $a^2/B_0^2$. No equality of $R_-$ and $R_+$ at fixed $Q$ is assumed.
+\end{theorem}
+
+Section~\ref{sec:dual} improves the first bound to a constant strictly above $63/16$. The constants reflect different constraints. The first uses conservation of the total number of four-point configurations with a prescribed unit step. The upper constant is the cost of a construction with four types of summands. We do not know the optimal constant.
+
+\subsection{The energy of a finite interval}\label{sec:rates}
+For any input define the truncated energy
+\[
+ J_m=1+2\sum_{t=1}^{m-1}(1-t/m)r_t^2,\qquad m=1,2,\ldots,
+\]
+with linear interpolation between successive integers. This is $m$ times the mean squared correlation between two independent uniform positions in an interval of $m$ integers.
+
+\begin{theorem}\label{th:profile}
+For a fixed process with atomless spectrum and any integer $q\ge1$ with $16q<Q$,
+\[
+ R_-(Q)\ge J_q.
+\]
+If in addition $|r_t|$ is nonincreasing for $t\ge0$, then
+\begin{equation}\label{eq:sandwich}
+ J_q\le R_-(Q)\le R_+(Q)\le J_{9Q/16}.
+\end{equation}
+\end{theorem}
+
+For $0<\alpha<\infty$ the sequence $r_t=(1+|t|)^{-\alpha}$ is obtained by mixing the correlations $e^{-s|t|}$ with a gamma law of shape $\alpha$ and rate one, so its spectrum has a density. For either sign in $R_\pm$, Theorem~\ref{th:profile} gives the following orders as $Q\to\infty$.
+\begin{equation}\label{eq:rates}
+\begin{aligned}
+ R_\pm(Q)&\asymp_\alpha Q^{1-2\alpha} &&(0<\alpha<1/2),\\
+ R_\pm(Q)&=2\log Q+O(1) &&(\alpha=1/2),\\
+ J-R_\pm(Q)&\asymp_\alpha Q^{1-2\alpha} &&(1/2<\alpha<1),\\
+ J-R_\pm(Q)&\asymp (\log Q)/Q &&(\alpha=1),\\
+ J-R_\pm(Q)&\asymp_\alpha 1/Q &&(\alpha>1).
+\end{aligned}
+\end{equation}
+All logarithms are natural. The last three lines use, for positive integral $m$,
+\[
+ J-J_m=2\sum_{t\ge m}r_t^2+\frac2m\sum_{t=1}^{m-1}t r_t^2.
+\]
+The first two follow by summing $J_m$ directly. In particular $J_m=2\log m+O(1)$ at the threshold. In Section~\ref{sec:joint} we give a simultaneous range for all five rates. At the threshold the leading equivalent holds for all diverging $Q\le d$. For $d\ge Q^{1+\xi}$ with fixed $\xi>0$ the additive error is bounded. At $Q=d$ it is necessarily unbounded by \eqref{eq:obstruct}.
+
+\subsection{Related results and approach}
+The ruler estimator and its coverage coefficient appear in Eldar et al.\ \cite{eldar}. The redundancy coefficient of Sarangi et al.\ \cite[Definition III.1 in the preprint]{sarangi} also uses inverse counts. These quantities agree on homometric designs. Work on missing observations already accounts for locations through products of sampling indicators \cite{dunsmuir,yajima}. Our comparison fixes the pair counts exactly, allows the observed fraction to vanish and sums over a growing range of lags. The energy $J$ occurs in the large-lag Bartlett variance for complete data \cite{wu}. For long-memory sample autocovariances and for continuous-time mixed spectra see \cite{horvath,elvander}.
+
+The variance calculation is classical \cite{brown,isserlis}. Related sums for complex coarray averaging appear in Chachlakis et al.\ \cite{coarray}. Their criteria include mean-squared-error designs for array models. We impose unbiasedness with all covariance coordinates unknown. For complex Gaussian models, Turmon \cite{turmon} derives bounds for Toeplitz covariance estimation. Turmon and Miller \cite{turmonmiller} compare maximum likelihood estimators with such bounds. The Gaussian information formula is classical. Our question concerns its extremal behavior across complete real-valued sampling designs with identical difference counts.
+
+Higher correlations can distinguish systems with the same diffraction data \cite{ravy}. Section~\ref{sec:identify} characterizes exactly which counts are identified by the risk as the covariance varies. The geometric operation behind our pairs is the direct-sum reflection in \cite{averkov}, within the general algebraic theory of homometry \cite{rosenblatt}.
+
+Our construction uses cyclic difference bases \cite{banakh,singer} and the separation between difference sets and sumsets studied by Haight and Ruzsa \cite{haight,ruzsa}, see also Nathanson \cite{nathanson}. We include the short argument for the precise combination of properties needed here. We use a nearly minimal difference basis with a small sumset to make one orientation of a pair of blocks supply almost every lag. Its reverse contributes at very few residues. A separate integer construction preserves the starting positions when it fills the short and extreme lags. Both the budget calculation and the preservation of the ordinary, noncyclic positions are important.
+
+Two unsigned public drafts \cite{v1,v2} contain earlier versions of these results. The first established the sampling regime and the positive-density effect. The second developed the constant-multiplicity construction, quantitative bounds and extensions to optimal weighting and linear processes. Here we use the same construction for the sparse and positive-density arguments and prove the needed local construction in full. The drafts are cited to record the history of the work.
+
+\section{Risk identities and upper bounds}\label{sec:risk}
+For starts at a given lag put
+\[
+ N_S(h,t)=|P_h(S)\cap(P_h(S)-t)|,\qquad
+ W=W_S=\sum_h w_h/m_h .
+\]
+The four-point count $N_S(h,t)$ is even in each argument and symmetric in $h,t$, since it counts translates of $\{0,h,t,h+t\}$. A nonzero count requires $|h|+|t|\le d-1$. The real Gaussian fourth-moment formula \cite{isserlis} gives
+\begin{align}
+ L_S &= \sum_h w_h(C_h+D_h),\label{eq:loss}\\
+ C_h &=m_h^{-2}\sum_t N_S(h,t)r_t^2,\qquad
+ D_h=m_h^{-2}\sum_t N_S(h,t)r_{t+h}r_{t-h}.\label{eq:pairs}
+\end{align}
+Indeed each ordered pair of starts a distance $t$ apart leaves these two pairings after subtracting the product of means. Thus $1/m_h\le C_h\le1$ and $|D_h|\le1$. All ratios have positive denominators since the lag-zero term is positive. The common $W$ satisfies
+\begin{equation}\label{eq:weight}
+ W\ge \frac{(\sum_h\sqrt{w_h})^2}{k^2}=\frac{(16/9+O(1/d))d^3}{k^2},
+ \qquad W\ge d^3/k^2,
+\end{equation}
+by $\sum_hm_h=k^2$, Cauchy--Schwarz and summation of square roots. The last inequality also follows by using $\sum_h w_h=d^2$ and $\sum_h w_h m_h\le dk^2$.
+
+\medskip\noindent\textit{Spectral atoms.}
+Put $p_h(u)=m_h^{-1}\sum_{x\in P_h}e^{ixu}$. Substitution into \eqref{eq:pairs} and taking real parts give
+\[
+ C_h+D_h=\int_{\T^2}|p_h(\theta+\phi)|^2
+ [1+\cos(h(\theta-\phi))]\,d\mu(\theta)d\mu(\phi).
+\]
+In particular $|D_h|\le C_h$. For each atom $\theta$, the pair $(\theta,-\theta)$ has mass $\mu(\{\theta\})^2$ by symmetry. The integrand there is $1+\cos(2h\theta)$, and it is nonnegative everywhere. As $\sum_h w_h\cos(2h\theta)=|\sum_{j=0}^{d-1}e^{2ij\theta}|^2\ge0$, we have $L_S\ge d^2\sum_\theta\mu(\{\theta\})^2$. The upper bound $2d^2$ proves the atomic assertion in Theorem~\ref{th:main}.
+
+\medskip\noindent\textit{Finite energy at a sublinear cap.}
+If $J<\infty$, set $a_u=\sum_t|r_t r_{t+u}|$. Then $a_u\to0$ as $|u|\to\infty$ by truncating $r$ in $\ell^2$ and applying Cauchy--Schwarz. Since $N_S(h,t)\le m_h$, we have $|D_h|\le a_{2h}/m_h$. Uniformly for $k\le K=o(d)$,
+\begin{equation}\label{eq:uniform}
+ \sum_h w_h|D_h|=o(W),\qquad (1-o(1))W\le L_S\le(J+o(1))W .
+\end{equation}
+Indeed, finitely many lags cost $O(d)=o(W)$ by \eqref{eq:weight}, and outside $[-H,H]$ the second pairing costs at most $W\sup_{|h|>H}a_{2h}$. Send $H$ to infinity and use $1/m_h\le C_h\le J/m_h$.
+
+For $t\ne0$ at least one extreme start leaves $P_h$ under translation by $t$. Thus $N_S(h,t)\le m_h-1$ and $C_h\le J/m_h-(J-1)/m_h^2$. On a subsequence with $Q_d\le B$ we get, uniformly over feasible pairs,
+\[
+ \frac{L_A}{L_B}\le J-(J-1)\frac{\sum_h w_h/m_h^2}{W}+o(1)
+ \le J-\frac{J-1}{B}+o(1)
+\]
+by Cauchy--Schwarz and $W\ge d^2/B$. This proves necessity of the first condition in \eqref{eq:cap} for every fixed input with $1<J<\infty$.
+
+\subsection{Decreasing absolute correlations}
+If $|r_t|$ is nonincreasing for $t\ge0$, then $m_h C_h\le J_{m_h}$. In fact the $i$th and $j$th starts in order have distance at least $|i-j|$. Furthermore,
+\[
+ J_{m+1}-J_m=\frac{2}{m(m+1)}\sum_{t=1}^m t r_t^2
+\]
+is nonincreasing as a sequence of weighted averages of a nonincreasing sequence. Hence $J_x$ is increasing in the weak sense and concave. Jensen's inequality with probabilities $w_h/(m_hW)$ yields
+\begin{equation}\label{eq:jensen}
+ W^{-1}\sum_h w_h C_h(A)\le J_{d^2/W}.
+\end{equation}
+For either design $|D_h|\le |r_{|h|}|$ since one of $|t+h|,|t-h|$ is at least $|h|$. An atomless spectral measure gives
+\begin{equation}\label{eq:wiener}
+ \sum_{|t|\le n}r_t^2=o(n).
+\end{equation}
+To see this, integrate the normalized exponential sum on $[-n,n]$ at $\theta-\phi$ against the product of the spectral measure with itself. Off the diagonal the integrand tends to zero and it is bounded in modulus by one. The diagonal has zero measure. Under the monotonicity assumption this implies $r_t\to0$. The contribution of $D_h$ is therefore $o(d^2)$ uniformly over designs. Combining \eqref{eq:weight} and \eqref{eq:jensen} at fixed $Q$ gives the upper bound in \eqref{eq:sandwich}.
+
+\subsection{A constraint from homometry for moving averages}
+Suppose only $r_{\pm1}=a$ can be nonzero away from zero. Write $\lambda=2a^2$ and $z_S(h)=N_S(h,1)$. In \eqref{eq:pairs} the second pairing equals $C_0$ at zero, $a^2/m_1$ at $|h|=1$, and zero elsewhere. At zero $N_S(0,t)=m_t$. Thus its total contribution $D$ is common and nonnegative. We have
+\[
+ L_S=W+\lambda\sum_h\frac{w_h z_S(h)}{m_h^2}+D,\qquad
+ \sum_hz_S(h)=m_1^2 .
+\]
+The last identity counts ordered pairs of unit gaps by the displacement of their starts.
+
+For a maximizing pair define $\delta=(J-L_A/L_B)/\lambda$, so $0\le\delta\le1$. If $\delta<1$ set $t=\delta/(1-\delta)$, and put
+\[
+ u_h=(z_A(h)-z_B(h))_+/m_h .
+\]
+Since $z_A(h)\le m_h-1$ and $z_B(h)\ge0$, we have $0\le u_h\le1$ and
+\begin{equation}\label{eq:cons}
+ \sum_hm_hu_h\le\min(m_1^2,k^2-m_1^2)\le k^2/2 .
+\end{equation}
+The two bounds follow by dominating the positive part by $z_A(h)$ and by $m_h-z_B(h)$ respectively. Now $(1-\delta)L_B=(L_A-L_B)/\lambda\le W$. On the other hand
+\[
+ \delta L_B=D+\sum_h\frac{w_h}{m_h^2}\big(m_h-z_A(h)+Jz_B(h)\big)
+ \ge \max\left\{\sum_h w_h/m_h^2,\ \sum_h w_h(1-u_h)/m_h\right\}.
+\]
+As $\sum_h w_h/m_h^2\ge W^2/d^2$, this proves $\delta>0$, $W\le td^2$ and $\delta L_B\le t^2d^2$. H\"older's inequality and \eqref{eq:cons} give
+\begin{align*}
+ \sum_h w_h^{1/3}u_h
+ &\le\left(\sum_h w_h u_h/m_h^2\right)^{1/3}
+       \left(\sum_h m_h u_h\right)^{2/3}
+ \le (t^2d^2)^{1/3}(k^2/2)^{2/3},\\
+ \sum_h w_h^{1/3}(1-u_h)
+ &\le\left(\sum_h w_h(1-u_h)/m_h\right)^{1/3}
+       (k^2)^{1/3}(2d)^{1/3}.
+\end{align*}
+For the second line use the factors $(w_h(1-u_h)/m_h)^{1/3}$, $m_h^{1/3}$ and $(1-u_h)^{2/3}$. Adding and dividing by $d^{4/3}$ yields
+\begin{equation}\label{eq:holder}
+ 3/2+O(1/d)\le (tQ/2)^{2/3}+(2Qt^2)^{1/3}.
+\end{equation}
+Take a subsequence approaching $R_+(Q)$ for each fixed $Q$, and then let $Q$ tend to infinity. On any sequence with $Q\delta$ bounded the second term tends to zero and $Qt=Q\delta+o(1)$. If $Q\delta$ is unbounded, only subsequences where it remains bounded can reduce the lower limit to a finite value. This proves the first inequality in \eqref{eq:ma}, including the trivial case $\delta=1$.
+
+
+\subsection{A Fourier refinement}\label{sec:dual}
+One can strengthen the first constant in \eqref{eq:ma}. Write $x_h=|h|/d$, $a(x)=1-\cos(5x)/2$, $b(x)=2(1-x)$ and
+\[
+ g(a,b)=\inf_{s>0}\{a s+b(s^{-2}-s^{-1})\},\qquad
+ G(x)=g(a(x),b(x)).
+\]
+We claim
+\begin{equation}\label{eq:fourier}
+ \liminf_{Q\to\infty}\frac{Q(J-R_+(Q))}{J-1}
+ \ \ge\ 4\int_0^1 G(x)\,dx\ >\ \frac{63}{16}.
+\end{equation}
+Only the last numerical comparison uses a finite rational calculation.
+
+Indeed, $z_A(h)$ counts ordered pairs in $P_1(A)$ at displacement $h$. Its Fourier transform at $5/d$ is the squared modulus of $\sum_{j\in P_1(A)}e^{5ij/d}$. Consequently $\sum_h m_hu_h(1-\cos(5x_h))\le m_1^2$. Add the bound $\sum_h m_h u_h\le k^2-m_1^2$ and divide by two to obtain $\sum_h m_hu_h a(x_h)\le k^2/2$. Furthermore,
+\[
+ \sum_h w_h u_h/m_h^2\le\delta L_B
+ =t(L_A-L_B)/\lambda\le t\sum_h w_hu_h/m_h .
+\]
+Inserting $s=tm_h$ at each lag thus yields $\sum_h u_h G(x_h)\le tk^2/2$. The function $G$ is continuous on $[0,1]$. For $x<1$ the minimizer solves $a(x)s^3+b(x)s-2b(x)=0$ uniquely in $(0,2)$, and at one use $-b(x)/4\le G(x)\le(7/2)(1-x)^{1/3}$, the upper estimate by testing $s=(1-x)^{1/3}$. The second H\"older estimate above gives
+\[
+ d^{-1}\sum_h G(x_h)\le tQ/2+(7/2)(2Qt^2)^{1/3}.
+\]
+The Riemann sum tends to $2\int_0^1G(x)\,dx$. The same subsequence argument as for \eqref{eq:holder} proves the first inequality in \eqref{eq:fourier}. The certificate for the final inequality appears in Section~\ref{sec:cert}.
+
+\subsection{A criterion for attaining the finite limit}
+The identity $\sum_h N_S(h,t)=m_t^2$ shows that the total number of configurations for each fixed displacement $t$ is identical in both rulers. The weights given to those configurations are crucial. Put
+\[
+ \alpha_S(t)=\sum_h\frac{w_h}{m_h W}\frac{N_S(h,t)}{m_h}.
+\]
+Then $0\le\alpha_S(t)\le1$ and $\alpha_S(0)=1$. If $J<\infty$ and $k=o(d)$, Section~\ref{sec:risk} yields $L_S/W=\sum_t r_t^2\alpha_S(t)+o(1)$. It follows that a sequence of ordered homometric pairs has $L_A/L_B\to J$ if and only if
+\[
+ \alpha_A(t)\to1,\qquad \alpha_B(t)\to0
+ \quad\text{for every fixed } t\ne0\text{ with }r_t\ne0.
+\]
+Indeed, a ratio tending to $J$ forces the normalized numerator and denominator to approach $J$ and 1 respectively. Both gaps in the sums are sums of nonnegative terms. Conversely, dominated convergence applies to the two series.
+
+\subsection{Equality for all covariance inputs}\label{sec:identify}
+For fixed homometric rulers, equality of $L_A$ and $L_B$ for every positive definite real Toeplitz covariance is equivalent to equality of the four-point counts $N_S(h,t)$ for all $h,t$. One direction is \eqref{eq:pairs}. For the other, $L_S$ is a homogeneous quadratic polynomial in $r_0,\ldots,r_{d-1}$. Equality on the open positive definite cone forces equality of coefficients. Normalizing $r_0$ is harmless by homogeneity. Even if one restricts to stationary inputs, small coefficient perturbations of white noise are realized by positive trigonometric polynomial densities.
+
+For $h\ge t>0$ and $h+t\le d-1$, put $c_h=2(d-h)/m_h^2$. The coefficient of $r_{h-t}r_{h+t}$ in $L_S$ is
+\[
+ 2(c_h+\mathbf1_{\{h>t\}}c_t)N_S(h,t).
+\]
+Indeed the two indices recover the unordered pair of positive steps. One sums over the signs and, when distinct, the two orders. No square term can contribute. The multiplier is positive, so these coefficients recover $N$ by symmetry, using $N_S(h,0)=m_h$. In signal terminology equality of the counts is equality of the magnitudes of the discrete ambiguity functions \cite{bonami}, since
+\[
+ \left|\sum_{x\in P_h} e^{ix\theta}\right|^2=\sum_t N_S(h,t)e^{it\theta}.
+\]
+The recovery argument uses the real Gaussian cross term. No such inversion is asserted for a proper complex estimator.
+
+\section{The combinatorial construction}\label{sec:construction}
+
+\begin{theorem}\label{th:comb}
+Fix coprime positive integers $q,c$. Given $\epsilon>0$, for every sufficiently large integer $d$ there are two homometric complete rulers $A,B$ of span $d-1$ and size $k$ with
+\[
+ k^2/d\le(16+\epsilon)q .
+\]
+For all but at most $\epsilon d$ positive lags, the starts in $A$ form an interval of exactly $q$ integers and those in $B$ form an arithmetic progression of exactly $q$ terms and step $c$.
+\end{theorem}
+
+For the proof we first prescribe the difference counts of two types of blocks modulo a period $T$, then place translates of the blocks on the integer line. The starts themselves are ordinary integers at both stages. In particular, wrapping the end of a block to its beginning would give an invalid argument.
+
+\subsection{An efficient cyclic difference basis with small sumset}
+We use sets $M\subseteq[1,P-1]$, $m=|M|$, with the following properties along a sequence of increasing moduli.
+\begin{equation}\label{eq:mask}
+ M-M=\Z/P\Z\pmod P,\quad
+ m^2/P\longrightarrow1,\qquad |(M+M)\bmod P|/P\longrightarrow0 .
+\end{equation}
+For completeness, let $b$ be a prime power, $p=b^2+b+1$ and $D\subset[1,p-1]$ a Singer difference set of size $b+1$, translated to avoid zero \cite{singer,banakh}. One construction identifies the quotient of the multiplicative groups of $\mathbb F_{b^3}$ and $\mathbb F_b$ with the cyclic group of order $p$. Take the projective points of any two-dimensional $\mathbb F_b$-subspace. Its translate by a nonscalar is another such plane, distinct since the nonscalar generates the degree-three extension and cannot preserve a proper nonzero subspace. Two distinct planes meet in exactly one projective point. This gives all nonzero differences once.
+
+Use $z$ digits from $D$ in base $p$, with $P=p^z$. For a given residue of a difference, choose the lowest pair of digits modulo $p$, subtract their signed difference and divide by $p$. Iteration proves full coverage even with borrowing. Each digit sum has at most $(b+1)(b+2)/2$ possible integer values. Mapping the tuple of these sums to its residue, with carries, can only reduce the number. Hence
+\begin{equation}\label{eq:singer}
+ m=(b+1)^z,\quad m^2/P=(1+b/p)^z,\quad
+ \frac{|(M+M)\bmod P|}{P}\le\left(\frac{(b+1)(b+2)}{2p}\right)^z.
+\end{equation}
+Taking $b$ to be the smallest power of two at least $z^2$ proves \eqref{eq:mask}. At most $m^2-P$ residues have two or more ordered difference representations.
+
+
+\subsection{Two kinds of blocks}
+Fix $q,c$ as in Theorem~\ref{th:comb}, and take $m>4(c+1)$. Enumerate $M=\{x_i:0\le i<m\}$ and set
+\[
+ L=qm,\qquad H=mP,\qquad T=LH .
+\]
+Use the following integer sets, where a scalar multiple dilates a set.
+\begin{align*}
+ U_1&=LM,& U_2&=q[0,m-1],\\
+ V_1&=[0,q-1]+L(P+3H)[0,m-1],\\
+ V_2&=c[0,q-1]+\{L(x_i+3H(m+i)):0\le i<m\}.
+\end{align*}
+Let $V=V_1\cup V_2$, $v=\max V$, $u=\max(U_1\cup U_2)<T$, $V^+=V$, $V^-=v-V$, and $X_i^\pm=U_i+V^\pm$ for $i=1,2$.
+
+Each of the $2m$ groups in $V$ has $q$ low offsets, distinct modulo $q$. Different groups are separated by more than $2T$. Indeed, within each type consecutive base positions differ by at least $L(3H-P)$, and the gap between the last base of the first type and the first base of the second is $L(2H+P+x_0)$. Each gap remains greater than $2T$ after including the low offsets. Modulo $T$ the high labels of the groups are $Pj$ and $x_i$ in $[0,H-1]$, all different. Each low offset is less than $L$. Consequently
+\begin{equation}\label{eq:separation}
+ [0,q-1]\subseteq V,\qquad
+ (V-V)\cap\big(T\Z\ \cup\ \{a\in q\Z:|a|<T\}\big)=\{0\}.
+\end{equation}
+The sums defining $X_i^\pm$ are direct, meaning that each element has a unique representation, since the $U_i$ consist of multiples of $q$ in $[0,T-1]$. The cost parameter is
+\begin{equation}\label{eq:cost}
+ \frac{[|V|(|U_1|+|U_2|)]^2}{T}=16q\,\frac{m^2}{P}.
+\end{equation}
+
+Consider all ordered pairs $x\in X_1^+$, $y\in X_2^+$ with $y-x$ equal modulo $T$ to a prescribed residue $s+Lr$, $0\le s<L$, $0\le r<H$. The bijection
+\begin{equation}\label{eq:swap}
+ (a_1+b_1,a_2+b_2)\longmapsto(a_1+v-b_2,a_2+v-b_1)
+ \quad(a_i\in U_i,\ b_i\in V)
+\end{equation}
+gives the minus pairs with the same \emph{ordinary} differences. First take $b_1\in V_1$, $b_2\in V_2$. For each $t\in[0,q-1]$, the offset of $b_1$, the low equation is
+\[
+ qj+ci'\equiv s+t\pmod L,\qquad 0\le j<m,\qquad 0\le i'<q.
+\]
+Reduction modulo $q$ gives a unique $i'$, then a unique $j$. Put $e=(qj+ci'-t-s)/L$, which belongs to $\{-1,0,1\}$. The high equation is
+\begin{equation}\label{eq:high}
+ x_i-x_0'-Pj'\equiv r-e\pmod H,\qquad x_0'\in M,\quad 0\le i,j'<m ,
+\end{equation}
+where $a_1=Lx_0'$ and $j'$ indexes the group of $b_1$. Reduction modulo $P$ gives a difference of $M$, after which $j'$ is unique. Thus there are at least $q$ pairs for every residue.
+
+For $c(q-1)\le s\le L-q$, one has $0\le s+t-ci'<L$ and hence $e=0$. For each solution of \eqref{eq:high} all $q$ pairs have the same ordinary difference, since the high groups are fixed and the low difference is exactly $s$. The plus starts are consecutive, while the minus starts have step $c$ since $i'$ runs through $[0,q-1]$. The high solution is unique except on at most $(m^2-P)/P$ of the residues, by \eqref{eq:mask} and the count following \eqref{eq:singer}.
+
+There are three other orientations. In each the carry is again in $\{-1,0,1\}$ since the low differences are between $-L$ and $2L$. For $V_1$ to $V_1$ one must have $r\in -M+e$ modulo $P$. For $V_2$ to $V_2$ the high difference including carry lies in $[-2P-1,P+1]$ modulo $H$. For $V_2$ to $V_1$ one must have $r\in -(M+M)+e$ modulo $P$. Discard the residues admitting any of these orientations and the two end strips of the low digit. Their total fraction is
+\begin{equation}\label{eq:strip}
+ O\left(\frac{c+1}{m}+\frac{m}{P}+\frac{|(M+M)\bmod P|}{P}\right).
+\end{equation}
+Call the remaining residues clean. We have \emph{not} discarded multiple solutions of \eqref{eq:high} in \eqref{eq:strip}. Even then, every minus start is congruent to $v-ci'$ modulo $L$. Any two distinct integers with these allowed residues differ by at least $c$, since $L\ge cq$. This remains true after translating the starts individually by multiples of $T$ and then by one common translation.
+
+\subsection{Completing the integer interval}\label{sec:integer}
+We prove the placement step in detail because a cyclic difference construction by itself does not preserve the end lags.
+
+\begin{lemma}\label{le:lift}
+Suppose $U_i\subseteq[0,u]$, $\min V=0$, $\max V=v$, $q\mid T$, and \eqref{eq:separation} holds. Suppose the sums $X_i^\pm$ are direct and the directed differences from $X_1^+$ to $X_2^+$ cover all residues modulo $T$. Put $F=10+T+u+v$. For $d\ge F^{100}$ sufficiently large there exists $U\subseteq[0,d-1-v]$ such that $S^\pm=U+V^\pm$ are direct, complete and homometric, and
+\begin{equation}\label{eq:size}
+ \frac{|S^\pm|}{\sqrt d}\le
+ \frac{|V|(|U_1|+|U_2|)}{\sqrt T}+O(F^3d^{-1/4}).
+\end{equation}
+Except for $O(F^6d^{3/4})$ positive lags $h$, the pairs at $h$ are in bijection with the block pairs of the corresponding sign with $y-x\equiv h\bmod T$. Each start $x$ is replaced by $x+Y+T i_f$, where $Y$ is common and $i_f$ depends only on $f=(h-y+x)/T$. All implied constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Write $D=d-1$, $E=D-v$, $w=u+v$ and take
+\[
+ t=\lfloor(w+1)/T\rfloor+2,\quad C=2t,\quad K=4C+8 .
+\]
+Let $n\equiv1\bmod t$ be the largest positive integer with $T(n^2+Kn)\le E$. Using the failure of this inequality at $n+t$ gives
+\begin{equation}\label{eq:n}
+ T(n^2+Kn)\le E<T\{n^2+(K+2t+1)n\}
+\end{equation}
+since $t^2+Kt<n$. Indeed $n\asymp\sqrt{d/T}$ and $n\ge F^{49}$ for the stated range, by rounding the positive root down in this progression. In what follows $CT,KT=O(F)$.
+
+Set $I_1=t[0,n-1]$, $I_2=Cn+n[0,n-1]$ and
+\[
+ U_{\rm main}=Y+\big((U_1+TI_1)\cup(U_2+TI_2)\big).
+\]
+Blocks within a type and between types are disjoint after adding $V^\pm$, since $tT>w+1$ and $C=2t$. For every integer
+\[
+ Cn\le f\le n^2+(C-t-1)n
+\]
+there is exactly one representation $f=Cn+nj-ti$ with $0\le i,j<n$. Modulo $n$, coprimality of $t,n$ fixes $i$, and the two bounds on $f$ put $j$ in the required range. Define $i_f=ti$. Thus every lag in
+\[
+ h_0=CnT+w\le h\le h_1=T\{n^2+(C-t-1)n\}-w
+\]
+receives exactly one lift of each block pair in its residue class. Crossings in the opposite direction only give negative lags. Differences within a type occupy $O((w+1)n)$ possible lags, since there are at most $2n-1$ differences of the indices in each progression. By \eqref{eq:n} only $O(Fn)$ positive lags are outside this middle range.
+
+For short lags construct a set $G$ greedily from $[0,v]$ in increasing order, rejecting a point if its difference with any previous selection belongs to $V-V$. It contains zero and $[0,v]\subseteq G+(V-V)$. Hence $[-v,v]\subseteq G-G+V-V$. Put
+\[
+ e=2v+1,\quad a=\left\lceil\sqrt{(C+2)Tn/e}\right\rceil,\qquad
+ U_0=G+e\big([0,a-1]\cup a[1,a]\big).
+\]
+The set in parentheses realizes every difference up to $a^2$ by rounding up to a multiple of $a$. The translates of $G+V^\pm$ are disjoint since they have width at most $2v$, and $G+V^\pm$ is direct. Their differences cover through $ea^2+v\ge h_0$. Also
+\[
+ \ell_0=\max U_0=(C+2)Tn+O(F^2\sqrt n),\qquad
+ |U_0|=O(F^2\sqrt n).
+\]
+
+For the end lags set
+\[
+ A_0=\lceil(v+T+1)/T\rceil,\quad b_0=\lceil\sqrt n\rceil,\quad
+ g=A_0Tb_0,\quad \ell=\lceil(K+2t+3)Tn/g\rceil .
+\]
+Use two end sets
+\[
+ I_{\rm left}=q[0,T/q-1]+A_0T[0,b_0-1],\qquad
+ I_{\rm right}=E-T[0,A_0-1]-g[0,\ell-1].
+\]
+Each is direct with $V^\pm$. On the left the within-group differences are multiples of $q$ of size less than $T$, and different groups are separated by more than $v$. On the right use the prohibition of nonzero multiples of $T$ in \eqref{eq:separation}. The maximum attainable difference is $D$. The deficits from $D$ among differences from left to right include
+\[
+ [0,q-1]+q[0,T/q-1]+T[0,A_0-1]+A_0T[0,b_0-1]+g[0,\ell-1]
+ =[0,\ell g-1].
+\]
+The first summand occurs since $[0,q-1]\subseteq v-(V^\pm-V^\pm)$. By \eqref{eq:n}, $D-\ell g+1\le h_1$, so these differences reach the middle range.
+
+It remains to choose $Y$. Set
+\[
+ U=I_{\rm left}\cup(2g+U_0)\cup U_{\rm main}\cup I_{\rm right},
+ \qquad Y=3g+\ell_0+\theta,\quad 0\le\theta<g.
+\]
+The first three parts in this union are separated in order by more than $v$. Since $T\sqrt n\le g=O(F\sqrt n)$, the maximum of $U_{\rm main}$ is at most
+\[
+ T\{n^2+(2C+1)n\}+O(F^2\sqrt n)<E.
+\]
+Also $\min I_{\rm right}\ge E-\ell g\ge T\{n^2-(2t+3)n\}-g$. Thus only $O(F)$ final blocks of type two can approach the right set within $v$, uniformly in $\theta$, since their spacing is $Tn$. For each such block the right set has at most $A_0$ residues modulo $g$. Forbidding distances at most $v$ between the block of width $u$ and these residues rules out at most $A_0(u+2v+1)$ phases. The total $O(F^3)$ is less than $g$, giving a permissible integer phase.
+
+The sums are now direct and complete. Reflection of $V$ preserves its ordered difference counts, which convolve with those of $U$, proving homometry. Since $\ell=O(F\sqrt n)$ and $A_0=O(F)$, the three added parts contain $O(F^2\sqrt n)$ elements before adding $V^\pm$ and $O(F^3\sqrt n)$ afterwards. The main part has $n|V|(|U_1|+|U_2|)$ marks, proving \eqref{eq:size}. Counting all ordered pairs involving added marks gives $O(F^5 n^{3/2}+F^6n)$ further exceptional lags, also after taking the union over both signs. Since $n\le\sqrt d$, this proves the claimed bound and the bijection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:comb}]
+Use the blocks above with $z$ sufficiently large and then apply Lemma~\ref{le:lift} for all sufficiently large $d$. By \eqref{eq:cost} and \eqref{eq:size} the budget holds. A fraction $\eta$ of the residues excludes at most $\eta d+T$ positive lags. Apply this with \eqref{eq:strip} and the additional fraction $m^2/P-1$ to enforce uniqueness in \eqref{eq:high}. Both tend to zero. For the remaining lags outside the lemma's exception set there are exactly $q$ pairs. For fixed $h$ the $q$ ordinary differences agree, including after \eqref{eq:swap}, so $i_f$ is common to all of them. Their required spacings survive the lift.
+\end{proof}
+
+\section{Sparse limits and positive sampling density}\label{sec:transfer}
+\subsection{From starting positions to risk}
+Write
+\[
+ J_q^{(c)}=1+2\sum_{i=1}^{q-1}(1-i/q)r_{ci}^2.
+\]
+For each fixed coprime pair $q,c$ with $16q<Q$, Theorem~\ref{th:comb} gives, for an atomless spectrum,
+\begin{equation}\label{eq:attain}
+ R_-(Q)\ge J_q/J_q^{(c)} .
+\end{equation}
+Indeed, fix $\epsilon>0$ small enough for the budget. At every nonexceptional positive lag and its negative, $C_h$ equals $J_q/q$ and $J_q^{(c)}/q$ respectively in the two rulers. Negative lag starts are translates of the positive ones. On these lags all start differences $t$ belong to a fixed finite set. By $2|ab|\le a^2+b^2$ and \eqref{eq:wiener}, for each such $t$,
+\[
+ \sum_{|h|<d}|r_{t+h}r_{t-h}|=o(d).
+\]
+The total second pairing there is $o(d^2)$. The exceptional lags and zero contribute at most $O(\epsilon d^2+d)$ to either loss. Divide by $d^2$, take $d\to\infty$ in the resulting bounds, then let $\epsilon\downarrow0$. The denominator tends in this sense to $J_q^{(c)}/q>0$, proving \eqref{eq:attain}.
+
+For fixed $q$, take $c=1+qj$ and average $\sum_{i=1}^{q-1}r_{ci}^2$ over $1\le j\le N$. For each $i$ the indices are distinct and bounded by $q(1+qN)$, so the average tends to zero by \eqref{eq:wiener}. Thus $J_q^{(c)}$ can approach one. This proves Theorem~\ref{th:profile} together with Section~2. For the moving average, $J_q=J-\lambda/q$. Take the largest integer $q<Q/16$. Then $Q/q\to16$, completing the proof of Theorem~\ref{th:ma}.
+
+For general nonincreasing $|r_t|$ with $J<\infty$, the same proof describes the order even without a specified decay law. For integer $m$ the gap is $\sum_{t\ne0}\min(1,|t|/m)r_t^2$. Changing $m$ by a bounded factor changes each weight by at most a bounded factor. It follows from \eqref{eq:sandwich} that
+\[
+ J-R_\pm(Q)\asymp \sum_{t\ne0}\min(1,|t|/Q)r_t^2
+\]
+for every such nonwhite input. For $J=\infty$, concavity and monotonicity give $R_\pm(Q)\asymp J_{\lfloor Q\rfloor}$.
+
+\subsection{A single construction for all finite energies}\label{sec:univ}
+Assume only $Q_d\to\infty$. For each fixed integer $q\ge2$, Theorem~\ref{th:comb} applies with $c=q+1$ and $\epsilon=q^{-3}$. Choose the largest integer
+\[
+ 2\le q\le\min(\sqrt d,Q_d/17)
+\]
+for which there exists such a pair, resolving ties between pairs lexicographically. The choice is finite, depends only on $d,Q_d$ and exists eventually. Since each fixed $q$ is admissible for all large $d$, the chosen $q$ tends to infinity. The actual size satisfies $k^2/d\le17q$, so $k=o(d)$ even when the original cap has positive density.
+
+For any fixed $J<\infty$, the good lags contribute $J_q/q$ and $J_q^{(q+1)}/q$ per unit weight in the two first pairings. The exceptional lags and zero have total weight $O(q^{-3}d^2+d)=o(d^2/q)$. Since $C_h\le1$, $W\sim d^2/q$ and \eqref{eq:uniform} applies at the actual size, we obtain
+\[
+ \frac{L_A}{W}=J_q+o(1)\longrightarrow J,\qquad
+ \frac{L_B}{W}=J_q^{(q+1)}+o(1)\longrightarrow1.
+\]
+The latter limit uses $0\le J_q^{(q+1)}-1\le2\sum_{t\ge q+1}r_t^2$. Rates may depend on the process.
+
+When $Q_d=o(d)$ the matching upper bound follows from \eqref{eq:uniform} for every feasible pair. For atomless spectra with $J=\infty$, use Theorem~\ref{th:profile} at each fixed $Q>16q$ and monotonicity in the budget. Thus $\liminf_d R_d(Q_d)\ge J_q$ for every $q$. Sending $q\to\infty$ gives divergence and uses no upper restriction on $Q_d$ beyond $Q_d\le d$.
+
+\subsection{Why no such sequence works for all infinite energies}\label{sec:quant}
+\begin{theorem}\label{th:nonuniv}
+Given any sequence of homometric complete pairs $(A_d,B_d)$, there is a single absolutely continuous spectral measure with $J=\infty$ and nonnegative, nonincreasing correlations for $t\ge0$, such that both risk ratios are bounded along a subsequence. If $W_{A_d}/d^2\to0$, both ratios can be made to tend to one along that subsequence.
+\end{theorem}
+\begin{proof}
+Write $W_d=W_{A_d}=W_{B_d}$. If $W_d/d^2$ does not tend to zero, choose a subsequence with $W_d\ge c d^2$. Take $r_t=(1+|t|)^{-1/2}$, whose validity follows from the mixture representation in Section~\ref{sec:rates}. Positivity of both pairings gives $L_S\ge W_d$, and $L_S\le2d^2$.
+
+Suppose now $W_d/d^2\to0$. Let $F_m$ denote the Fej\'er kernel of integral one for normalized Haar measure, with coefficients $(1-|t|/m)_+$. We construct the density and tail weights
+\[
+ f=\sum_{j\ge1}2^{-j}F_{m_j},\qquad \tau_j=\sum_{i\ge j}2^{-i}=2^{1-j}.
+\]
+At stage $j$, the first $j-1$ terms have a finitely supported coefficient sequence $u$ with energy $B_j=\sum_t u_t^2$. Choose an increasing dimension $d_j$ such that
+\[
+ B_j W_{d_j}\le j^{-2}\tau_j^2 d_j^2,\qquad d_j\tau_j^2\ge j.
+\]
+Choose $m_j$ larger than its predecessor and at least $j d_j$. This defines a nonnegative density of integral one. For $|t|<d_j$ the remaining coefficients $v_t=r_t-u_t$ satisfy
+\[
+ (1-1/j)\tau_j\le v_t\le\tau_j.
+\]
+In particular $J\ge d_j(1-1/j)^2\tau_j^2$ for each $j$, hence $J=\infty$.
+
+At dimension $d_j$, the contribution from $v$ alone in \eqref{eq:loss} is between $2(1-1/j)^2\tau_j^2d_j^2$ and $2\tau_j^2d_j^2$. The $u$ contribution is at most $2B_j W_{d_j}$, using $N_S(h,t)\le m_h$ and $2|xy|\le x^2+y^2$ in the second pairing. For every shift $c$, the weighted average of $|u_{t+c}|$ with weights $N_S(h,t)/m_h^2$ is bounded by $\sqrt{B_j/m_h}$. The four mixed terms therefore cost at most
+\[
+ 4\tau_j\sqrt{B_j}\sum_h\frac{w_h}{\sqrt{m_h}}
+ \le4\tau_j d_j\sqrt{B_j W_{d_j}}\le4\tau_j^2 d_j^2/j .
+\]
+Both losses are asymptotic to $2\tau_j^2 d_j^2$, as claimed.
+\end{proof}
+The theorem concerns one sequence selected in advance for all processes. It places no restriction on attaining the large ratios for each specified process.
+
+\subsection{A finite bound for the lag-two perturbation}\label{sec:dense}
+For \eqref{eq:perturb} and $d\ge3$ define $V_*=\sum_h w_h/m_h^2$ and write $\Delta$ for the value in $A$ minus its value in $B$. Direct expansion yields
+\begin{align*}
+ L_S&=F+\delta T_S+\delta^2 U_S,\\
+ F&=W+\frac d k+\delta^2\left(\frac{2d m_2}{k^2}
+                         +\frac{2(d-2)}{m_2}\right),\\
+ T_S&=\frac{4(d-1)N_S(1,1)}{m_1^2},\qquad
+ U_S=2\sum_h\frac{w_h N_S(h,2)}{m_h^2}.
+\end{align*}
+Indeed the linear terms in $D_h$ require $|h|=|t|=1$. Its quadratic terms arise at $h=0$, $|t|=2$ or $|h|=2$, $t=0$, giving the two common contributions displayed in $F$. The first pairing gives $W+\delta^2 U_S$.
+
+Since $N_S(h,t)\le m_h-1$ for $t\ne0$ and $4(m-1)\le m^2$, we have $0\le T_S\le d-1$ and $0\le U_S\le2(W-V_*)$. The pair \eqref{eq:sixpair} has $\Delta T=d-1$. For all pairs $F\ge W$, hence
+\begin{equation}\label{eq:refined}
+ \frac{L_A}{L_B}-1\le
+ \frac{(d-1)|\delta|+2\delta^2(W-V_*)}{W-(d-1)\delta_-}
+ \le\frac{2\delta^2+\rho^2|\delta|}{1-\rho^2\delta_-},
+\end{equation}
+using $(d-1)/W\le\rho^2$ from \eqref{eq:weight}. In particular $L_B\ge W/2$. We also have $L_B\le2JW\le3W$ by the spectral bound on $D_h$ in Section~\ref{sec:risk}.
+
+\subsection{A quadratic effect at the square-root scale}
+Use Theorem~\ref{th:comb} with $q=3$, $c=4$ and $\epsilon=1/100$. For every sufficiently large $d$ this gives a pair with $k^2/d\le49$. At each good lag of either sign, $m_h=3$ and $\Delta N(h,2)=1$. The exceptional lags and zero have total weight at most $2\epsilon d^2+d$. Their contribution to $\Delta U$ is bounded below by minus twice this weight, since $N_S(h,2)\le m_h$. Hence for all sufficiently large $d$,
+\[
+ \Delta U\ge\frac{2}{9}(d^2-2\epsilon d^2-d)-2(2\epsilon d^2+d)
+ \ge d^2/9.
+\]
+The linear term could have either sign. Use $L_B\le2d^2$ on the positive contribution and $L_B\ge W/2\ge d^2/98$ on the negative one. For every $7\sqrt d\le K\le d$,
+\begin{equation}\label{eq:quad}
+ R_d(K^2/d)-1\ge \delta^2/18-98|\delta|/d .
+\end{equation}
+We will absorb the last term with a different design.
+
+\subsection{A local difference with small total variance}
+\begin{lemma}\label{lem:skeleton}
+For absolute constants $C_0,C_1>0$ and $C_0\sqrt d\le K\le d$ there exist homometric complete pairs of size at most $K$ such that
+\[
+ m_1=26,\qquad \Delta N(1,1)=1,\qquad W\le C_1d/\rho^2,\qquad \rho=K/d .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $N=d-34$, $r=\lceil\sqrt N\rceil$, $l=\lfloor N/(9r)\rfloor$ and $V=\{0,12,33\}$. We will construct $U\subseteq[0,N]$ and take
+\[
+ A=U+V,\qquad B=U+(33-V).
+\]
+We may assume $d$ exceeds any required absolute threshold by increasing $C_0$, since $K\le d$. Begin with the deterministic set
+\begin{align*}
+ U_0={}&[0,8]\ \cup\ 9[5,5r]\ \cup\ (50r+\{0,20,31\})\\
+ &{}\cup\{9rt+37\xi:6\le t\le l-10,\ 0\le\xi\le8\}
+ \ \cup\ (N-9[0,8r]).
+\end{align*}
+It has $O(\sqrt d)$ points. The forbidden positive differences are
+\[
+ F=\{1,11,12,13,20,21,22,32,33,34\}.
+\]
+They include the positive differences of $V$, their neighbors and 1. Distinct groups of $U_0$ are separated by more than 34. In the fourth group, gaps are at least $\min(37,9r-296)>34$, and no positive multiple of 9 is in $F$. Thus only the first and third groups can have differences in $F$. Neither has a difference of $12,21$ or $33$. We will require all differences involving any new mark of $U$ and any other mark to avoid $F$. Both sums are then direct and homometric.
+
+Only the first and third groups produce unit gaps in either ruler. The first gives three intervals of length nine, hence 24 unit gaps and 21 consecutive triples. Omitting the shift $50r$, the third gives the triple $31,32,33$ in $A$ and the two isolated pairs $20,21$ and $52,53$ in $B$. These exhaust its unit gaps by direct inspection. This proves the first two assertions.
+
+We check completeness already for $U_0+V$. The set $[0,8]+V$ realizes $[0,41]$, and $9[5,5r]-[0,8]$ realizes $[37,45r]$. For larger lags consider the deficit $s=N+33-h$. The first and last groups realize all deficits from 0 through $72r+8$, by choosing the low offset zero and the high offset 33 from $V$. The fourth and last groups give
+\[
+ s=9rt+37\xi+9j,\qquad 6\le t\le l-10,\quad 0\le j\le8r .
+\]
+For each residue choose $\xi\in[0,8]$ in that residue modulo nine. Since $37\equiv1\pmod9$, the runs in steps of nine overlap for successive $t$, start by $54r+296$ and extend to at least $9rl-18r\ge N-27r$. Since $27r+33\le45r$, there are no missing lags. Homometry gives completeness for the other ruler.
+
+We add points to control the reciprocal counts. Use two candidate sets
+\[
+ I=[200,\lfloor N/2\rfloor-70],\qquad
+ G=\{N-9j:0\le9j\le N/2\}.
+\]
+Delete from both sets each point at distance in $F\cup\{0\}$ from $U_0$. This removes $O(\sqrt d)$ candidates in total. Select each remaining candidate independently with probability $p=\rho/20$. Discard every selected point having another selected point at a distance in $F$, using the original selections for this one simultaneous deletion. Add all survivors to $U_0$.
+
+For a fixed $h\ge2$ there are many candidate pairs except very near the tip. Here and below constants are absolute.
+\begin{itemize}
+\item If $h\le N/4$, use $x,x+h+33$ in $I$, with offsets $33,0$ respectively. Before deletions there are at least $N/4-O(1)$ choices. Their separation exceeds 34.
+\item If $h>N/4$, use $x\in I$ and $N-(s-x)\in G$, with offsets $0,33$. We need $x\equiv s\pmod9$ and
+\[
+ \max(200,s-N/2)\le x\le \min(s,\lfloor N/2\rfloor-70).
+\]
+Since $s<3N/4+33$, the length is at least $s/4-O(1)$, by splitting at $s=N/2$. The separation $h-33$ exceeds 34.
+\end{itemize}
+Each deleted point invalidates at most two pairs at a fixed lag. Thus when $s\ge C_2\sqrt d$ for a sufficiently large absolute $C_2$, at least $c_2(s+1)$ pairs remain for some $c_2>0$.
+
+Here a pair means a pair of candidate points in $U$, before adding offsets. The survival event for a pair uses at most 42 Bernoulli variables, those at its endpoints and their forbidden neighbors. Each variable belongs to at most 42 such events, since each possible endpoint belongs to at most two pairs. Greedily choosing an event and dropping all events sharing one of its variables leaves at least $c_3(s+1)$ mutually independent events. Each has probability at least $p^2(1-p)^{40}\ge c_4\rho^2$. Distinct successes yield distinct starts. Coupling the independent indicators with independent uniforms shows that $m_h$ dominates a binomial variable $Z$ with $n_h\ge c_3(s+1)$ trials and success probability $\pi=c_4\rho^2$ in stochastic order. As $m_h\ge1$ deterministically,
+\[
+ \E[1/m_h]\le 2\E[1/(1+Z)]
+ =\frac{2(1-(1-\pi)^{n_h+1})}{(n_h+1)\pi}
+ \le\frac{C_3}{(s+1)\rho^2}.
+\]
+We only need independence within the selected subfamily at each lag.
+
+Since $w_h=s+1$ for positive lags, these bounds sum to $O(d/\rho^2)$. The lags with $s<C_2\sqrt d$ cost $O(d)$ even with a single pair at each, and $h=0,\pm1$ cost $O(d)$. Thus $\E W=O(d/\rho^2)$. Also $\E|A|\le3|U_0|+3pd\le K/3$ by increasing $C_0$. Markov's inequality for the two quantities gives a realization with $|A|\le K$ and $W\le3\E W$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:dense}]
+Use Lemma~\ref{lem:skeleton}, reversing the ordering when $\delta<0$. The difference of losses is at least $4(d-1)|\delta|/26^2-2\delta^2 W$. Applying the upper bound $3W$ to the denominator of the positive term and the lower bound $W/2$ to that of the negative term gives
+\[
+ R_d(K^2/d)-1\ge a_0 \rho^2|\delta|-4\delta^2
+\]
+for an absolute $a_0>0$. Take a convex combination of this bound with weight $\theta=1/150$ and \eqref{eq:quad} with weight $1-\theta$. The coefficient of $\delta^2$ is positive. Take $C_*$ large enough that $98/d\le\theta a_0\rho^2/2$ whenever $K\ge C_*\sqrt d$, and large enough to meet the absolute dimension thresholds since $K\le d$. This proves the lower bound. The upper bound is \eqref{eq:refined}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+Only necessity of the upper restriction in \eqref{eq:cap} remains. If $Q_d/d$ fails to tend to zero, $K_d\ge\rho_0d$ on a subsequence for some fixed $\rho_0>0$. Take a fixed positive $\delta$ so small that $c\rho_0^2\delta>2\delta^2$ in Theorem~\ref{th:dense}. The maximum ratio then exceeds $J$ by a fixed positive amount along that subsequence.
+\end{proof}
+
+\subsection{Proper complex observations}\label{sec:complex}
+For centered jointly proper complex Gaussian variables let $\E X_iX_j=0$ and $\E X_{x+h}\overline{X_x}=r_h$, with $r_0=1$. Average $X_{x+h}\overline{X_x}$ over starts and use squared complex Frobenius loss. Put $J_{\mathbb C}=\sum_t|r_t|^2$.
+
+\begin{corollary}\label{cor:complex}
+For every fixed atomless spectrum the maximum ratio tends to $J_{\mathbb C}$ whenever $Q_d\to\infty$, even for $Q_d=d$. For finite $J_{\mathbb C}$ this is an upper bound in every feasible dimension.
+\end{corollary}
+\begin{proof}
+Pairing with the conjugate of the second product gives the variance $m_h^{-2}\sum_t N_S(h,t)|r_t|^2$, between $1/m_h$ and $J_{\mathbb C}/m_h$. The pairing that produced the linear term in \eqref{eq:refined} vanishes by properness. The diagonal argument proving \eqref{eq:wiener} applies to any atomless probability measure with $|r_t|^2$ in place of $r_t^2$. Thus the proof of \eqref{eq:attain} and its subsequent averaging over $c$ give a lower limit at least $1+2\sum_{i=1}^{q-1}(1-i/q)|r_i|^2$ for each fixed $q$. Let $q\to\infty$.
+\end{proof}
+
+\section{A simultaneous range of dimensions and budgets}\label{sec:joint}
+The previous arguments fix the multiplicity before sending the dimension to infinity. In particular they do not bound the exceptional fraction by a power of the multiplicity. The next result uses all the clean residues, including those with several high solutions.
+
+\begin{theorem}\label{th:joint}
+Fix $\alpha>0$ and $r_t=(1+|t|)^{-\alpha}$, or fix a moving average as in Theorem~\ref{th:ma}. There exists a constant $C_*$ depending only on the input such that for all sufficiently large $Q$ and all
+\begin{equation}\label{eq:joint}
+ d\ge\exp(C_*\log Q\log\log Q)
+\end{equation}
+we have, with $q=\lfloor Q/[16(1+(\log Q)^{-1/2})]\rfloor$,
+\[
+ J_q-O(Q^{-3})\le R_d(Q)\le J_{9Q/16}+O(Q^{-3}).
+\]
+In particular \eqref{eq:rates} holds with $R_d(Q)$ in place of $R_\pm(Q)$ in this range. For the moving average $J-R_d(Q)\asymp a^2/Q$ with fixed $a\ne0$.
+\end{theorem}
+
+The dimension bound comes from two choices in the construction. We use $z$ of order $\log q$ to make the fraction of unwanted residues polynomially small, and a digit parameter $b$ of order $z^2$ to keep the cost close to $16q$. Thus $\log P$ is of order $\log q\log\log q$. This also leaves room for the polynomial step used to separate starts. Section~\ref{sec:polynomial} gives smaller sufficient dimensions, with the full leading term at the critical exponent.
+
+\begin{proof}
+For the power law take the least $c\ge q^{4/\alpha}$ congruent to one modulo $q$, so $c<q^{4/\alpha}+q$. For the moving average take $c=q+1$. Then $|r_c|^2\le q^{-8}$. Use $z=\lceil32\log q\rceil$ and $b$ the least power of two at least $z^2$. By \eqref{eq:singer}, $m^2/P=1+O(1/z)$, and the sumset fraction is at most $(7/10)^z$ for large $q$. Also $\log m\asymp\log q\log\log q$. Hence $m$ exceeds every fixed power of $q$ eventually, and \eqref{eq:strip} is $O(q^{-6})$. Since $v=O(mT)$,
+\[
+ \log F=O(\log q\log\log q).
+\]
+Choose $C_*$ large enough that $d\ge F^{100}$. By \eqref{eq:size} and \eqref{eq:cost}, $k^2/d\le16q(1+O(1/\log q))\le Q$. The fraction of exceptional lags including zero, the residue rounding error and the exceptions in Lemma~\ref{le:lift} is bounded by
+\[
+ O(q^{-6}+T/d+F^6d^{-1/4})=O(q^{-6}).
+\]
+
+At each remaining lag the starts in the plus ruler partition into disjoint intervals of length $q$, one per high solution. Each such interval contributes $qJ_q$ to $m_h^2 C_h$, and all other contributions are nonnegative. All distinct minus starts differ by at least $c$ by the residue argument after \eqref{eq:strip} and the form of the translations in Lemma~\ref{le:lift}. Therefore
+\[
+ C_h(S^+)\ge J_q/m_h,\qquad C_h(S^-)\le 1/m_h+q^{-8}.
+\]
+For either design $\sum_h w_h |D_h|/d^2=O_\alpha(d^{-\min(\alpha,1/2)})$ for the power law by the monotone bound in Section~2, and $O(d^{-1})$ for the moving average. Both are $O(q^{-6})$ in \eqref{eq:joint}. The omitted lags cost at most $O(q^{-6}d^2)$ in $W$. We obtain
+\[
+ L_{S^+}\ge J_q(W-O(q^{-6}d^2))-O(q^{-6}d^2),\qquad
+ L_{S^-}\le W+O(q^{-6}d^2).
+\]
+As $W\ge d^2/Q$ and $J_q\le q$, this gives the lower bound. For the upper bound on all pairs, use \eqref{eq:jensen}, $d^2/W\le 9Q/16+O(Q/d)$ from \eqref{eq:weight}, $J_Q\le Q$, the fact that $J_x$ has slopes at most one and the same uniform bound on the second pairing. The stated rates now follow by the sums after \eqref{eq:rates}.
+\end{proof}
+
+
+\subsection{Polynomial dimensions}\label{sec:polynomial}
+At the critical exponent one can use a much smaller separation of the dispersed starts. The reason is that the sum of squared correlations in each row grows only logarithmically.
+
+\begin{theorem}\label{th:poly}
+For $r_t=(1+|t|)^{-1/2}$ and any fixed $\xi>0$, uniformly for $d\ge Q^{1+\xi}$ as $Q\to\infty$,
+\[
+ R_d(Q)=2\log Q+O(1).
+\]
+More generally, along every sequence $Q\to\infty$ with $Q\le d$,
+\[
+ R_d(Q)\sim 2\log Q .
+\]
+\end{theorem}
+
+\begin{proof}
+Take the largest odd $q\le Q/20$, the smallest power of two $c\ge(\log q)^4$, $z=\lceil32\log\log q\rceil$, and $b$ the smallest power of two at least $z^2$. The step is coprime to $q$. By \eqref{eq:singer}, $m^2/P=1+o(1)$, $m=q^{o(1)}$ and $m$ exceeds every fixed power of $\log q$ eventually. The fraction in \eqref{eq:strip} is $O((\log q)^{-10})$ since $(7/10)^z\le(\log q)^{-10}$. Here and below factors $q^{o(1)}$ are uniform in $d$.
+
+\medskip\noindent\textit{Placement at the smaller dimension.}
+The dimension condition of Lemma~\ref{le:lift} need not hold, so we check its construction directly. We have $T=q^{1+o(1)}$, $u+v=q^{1+o(1)}$, $t,C,K,A_0=q^{o(1)}$. The selected $n$ satisfies $n\sim\sqrt{d/T}$ and $n\ge q^{\xi/3}$ for large $q$, and \eqref{eq:n} holds since $t^2+Kt<n$. In particular $d\sim Tn^2$. Keep both end sets of the lemma and the placement $2g+U_0$, replacing only $U_0$ by
+\begin{align*}
+ \ell'&=\lceil(C+2)Tn/g\rceil,\\
+ U_0&=I_{\rm left}\ \cup\
+ \big(\max I_{\rm left}+v+1+T[0,A_0-1]+g[0,\ell'-1]\big).
+\end{align*}
+Place this set at $2g+U_0$ as before, retaining both outer end sets. Each part is direct with $V^\pm$ as for the original end sets. They are separated by more than $v$. The second part minus the first is exactly
+\[
+ v+1+q[0,\ell' g/q-1].
+\]
+Indeed reflecting $I_{\rm left}$ about its maximum reproduces that set, and the four progressions fill the indicated multiples of $q$. Thus $\ell_0=\max U_0=\ell'g+v+1-q=(C+2)Tn+O(g+v)$. Here $g=q^{1+o(1)}\sqrt n$ and $\ell,\ell'\le q^{o(1)}\sqrt n$. Thus the main set still ends below $E$, by the same comparison of $2C+1$ with $K$ in the proof of the lemma. Only $q^{o(1)}$ final blocks can approach the right set, since the possible overlap has length at most $q^{1+o(1)}n$ and their spacing is $Tn$. Each excludes at most $A_0(u+2v+1)\le q^{1+o(1)}$ phases. Their total is less than $g$. The directness and coverage arguments therefore apply unchanged.
+
+The three added sets together contain at most $q^{o(1)}\sqrt n$ elements before adding $V^\pm$, by $T/q=q^{o(1)}$ and the bounds just proved. Afterwards there are at most $q^{1+o(1)}\sqrt n$ added marks, versus $4qm^2 n$ main marks. Thus $k^2/d\le(16+o(1))q<Q$.
+
+\medskip\noindent\textit{Multiplicity at the two ends.}
+Both $v+(V^\pm-V^\pm)$ and $v-(V^\pm-V^\pm)$ contain every $ci+j$ with $0\le i,j<q$, using the last and first groups of $V$. Thus for $1\le h\le\ell'g$, the short-lag construction gives
+\[
+ m_h\ge\min(q,1+\lfloor(h-1)/c\rfloor).
+\]
+For each $i$ with $ci\le h-1$, $0\le i<q$, divide $h-1-ci$ by $q$ to choose the multiple of $q$ and remainder $j$. Distinct $i$ give distinct pairs by directness and the distinct last-group offsets. At the far end the same proof uses the deficit $\delta=D-h$ in place of $h-1$ for $0\le\delta<\ell g$. Thus $m_h\ge q$ throughout both end regions apart from at most $cq$ lags at each extreme. This also proves completeness since $\ell'g\ge h_0$ and $D-\ell g+1\le h_1$.
+
+Outside the middle range and on same-type differences set aside at most $q^{1+o(1)}n$ positive lags in total, a fraction at most $q^{o(1)}/n$. For the remaining lags first use only the main marks. There are
+\[
+ q\le m_h^{\rm main}\le |X_1^+|\,|X_2^+|=4q^2m^4
+\]
+pairs in either sign, even at residues excluded by \eqref{eq:strip}.
+
+\medskip\noindent\textit{Effect of the added marks.}
+Let $E_h$ count new pairs at a retained lag in one design. Counting pairs with an added mark gives $\sum_h E_h\le q^{2+o(1)} n^{3/2}$. The change in $C_h$ at this lag is at most
+\[
+ O(E_h\log q/q^2).
+\]
+For $E_h\le q$ every row sum of squared correlations is $O(\log q)$ by integer spacing and the polynomial bound on $m_h^{\rm main}$. The new rows and columns add at most $O(E_h\log q)$ before division by the squared count. Changing that divisor contributes at most the same order after normalization, since the old sum is $O(m_h^{\rm main}\log q)$. For $E_h>q$ bound both $C_h$ by $J_q/q$, since $J_m/m$ decreases by concavity and the interpolation extends concavely to $(0,0)$. This proves the stated change for both cases.
+
+\medskip\noindent\textit{Summing the losses.}
+Let $W_0$ denote the sum of $w_h/m_h^{\rm main}$ over retained lags of both signs. Their total weight is $(1-o(1))d^2$, so by Cauchy--Schwarz and $\sum m_h^{\rm main}\le k^2$ we have $W_0\gtrsim d^2/Q$. Each set-aside positive lag with $m_h\ge q$ has $C_h\le J_q/q$. At either extreme, summing $C_h\le J_{m_h}/m_h$ with the preceding lower bounds for $m_h$ costs at most $O(c\sum_{i=1}^q J_i/i)=O(c\log^2 q)$ before multiplication by $w_h$, on the first or last $cq$ lags. Thus in units of $W_0$ the cost in the first pairing of the added pairs, the set-aside lags and zero is at most
+\[
+ O\left(\frac{q^{o(1)}\log q}{\sqrt n}
+       +\frac{q^{o(1)}\log q}{n}+\frac{q c\log^2 q}{d}\right)
+ =o((\log q)^{-3}).
+\]
+For every design there is a useful sharper estimate for the second pairing. In one row, indexed by a fixed start, one of $|t+h|,|t-h|$ is at least $|h|$ and the smaller is $\big||t|-|h|\big|$. Each possible smaller value occurs at most four times. Summing the $m_h$ entries yields $O(\sqrt{m_h/(1+|h|)})$. Therefore
+\begin{equation}\label{eq:jointD}
+ \sum_h w_h |D_h|
+ \lesssim\sum_h\frac{w_h}{\sqrt{m_h(1+|h|)}}
+ \lesssim\sqrt{Wd\log(2d)}
+\end{equation}
+by Cauchy--Schwarz. For the constructed designs $W\le W_0+o(W_0)$ by the same estimates on the set-aside lags, and $W_0\gtrsim d^2/Q$. Thus the relative error is $O(\sqrt{Q\log(2d)/d})=o((\log q)^{-3})$ in the polynomial range under consideration.
+
+On clean residues, before the additions, the plus design gives $C_h\ge J_q/m_h^{\rm main}$ as before. In the minus design the spacing $c$ gives row sums at most $1+2\sum_{j=1}^{m_h^{\rm main}}(1+cj)^{-1}=1+O((\log q)^{-3})$. The remaining retained residues occupy a fraction $O((\log q)^{-10}+T/d)$ of all lags and satisfy $C_h\le J_q/q$. Their contribution to $W_0$ is $O(W_0(\log q)^{-10})$. Thus
+\[
+ L_{S^+}/W_0\ge J_q-O((\log q)^{-3}),\qquad
+ L_{S^-}/W_0\le1+O((\log q)^{-3}).
+\]
+This gives $R_d(Q)\ge J_q-o(1)$. For any feasible pair the second pairing is nonnegative, so the denominator is at least $W$. Using \eqref{eq:jensen}, \eqref{eq:jointD} and $W\ge d^2/Q$ gives
+\[
+ R_d(Q)\le J_Q+O(\sqrt{Q\log(2d)/d}).
+\]
+This proves the first assertion. For all $Q\le d$ the error is $O(\sqrt{\log(2Q)})$ for large $Q$. For the lower bound use the first assertion with the smaller cap $Q^{1/(1+\xi)}$, by monotonicity of $R_d$ in the cap. This gives a lower limit of at least $2/(1+\xi)$ after division by $\log Q$. Let $\xi\downarrow0$.
+\end{proof}
+
+For completeness, a polynomial dimension also gives each remaining exponent to arbitrary fixed accuracy. More precisely, for fixed $0<\epsilon<1$ and fixed input as in Theorem~\ref{th:joint}, there is $C_\epsilon$ such that for $d\ge Q^{C_\epsilon}$ and large $Q$,
+\begin{equation}\label{eq:near}
+ J_{\lfloor Q^{1-\epsilon}\rfloor}-O(Q^{-3})
+ \le R_d(Q)\le J_{9Q/16}+O(Q^{-3}).
+\end{equation}
+It suffices to treat $\epsilon\le 1/10$, by monotonicity of $J_x$. Set $q=\lfloor Q^{1-\epsilon}\rfloor$, $z=\lceil32\log q\rceil$ and use a sufficiently large \emph{fixed} power of two $b$. Take $c$ as in Theorem~\ref{th:joint} for this $q$. By increasing $b$ we can have $m\ge q^{12}(1+c)$ and
+\[
+ m^2/P=(1+b/p)^z\le q^{\epsilon/2}.
+\]
+These requirements hold eventually since $32\log(b+1)$ grows without bound and $32\log(1+b/p)$ tends to zero. The sumset fraction is still at most $(7/10)^z$ and $m/P=(m^2/P)/m$. Hence the discarded fraction is $O(q^{-6})$, $F$ is polynomial in $Q$, and the budget cost $16qm^2/P$ is $o(Q)$. Use $d\ge F^{100}$ by increasing $C_\epsilon$. Applying the same estimates for the two losses, the additive error in the ratio is $O(Q^2 q^{-6})=O(Q^{-3})$. This proves \eqref{eq:near}.
+
+
+\subsection{An obstruction near full sampling}
+One cannot replace the equivalent in Theorem~\ref{th:poly} by $2\log Q+O(1)$ for all $Q\le d$. In fact, at the same exponent $\alpha=1/2$, uniformly for diverging $Q\le d$,
+\begin{equation}\label{eq:obstruct}
+ R_d(Q)\le 2\log\min\{Q,d/(\log d)^2\}+O(1).
+\end{equation}
+We give the details because the obstruction concerns even the best possible placement of the dispersed starts.
+
+Write $m=m_h$, $H=1+|h|$, $\log^+ y=\max(0,\log y)$. In each row of the second pairing, terms with $|t|\le 2|h|$ sum to $O(1)$ by the row estimate used for \eqref{eq:jointD} restricted to at most $4|h|+1$ terms. At $|t|>2|h|$ the kernel is
+\[
+ ((1+|t|)^2-h^2)^{-1/2}
+ \le (1+|t|)^{-1}+O(h^2/(1+|t|)^3).
+\]
+The error sums to $O(1)$ and the main term sums to at most $2\log^+(m/H)+O(1)$ over $m$ distinct offsets, by taking the nearest available ones. Since $m C_h(A)\le J_m$, for any $M\ge1$,
+\begin{align*}
+ m(C_h(A)+D_h(A))
+ &\le 2\log m+2\log^+(m/H)+O(1)\\
+ &\le 2\log M+2\log^+(m/M)+2\log^+(m^2/(MH))+O(1).
+\end{align*}
+After division by $m$, the two excess terms are respectively $O(1/M)$ and $O(1/\sqrt{MH})$. Summing with $w_h$ gives $O(d^2/M+d\sqrt{d/M})$. Taking $M=Q$ and using $L_B\ge W\ge d^2/Q$ proves the first upper bound.
+
+For the other bound, order the starts in $B$ as $y_1<\cdots<y_m$. For $1\le j\le m/2$, the distances $y_{i+j}-y_i$ sum to at most $jd$ by telescoping. Thus
+\[
+ \sum_{i=1}^{m-j}\frac1{1+y_{i+j}-y_i}
+ \ge\frac{(m-j)^2}{m-j+jd}\ge\frac{m^2}{8jd}.
+\]
+Summation gives $m C_h(B)\ge1+c(m/d)\log m$ for some absolute $c>0$, including $m=1$. In particular $C_h(B)\gtrsim(\log d)/d$, by splitting at $m=\sqrt d$, so $L_B\gtrsim d\log d$.
+
+Set $M=d/(\log d)^2$. For $m\ge M$, the quantity $c(m/d)\log m\log M$ dominates a fixed positive multiple of $m/M$ for large $d$. Since $\log x-\nu x$ is bounded above for every $\nu>0$, we have for all $m$
+\[
+ 2\log M+2\log^+(m/M)\le 2\log M\cdot m C_h(B)+O(1).
+\]
+The remaining excess costs $O(d\sqrt{d/M})=O(d\log d)$ after division and weighting. Using $D_h(B)\ge0$ proves \eqref{eq:obstruct}. In particular at $Q=d$ the loss from $2\log d$ grows at least as $4\log\log d-O(1)$. The matching second term is open here.
+
+
+\section{Optimal weights and joint information}\label{sec:info}
+An interval of product locations leads to a large variance under equal weighting. How much of this penalty can be removed by exploiting all the covariances among products? This section uses a Gaussian model. The density $f$ is with respect to normalized Haar measure on the circle, with $\int f=1$ at the point of evaluation. Assume
+\begin{equation}\label{eq:floor}
+ f\ge\eta>0\quad\text{almost everywhere}.
+\end{equation}
+No upper bound is required. We use $Q_d\to\infty$ and $Q_d=o(d)$, equivalently $\sqrt d\ll K_d\ll d$ in the sense that $K_d/\sqrt d\to\infty$ and $K_d/d\to0$, for $K_d=\sqrt{Q_d d}$.
+
+\medskip\noindent\textit{Separate estimation.}
+For each $0\le h<d$ let $v_h^{\rm sep}(S)$ be the minimum variance of $\sum_{x\in P_h}\alpha_x X_x X_{x+h}$ over real weights summing to one. The weights can depend on the true covariance and can have either sign. This is an oracle comparison under a linear unbiasedness constraint. Define $L_S^{\rm sep}=\sum_{h=0}^{d-1}\omega_h v_h^{\rm sep}(S)$ with $\omega_0=d$ and $\omega_h=2(d-h)$ for $h>0$.
+
+\medskip\noindent\textit{Joint estimation.}
+In the full local model the $d$ covariance coordinates $(r_0,\ldots,r_{d-1})$ vary freely near the evaluation point, including scale. The population covariance on the ruler is $\Sigma=\sum_{j=0}^{d-1}r_j \mathsf M_j$, where $(\mathsf M_j)_{xy}=\mathbf1_{\{|x-y|=j\}}$ for $x,y\in S$. Small perturbations of these coordinates are possible by adding a trigonometric polynomial to $f$ under \eqref{eq:floor}. The real Gaussian information matrix per replicate is
+\[
+ I_{ij}=\tfrac12\tr(\Sigma^{-1}\mathsf M_i\Sigma^{-1}\mathsf M_j).
+\]
+The squared Frobenius loss on the full Toeplitz matrix gives the weighted information bound
+\begin{equation}\label{eq:cr}
+ L_S^{\rm joint}=\sum_{h=0}^{d-1}\omega_h(I^{-1})_{hh}.
+\end{equation}
+An unweighted trace would correspond to a different loss. These weights count entries of the full target matrix.
+
+For either superscript write $R_d^{\rm sep}$ or $R_d^{\rm joint}$ for the same maximum of ordered ratios as before, using the corresponding losses.
+
+\begin{theorem}\label{th:jointcr}
+Under \eqref{eq:floor}, for every sequence of caps specified above,
+\begin{equation}\label{eq:fisher}
+ R_d^{\rm sep}(Q_d)\longrightarrow J,\qquad
+ \liminf_{d\to\infty}R_d^{\rm joint}(Q_d)\ge J .
+\end{equation}
+These statements include $J=\infty$. If $J<\infty$, then
+$\limsup_d R_d^{\rm joint}(Q_d)\le J/\eta^2$.
+\end{theorem}
+
+For example, the power laws of Section~1 satisfy \eqref{eq:floor} since the minimum of the Poisson kernel with parameter $e^{-s}$ is $(1-e^{-s})/(1+e^{-s})$, whose average under the mixing law is positive. Thus for $0<\alpha\le1/2$ even the joint information ratio diverges. For $r_t=\rho^{|t|}$, $0<|\rho|<1$, the lower bound is $(1+\rho^2)/(1-\rho^2)$. The information model still estimates all covariance coordinates, even at a point belonging to this one-parameter family.
+
+\subsection{The variational form of the bound}
+Use the real symmetric matrices on $S$ with Frobenius inner product $\langle\cdot,\cdot\rangle$. Write $\mathcal D=\operatorname{span}\{\mathsf M_j\}$, $\mathcal V(H)=2\Sigma H\Sigma$, and $H_h=\mathsf M_h/\|\mathsf M_h\|_F^2$. The quadratic form $X_S^\top H_h X_S$ is the equal-weight estimate. Direct differentiation of the Gaussian log density gives score
+\[
+ \tfrac12 X_S^\top\Sigma^{-1} \mathsf M_j\Sigma^{-1}X_S
+ -\tfrac12\tr(\Sigma^{-1}\mathsf M_j).
+\]
+Gaussian product covariance then gives $I_{ij}=\langle \mathsf M_i,\mathcal V^{-1}\mathsf M_j\rangle$. Completeness makes the $\mathsf M_j$ independent. It follows that
+\begin{equation}\label{eq:min}
+ (I^{-1})_{hh}=
+ \min_{\langle H,\mathsf M_j\rangle=\mathbf1_{\{j=h\}}\ \forall j}
+     \langle H,\mathcal V H\rangle .
+\end{equation}
+Indeed $\sum_j(I^{-1})_{jh}\mathcal V^{-1}\mathsf M_j$ is feasible and orthogonal in the variance inner product to each feasible perturbation. Thus the joint bound is also the minimum pointwise variance of an unbiased quadratic estimate allowed to use all observed products. In particular
+\[
+ (I^{-1})_{hh}\le v_h^{\rm sep}(S)\le\langle H_h,\mathcal V H_h\rangle.
+\]
+All feasible perturbations of $H_h$ are perpendicular to $\mathcal D$. Since $\mathcal V\ge2\eta^2\,{\rm Id}$, completing a square gives
+\begin{equation}\label{eq:project}
+ 0\le\langle H_h,\mathcal V H_h\rangle-(I^{-1})_{hh}
+ \le\frac{\operatorname{dist}_F(\mathcal V H_h,\mathcal D)^2}{2\eta^2}.
+\end{equation}
+This estimate controls what can be gained by using products at other lags.
+
+\subsection{Why the joint correction is small on intervals}
+First consider any bounded density $\eta\le f\le M$, allowing nonunit mass in this paragraph and the next two. Write $J_q(f)$ for $q^{-1}\sum_{i,j=0}^{q-1}r_{i-j}^2$, with these unnormalized Fourier coefficients. Let $p$ be the Fej\'er mean of order $l$ of $f$, with coefficients $p_t=(1-|t|/(l+1))_+r_t$. Thus $\eta\le p\le M$ and $\|p-f\|_2\to0$. Denote the corresponding covariance by $\Sigma_p$.
+
+Suppose $h>2l$, $h+2l<d$, $P_h=[a,a+q-1]$, and $m_{h+s}=q$ for $|s|\le2l$, where $q>2l$. For the banded covariance,
+\begin{equation}\label{eq:projectband}
+ \operatorname{dist}_F(2\Sigma_p H_h\Sigma_p,\mathcal D)
+ \le C_{l,M}/q.
+\end{equation}
+Indeed the only possible positive diagonals are $h+s$ with $|s|\le 2l$. At an observed entry $(x,x+h+s)$ on such a diagonal the value is
+\[
+ \frac1q\sum_{i=a}^{a+q-1}p_{x-i}p_{x+s-i}.
+\]
+The reflected diagonal of $H_h$ cannot contribute because $h>2l$. At least $q-4l$ starts lie both in $[a+l,a+q-1-l]$ and in $[a,a+q-1]-s$, since the two runs at lag $h$ are fully observed. There the displayed sum is the same full convolution divided by $q$. Replacing every entry by that constant changes only $O_l(1)$ entries per diagonal, each by $O_M(1/q)$ by Cauchy--Schwarz. This proves \eqref{eq:projectband} including the transposes.
+
+The two runs are disjoint for $h\ge q$. Restrict to such $h$. The nonzero columns of $H_h$ then each have a single entry $1/(2q)$. Every column of $\Sigma-\Sigma_p$ has squared norm at most $\|f-p\|_2^2$ by Parseval, and both covariance operator norms are at most $M$. Consequently
+\[
+ \|\mathcal V H_h-2\Sigma_p H_h\Sigma_p\|_F
+ \le 4M\|f-p\|_2/\sqrt{2q}.
+\]
+The equal-weight variance is $J_q(f)/q+o_{h\to\infty}(1)$ for fixed $q$, by \eqref{eq:pairs} and $r_t\to0$. Equations \eqref{eq:project} and \eqref{eq:projectband} imply
+\begin{equation}\label{eq:localjoint}
+ q(I^{-1})_{hh}\ge J_q(f)
+ -C_{\eta,M}\|f-p\|_2^2-C_{l,M,\eta}/q-o_{h\to\infty}(1).
+\end{equation}
+The limit in the last term holds with all other parameters fixed.
+
+\subsection{Proof of the lower bounds}
+For an unbounded input use $f_M=\min(f,M)$ with $M\ge\eta$. Each variance in \eqref{eq:min} increases weakly with the covariance in positive semidefinite order. Indeed the difference of the Kronecker squares of two ordered positive semidefinite matrices is a sum of two positive semidefinite Kronecker products. Thus one can apply \eqref{eq:localjoint} to $f_M$ for the numerator and retain the original input for the denominator.
+
+Fix $M,l,q$ with $q>2l$. Apply Theorem~\ref{th:comb} to $q$ and a fixed coprime step $c$. In the first ruler discard every lag within $2l$ of an exceptional lag, the ends and the finitely many small lags. This costs at most $(4l+1)\epsilon d+O_{q,l}(1)$ positive lags. On the remaining lags \eqref{eq:localjoint} applies with $f_M$. In the second ruler use the equal-weight upper bound as in Section~\ref{sec:transfer}. The construction fits $Q_d$ eventually. Send $d\to\infty$ and then $\epsilon\downarrow0$, discarding a vanishing weighted average of the final error in \eqref{eq:localjoint}. For both ratios the lower limit is at least
+\[
+ \frac{J_q(f_M)-C_{\eta,M}\|f_M-p\|_2^2-C_{l,M,\eta}/q}{J_q^{(c)}(f)},
+\]
+where $p$ now approximates $f_M$. First let $c\to\infty$ through $1\bmod q$, so the denominator tends to one by the Riemann--Lebesgue lemma. Let $q\to\infty$ next, then $l\to\infty$, and finally $M\to\infty$. Parseval and monotone convergence give $\lim_M\int f_M^2=J$, including infinity since square-summable Fourier coefficients would imply an $L^2$ density. This proves the two lower bounds.
+
+\subsection{Upper bounds for signed weights}
+Suppose $J<\infty$. Recall $a_u=\sum_t |r_t r_{t+u}|\to0$ as $|u|\to\infty$. The equal-weight numerator is at most $(J+o(1))W$ uniformly over feasible designs by \eqref{eq:uniform}. The joint denominator is at least $\eta^2 W$ by \eqref{eq:min}, since the feasible matrix of smallest Frobenius norm is $H_h$.
+
+For separate weights, take the $m=m_h$ starts and let $R$ be their correlation matrix. The covariance of their products is $R\circ R+E_h$, where $\circ$ denotes entrywise multiplication and the row sums of $|E_h|$ are at most $a_{2h}$. By the Schur product theorem $R\circ R\ge\eta\,{\rm Id}$ since $R\ge\eta\,{\rm Id}$ and its diagonal is one. Write $R_{ij}=u_i^\top u_j$ with unit vectors in $\mathbb R^m$. Even for signed weights summing to one,
+\[
+ \alpha^\top(R\circ R)\alpha
+ =\left\|\sum_i\alpha_i u_i u_i^\top\right\|_F^2
+ \ge\frac{\left(\sum_i\alpha_i\right)^2}{m}=\frac1m.
+\]
+Here we used the trace inequality. For sufficiently large $h$ we have $a_{2h}<\eta$, so the variance is at least $(1-a_{2h}/\eta)/m_h$. Discarding finitely many small lags and then increasing the cutoff gives $L_S^{\rm sep}\ge(1-o(1))W$. This proves Theorem~\ref{th:jointcr}.
+
+The information statement compares local bounds with all covariance lags unknown. With $n$ independent replicates the bounds scale by $1/n$. The result imposes no pointwise risk lower bound on arbitrary biased procedures, and it does not establish uniform efficiency of a particular algorithm when $d$ and $n$ grow together.
+
+
+\subsection{A reversal with six observations}\label{sec:six}
+Return to the pair \eqref{eq:sixpair}. The counts at nonnegative lags are $(6,2,2,1,1,2,2,1,1,1,1,1)$. For the moving average with $a=1/3$ the exact losses with free variance are
+\[
+ \begin{array}{c@{\quad}|@{\quad}c@{\quad}c@{\quad}c}
+ & L & L^{\rm sep} & L^{\rm joint}\\ \hline
+ A & 2828/27 & 34870/333 & 2709745/27657\\
+ B & 2813/27 & 6563/63 & 56692/567
+ \end{array}
+\]
+Thus both separate criteria prefer $B$, while the joint information bound prefers $A$. In fact this reversal persists for $0<|a|\le1/2$. At the endpoint use the full finite positive definite Toeplitz model, since the uniform floor \eqref{eq:floor} then fails. With $z=a^2$ and $\Delta$ denoting $A$ minus $B$, the identities are
+\[
+\begin{aligned}
+ \Delta L&=5z,\qquad
+ \Delta L^{\rm sep}=\frac{z(45-27z-43z^2-15z^3)}{(z+3)(3-2z-3z^2)},\\
+ \Delta L^{\rm joint}
+ &=\frac{z(55z^5+273z^4-201z^3-2545z^2+3384z-1530)}
+ {(4-z)(z+3)(6-4z-11z^2)}.
+\end{aligned}
+\]
+All denominators are positive. In the joint numerator the sum of the positive terms inside parentheses at $z=1/4$ is less than $1530$. In the separate numerator the negative terms there have total magnitude less than $45$.
+
+For this pair the extra variance reduction from using contrasts across lags is larger in $A$ than in $B$. For example, the two lag-one products in $A$ have equal variance, so their average $Y=(X_0X_1+X_1X_2)/2$ is optimal within that lag. Yet the contrast $Z=X_1^2-X_2^2$ has zero expectation throughout the model and satisfies
+\[
+ \operatorname{Cov}(Y,Z)=a,\qquad
+ \operatorname{Var}(Z)=4(1-a^2).
+\]
+Using $Y-a Z/[4(1-a^2)]$ reduces the variance by $a^2/[4(1-a^2)]$ at this parameter point. The table accounts for all contrasts in both rulers. On long intervals in the extremal construction the banded approximation is constant on most entries of each affected diagonal, leaving little projection onto contrasts by \eqref{eq:projectband}. Moreover the lag parameters vary freely. Knowing a relation such as $r_h=\rho^h$ would change the information problem by restricting the allowed directions of variation.
+
+Here is a finite certificate for the identities. Index the 21 unordered products by $(x,y)$ with $x\le y$. Their covariance has entries $r_{x-u}r_{y-v}+r_{x-v}r_{y-u}$ of degree at most two in $a$. Adjusting the uniform estimates by all contrasts of expectation zero requires inverting a covariance of size nine, since there are twelve distinct lags. For separate weights each average is projected only onto contrasts formed at that same lag. In either case one subtracts the projection. Even allowing ten contrasts, the determinant has degree at most 20 and the adjusted loss numerator has degree at most 22 by the adjugate formula. A difference therefore has degrees at most 42 and 40. The proposed expressions have degrees at most 12 and 8 in $a$. Clearing denominators gives degree at most 52. The script \texttt{check\_fisher.py} verifies the three identities at $a=j/52$, $-26\le j\le26$, in rational arithmetic, using both product covariance and the Gaussian information formula. These 53 distinct arguments suffice. All inverses exist since the spectral density is positive almost everywhere and the product list has no duplicates.
+
+
+\section{Linear processes beyond Gaussianity}\label{sec:linear}
+Return to the equal-weight estimator. In this section $T_S$ denotes the coefficient of the innovation excess kurtosis. Write $G_S$ for its Gaussian loss at the same covariance and $L_S$ for its loss under the linear process below.
+
+\subsection{A uniform bound on the fourth cumulant term}
+Let $X_x=\sum_{j\in\mathbb Z}a_j\varepsilon_{x-j}$, with real coefficients,
+$\sum a_j^2=1$, and iid centered unit-variance innovations of finite fourth
+moment. Put $\kappa=\mathbb E\varepsilon_0^4-3\ge-2$.
+Define $b_h(j)=a_ja_{j+h}$ and
+\[
+ T_S=\sum_{|h|<d} w_h \sum_{u\in\mathbb Z}
+ \left(\frac1{m_h}\sum_{x\in P_h(S)} b_h(x-u)\right)^2 .
+\]
+Then
+\[
+ L_S=G_S+\kappa T_S,\qquad
+ 0\le T_S\le d,\qquad
+ T_S\le d/k+d(1-\textstyle\sum_j a_j^4).
+\]
+Indeed, the two Gaussian pairings and the term with all four innovation
+indices equal give the displayed decomposition for finite filters. The fourth
+moment of a finite linear combination with coefficients $v$ equals
+$3\|v\|_2^4+\kappa\sum v_j^4$. Thus truncations converge in $L^4$, and
+products converge in $L^2$. Also $b_h$ converges in $\ell^1$ under
+truncation by Cauchy--Schwarz, giving the same formula for infinite filters.
+Convexity bounds the squared norm at lag $h$ by $\|b_h\|_2^2$, and
+$\sum_h\|b_h\|_2^2=(\sum_j a_j^2)^2=1$. At zero, convolution with
+the probability mass $a_j^2$ contracts the squared norm of
+$\mathbf1_S/k$, giving an upper bound of $1/k$ there. More generally each squared norm
+is bounded by $\min(\|b_h\|_2^2,\|b_h\|_1^2/m_h)$.
+
+For any fixed filter, $T_S=o(d)$ whenever all fixed-lag counts
+$m_h\to\infty$, by dominated convergence. Positive sampling density
+alone does not impose this condition. The next example gives pairs with
+$|T_A-T_B|$ of order $d$, ruling out a uniform $O(d/k)$ bound even
+for the difference of two corrections.
+
+\subsection{Uniform transfer at sublinear caps}
+
+Let $K=o(d)$ and consider complete rulers with $k\le K$. The spectral
+density $f$ of the linear process is the squared modulus of the coefficient
+Fourier series, normalized against Haar probability measure. This follows
+from Parseval applied to the coefficient sequence and its shifts.
+We have, uniformly over the rulers,
+\[
+ G_S\ge (1-o(1))W,\qquad
+ |L_S/G_S-1|\le (1+o(1))|\kappa|(K/d)^2 .
+\]
+For the first assertion truncate $f$ at a fixed height $M$, obtaining
+$g=\min(f,M)$ of mass $\beta>0$. The nonnegative spectral integral of Section~\ref{sec:risk} gives $G_S(f)\ge
+\beta^2G_S(g/\beta)$. The normalized truncated spectrum has finite
+correlation energy. The finite-energy lower bound \eqref{eq:uniform} gives
+$G_S(g/\beta)\ge(1-o_M(1))W$. Take the lower limit in dimension for
+fixed $M$, then let $M\to\infty$. The second assertion follows from the bound on $T_S$ and $W\ge d^3/k^2$.
+
+In particular every pair ratio and the maximum ratio have multiplicative
+error $1+O(|\kappa|(K/d)^2)$ relative to the matched Gaussian problem,
+for fixed filter and innovation law. The spectral measure is absolutely continuous. Thus for $K/\sqrt d\to\infty$, $K=o(d)$, the maximum ratio tends to $J$, including infinity, by Theorem~\ref{th:main}.
+
+\subsection{An all-pass counterexample at positive density}
+
+For $0<p\le1/100$, set $x=p^2$ and take the causal all-pass filter, a standard source of uncorrelated dependent data \cite{allpass},
+\[
+ a_0=-p,\qquad a_j=(1-p^2)p^{j-1}\ (j\ge1),\qquad a_j=0\ (j<0).
+\]
+Its squared norm is $p^2+(1-p^2)=1$. At lag $h>0$, the first term
+$-(1-p^2)p^h$ cancels the geometric tail $(1-p^2)p^h$. Thus the
+covariance is exactly the identity, $J=1$, and $G_S=W+d/k$.
+
+\begin{proposition}\label{prop:white} For absolute constants $C_*,c,C>0$, all
+$C_*\sqrt d\le K\le d$, with $\rho=K/d$, satisfy
+\[
+ c\frac{|\kappa|}{2+|\kappa|}\rho^2p^2
+ \ \le\ R_d^{\rm lin}(K^2/d)-1
+ \ \le\ C|\kappa|\rho^2p^2.
+\]
+Here the superscript indicates the maximum ratio for this linear process. In particular,
+at fixed positive cap density and fixed $p$, any nonzero innovation
+excess kurtosis separates the worst ratio from the Gaussian value one.
+For iid white observations the correction would only be $d/k$ for
+the same innovation law before multiplication by $\kappa$. The example distinguishes uncorrelated from
+independent observations.
+
+\end{proposition}
+\begin{proof}
+Expanding $T_S$ gives
+\[
+ T_S=\sum_h\frac{w_h}{m_h^2}\sum_t N_S(h,t) H(h,t),\qquad
+ H(h,t)=\sum_j a_j a_{j+h}a_{j+t}a_{j+h+t}.
+\]
+Shifting the summation index shows evenness separately in $h,t$.
+When $h,t\ge1$ the $j=0$ term and the geometric tail give
+\[
+ H(h,t)=-(1-x)^3 x^{h+t-1}
+   +\frac{(1-x)^4 x^{h+t}}{1-x^2}
+   =-\gamma x^{h+t-1},\qquad
+ \gamma=\frac{(1-x)^3}{1+x}.
+\]
+In a homometric difference the two axes cancel since
+$N_S(0,t)=m_t$ and $N_S(h,0)=m_h$. With $\Delta$ denoting $A-B$,
+\[
+ \Delta T=-4\gamma(d-1)x\frac{\Delta N(1,1)}{m_1^2}+E,\qquad
+ |E|\le4\gamma d x\big((1-x)^{-2}-1\big)\le12\gamma d x^2 .
+\]
+This uses $|\Delta N(h,t)|\le m_h$ and a geometric sum over positive
+$h,t$ except $(1,1)$. In particular
+$|\Delta T|\le4\gamma dx/(1-x)^2\le4dx$.
+
+For every complete ruler $k(k-1)\ge2(d-1)$, and $W\ge d$.
+As $\sum a_j^4\ge(1-x)^4$, the preceding bounds and $\kappa\ge-2$ give
+\[
+ W/2\le W-d/k-8xd\le L_S\le(2+|\kappa|)W
+\]
+for all sufficiently large $d$. Together with $W\ge d/\rho^2$
+this proves the upper bound with $C=8$.
+
+For the lower bound use Lemma~\ref{lem:skeleton}. It gives $m_1=26$,
+$\Delta N(1,1)=1$, $W\le C_1 d/\rho^2$ for every allowed $d,K$.
+Therefore
+\[
+ |\Delta T|\ge4\gamma dx
+ \left(\frac{1-1/d}{26^2}-3x\right)\ge\frac{dx}{2\cdot26^2}.
+\]
+Indeed $d\ge2,\ 3x\le 3/10000<1/(4\cdot26^2)$ and $\gamma\ge1/2$.
+Homometry makes $G_A=G_B$. Order the pair for a nonnegative loss
+difference and use the upper bound on its denominator. This proves
+the claim with $c=1/(2\cdot26^2 C_1)$. Moreover $W\ge d^3/k^2$
+forces $k\ge\rho d/\sqrt{C_1}$, so the example really has positive
+sampling density when $\rho$ is fixed.
+\end{proof}
+
+
+\section{Rational verification of the Fourier constant}\label{sec:cert}
+For reproducibility we specify the entire finite comparison in \eqref{eq:fourier}. Let $n=8192$, $x_i=1-(i/n)^3$ for $0\le i\le n$, and let $\lfloor y\rfloor_* = 10^{-10}\lfloor 10^{10} y\rfloor$. Use
+\[
+ a_i=\left\lfloor 1-\frac12\sum_{j=0}^{12}
+       \frac{(-1)^j(5x_i)^{2j}}{(2j)!}-\frac{225}{16n^2}\right\rfloor_*,
+ \qquad b_i=2(1-x_i).
+\]
+The alternating tail starting at degree 26 bounds the cosine above by this polynomial. Since $|a''|\le25/2$ and the mesh is at most $3/n$, the interpolation error is at most $225/(16n^2)$. Thus the linear interpolant of $a_i$ is below $a(x)$. The function $g$ is nondecreasing in its first variable and jointly concave as an infimum of affine functions. Since $b(x)$ is affine, linear interpolation of lower bounds on $g(a_i,b_i)$ bounds $G(x)$ from below.
+
+Take $v_0=0$. For $i>0$, bracket the root of $a_i s^3+b_i s-2b_i$ by 42 bisections from $[0,2]$, retaining the left half on equality. Denote the resulting interval by $[l_i,u_i]$. Set $v_i=\lfloor a_i l_i+b_i(u_i^{-2}-u_i^{-1})\rfloor_*$. This is valid since $s^{-2}-s^{-1}$ decreases on $(0,2]$. The exact rational calculation in \texttt{design\_dual.py} gives
+\[
+ 4\int_0^1G(x)\,dx\ \ge\
+ 2\sum_{i=0}^{n-1}(v_i+v_{i+1})(x_i-x_{i+1})
+ =\frac{10823330322863535575871}{2748779069440000000000}>\frac{63}{16}.
+\]
+The order of the gap and the simpler constant in \eqref{eq:ma} are independent of this calculation.
+
+\section{Scope and remaining questions}
+Theorem~\ref{th:jointcr} leaves open the exact supremal information ratio. The reversal in Section~\ref{sec:six} cautions against ranking two designs by a single criterion. It remains to analyze constrained or regularized estimation under a specified parameter class. The non-Gaussian extension in Section~\ref{sec:linear} concerns equal weights. The constraint is an upper bound on the number of marks. A construction can be very large even at a modest budget. The dimension condition \eqref{eq:joint} is a sufficient condition obtained from our proof. Whether a polynomial dimension suffices for the exact orders away from the critical exponent remains open here.
+
+For a fixed $Q$, existence of a limiting extremum and its exact value remain open here. For the first-order moving average, a second problem is to determine the sharp asymptotic constant in \eqref{eq:ma}. Even if the combinatorial cost in Theorem~\ref{th:comb} can be lowered, an extremal pair need not have essentially constant multiplicity.
+
+
+\begin{acks}[Acknowledgments]
+\textbf{Statement on AI use.}
+OpenAI Codex developed the mathematical arguments and examples, searched and compared prior work, drafted the text, typeset the manuscript and wrote and ran the computational checks. Additional AI sessions audited portions of the proofs. Independent human verification remains necessary.
+\end{acks}
+
+\begin{supplement}
+\stitle{Finite checks and the rational certificate}
+\sdescription{Python scripts check the integer block and completion constructions on finite examples and verify the six-point identities, the all-pass example and the rational sum in Section~\ref{sec:cert}. The finite tests of the block construction are separate from the proofs of the asymptotic claims.}
+\end{supplement}
+
+\begin{thebibliography}{25}
+\bibitem{allpass} Andrews, B., Davis, R. A. and Breidt, F. J. (2007).
+\doiurl{10.1214/009053606000001316}{Rank-based estimation for all-pass time series models}.
+\textit{Ann. Statist.} \textbf{35} 844--869.
+\bibitem{averkov} Averkov, G. and Langfeld, B. (2016).
+\doiurl{10.1007/s00454-016-9786-2}{Homometry and direct-sum decompositions of lattice-convex sets}.
+\textit{Discrete Comput. Geom.} \textbf{56} 216--249.
+\bibitem{banakh} Banakh, T. O. and Gavrylkiv, V. M. (2019).
+\doiurl{10.1142/S0219498819500816}{Difference bases in cyclic groups}.
+\textit{J. Algebra Appl.} \textbf{18} 1950081.
+\bibitem{bonami} Bonami, A., Garrig\'os, G. and Jaming, P. (2007).
+\doiurl{10.1016/j.acha.2007.04.001}{Discrete radar ambiguity problems}.
+\textit{Appl. Comput. Harmon. Anal.} \textbf{23} 388--414.
+\bibitem{brown} Brown, G. G. and Rutemiller, H. C. (1977).
+\doiurl{10.1287/mnsc.24.2.210}{Means and variances of stochastic vector products with applications to random linear models}.
+\textit{Management Sci.} \textbf{24} 210--216.
+\bibitem{coarray} Chachlakis, D. G., Zhou, T., Ahmad, F. and Markopoulos, P. P. (2021).
+\doiurl{10.1016/j.dsp.2021.103034}{Minimum mean-squared-error autocorrelation processing in coprime arrays}.
+\textit{Digital Signal Process.} \textbf{114} 103034. \ax{2010.11073}.
+\bibitem{dunsmuir} Dunsmuir, W. and Robinson, P. M. (1981).
+\href{https://www.jstor.org/stable/25050279}{Asymptotic theory for time series containing missing and amplitude modulated observations}.
+\textit{Sankhy\=a Ser. A} \textbf{43} 260--281.
+\bibitem{eldar} Eldar, Y. C., Li, J., Musco, C. and Musco, C. (2020).
+\doiurl{10.1137/1.9781611975994.23}{Sample efficient Toeplitz covariance estimation}.
+In \textit{Proceedings of the 2020 ACM--SIAM Symposium on Discrete Algorithms} 378--397. SIAM, Philadelphia. \ax{1905.05643}.
+\bibitem{elvander} Elvander, F. and Karlsson, J. (2023).
+\doiurl{10.1109/TSP.2023.3266474}{Variance analysis of covariance and spectral estimates for mixed-spectrum continuous-time signals}.
+\textit{IEEE Trans. Signal Process.} \textbf{71} 1395--1407.
+\bibitem{haight} Haight, J. A. (1973).
+\doiurl{10.1112/S0025579300003685}{Difference covers which have small $k$-sums for any $k$}.
+\textit{Mathematika} \textbf{20} 109--118.
+\bibitem{horvath} Horv\'ath, L. and Kokoszka, P. (2008).
+\doiurl{10.3150/07-BEJ113}{Sample autocovariances of long-memory time series}.
+\textit{Bernoulli} \textbf{14} 405--418.
+\bibitem{isserlis} Isserlis, L. (1918).
+\doiurl{10.2307/2331932}{On a formula for the product-moment coefficient of any order of a normal frequency distribution in any number of variables}.
+\textit{Biometrika} \textbf{12} 134--139.
+\bibitem{mandereau} Mandereau, J., Ghisi, D., Amiot, E., Andreatta, M. and Agon, C. (2011).
+\doiurl{10.1080/17459737.2011.608819}{$Z$-relation and homometry in musical distributions}.
+\textit{J. Math. Music} \textbf{5} 83--98.
+\bibitem{nathanson} Nathanson, M. B. (2018).
+\doiurl{10.1017/9781316650295.011}{The Haight--Ruzsa method for sets with more differences than multiple sums}.
+In \textit{Connections in Discrete Mathematics: A Celebration of the Work of Ron Graham}
+(S. Butler, J. Cooper and G. Hurlbert, eds.) 173--186. Cambridge Univ. Press, Cambridge.
+\bibitem{ravy} Ravy, S. (2013).
+\doiurl{10.1107/S0108767313022733}{Homometry in the light of coherent beams}.
+\textit{Acta Crystallogr. Sect. A} \textbf{69} 543--548.
+\bibitem{rosenblatt} Rosenblatt, J. and Seymour, P. D. (1982).
+\doiurl{10.1137/0603035}{The structure of homometric sets}.
+\textit{SIAM J. Algebraic Discrete Methods} \textbf{3} 343--350.
+\bibitem{ruzsa} Ruzsa, I. Z. (2016).
+More differences than multiple sums. Preprint, \ax{1601.04146}.
+\bibitem{sarangi} Sarangi, P., H\"uc\"umeno\u{g}lu, M. C., Rajam\"aki, R. and Pal, P. (2023).
+\doiurl{10.1109/TSP.2023.3330670}{Super-resolution with sparse arrays: A nonasymptotic analysis of spatiotemporal trade-offs}.
+\textit{IEEE Trans. Signal Process.} \textbf{71} 4288--4302. \ax{2301.01734}.
+\bibitem{singer} Singer, J. (1938).
+\doiurl{10.1090/S0002-9947-1938-1501951-4}{A theorem in finite projective geometry and some applications to number theory}.
+\textit{Trans. Amer. Math. Soc.} \textbf{43} 377--385.
+\bibitem{turmon} Turmon, M. J. (1994).
+\href{https://www.turmon.org/Papers/cov-est-crlb.pdf}{Cram\'er--Rao bounds for Toeplitz covariance estimation}.
+Technical report, School of Electrical Engineering, Cornell Univ., Ithaca, NY, June.
+\bibitem{turmonmiller} Turmon, M. J. and Miller, M. I. (1994).
+\doiurl{10.1109/78.295210}{Maximum-likelihood estimation of complex sinusoids and Toeplitz covariances}.
+\textit{IEEE Trans. Signal Process.} \textbf{42} 1074--1086.
+\bibitem{v1} Unsigned manuscript (2026).
+\href{https://github.com/kanami-strinova/homometric-rulers/releases/tag/v1}{Sharp risk ratios for homometric sampling in Toeplitz covariance estimation}. GitHub release v1.
+\bibitem{v2} Unsigned manuscript (2026).
+\href{https://github.com/kanami-strinova/homometric-rulers/releases/tag/v2}{Risk and information in homometric sampling of Toeplitz covariances}. GitHub release v2.
+\bibitem{wu} Wu, W. B. and Xiao, H. (2012).
+\doiurl{10.1016/B978-0-444-53858-1.00008-9}{Covariance matrix estimation in time series}.
+In \textit{Time Series Analysis: Methods and Applications}, \textit{Handbook of Statistics} \textbf{30} 187--209. Elsevier, Amsterdam.
+\bibitem{yajima} Yajima, Y. and Nishino, H. (1999).
+Estimation of the autocorrelation function of a stationary time series with missing observations.
+\textit{Sankhy\=a Ser. A} \textbf{61} 189--207.
+\end{thebibliography}
+\end{document}

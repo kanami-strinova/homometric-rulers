@@ -1,0 +1,10 @@
+d=12, A=[0, 1, 2, 6, 8, 11], B=[0, 1, 6, 7, 9, 11]
+Common counts at nonnegative lags: [6, 2, 2, 1, 1, 2, 2, 1, 1, 1, 1, 1]
+p=1/2
+  T_A - T_B from innovations: -286497/327680
+  T_A - T_B from the kernel: -286497/327680
+  Exact agreement at all 12 absolute lags and in total.
+p=1/100
+  T_A - T_B from innovations: -5369482534188963378872103022510083/4883300781250000000000000000000000000
+  T_A - T_B from the kernel: -5369482534188963378872103022510083/4883300781250000000000000000000000000
+  Exact agreement at all 12 absolute lags and in total.

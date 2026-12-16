@@ -1,0 +1,9 @@
+stride 1, q=22, exact product-covariance entries 392
+stride 2, q=44, exact product-covariance entries 392
+stride 3, q=66, exact product-covariance entries 392
+stride 1, r_t=0.3333333, H_t=0.94280904, cutoff-64 error below 1e-9
+stride 1, r_t=-0.4500000, H_t=0.89302855, cutoff-64 error below 1e-9
+stride 1, r_t=0.8000000, H_t=0.82857143, cutoff-64 error below 1e-9
+stride 2, r_t=0.6400000, H_t=0.85549587, cutoff-64 error below 1e-9
+stride 3, r_t=0.5120000, H_t=0.89384058, cutoff-64 error below 1e-9
+All local covariance identities and filter comparisons passed.

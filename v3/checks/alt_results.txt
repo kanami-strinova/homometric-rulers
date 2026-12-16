@@ -1,0 +1,4 @@
+q 4 P 343 m 27 verified lag windows 88
+q 6 P 2197 m 64 verified lag windows 342
+q 8 P 2197 m 64 verified lag windows 440
+q 12 P 2197 m 64 verified lag windows 612

@@ -1,0 +1,10 @@
+MA(1) a = 1/3, dimension 12, one replicate
+Variance  Ruler  Uniform  Lagwise BLUE  Joint GLS = Fisher
+free  A  2828/27  34870/333  2709745/27657
+free  B  2813/27  6563/63  56692/567
+known  A  904/9  904/9  149495/1638
+known  B  899/9  899/9  37613/405
+Verified all rational identities at 53 distinct points.
+For every 0 < |a| <= 1/2, with free or known variance:
+Uniform and lagwise BLUE have lower loss on B.
+Joint GLS and the Fisher bound have lower loss on A.

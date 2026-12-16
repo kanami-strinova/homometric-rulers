@@ -1,0 +1,15 @@
+p=3 n=z=6 A=5 T=113400 profiles=26
+  pairs=900000 rare=37800 selected_unique=1350 boundary_rare=31500 min_nonrare=2
+  plus_empty_radius=27 reflected_starts=25 red_offsets=4 brute_both_signs=True
+p=11 n=z=22 A=5 T=5590200 profiles=73
+  pairs=50820000 rare=508200 selected_unique=22470 boundary_rare=115500 min_nonrare=2
+  plus_empty_radius=99 reflected_starts=425 red_offsets=20 brute_both_signs=False
+p=11 n=z=44 A=5 T=44721600 profiles=231
+  pairs=793760000 rare=4065600 selected_unique=186620 boundary_rare=462000 min_nonrare=4
+  plus_empty_radius=198 reflected_starts=975 red_offsets=40 brute_both_signs=False
+p=11 n=22 alpha=1/2: residual variance in [1747779, 1747780] * 10^(-9)
+p=11 n=44 alpha=1/2: residual variance in [452407, 452408] * 10^(-9)
+p=11 n=88 alpha=1/2: residual variance in [113021, 113022] * 10^(-9)
+p=11 n=176 alpha=1/2: residual variance in [28250, 28251] * 10^(-9)
+p=11 n=352 alpha=1/2: residual variance in [7062, 7063] * 10^(-9)
+All block and rational Fourier checks passed.

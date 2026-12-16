@@ -1,0 +1,12 @@
+P=49, m=9, q=3, c=2, periods=11907, clean=1080, min count=3, maximum on clean=27
+P=49, m=9, q=5, c=2, periods=19845, clean=1800, min count=5, maximum on clean=45
+P=49, m=9, q=7, c=2, periods=27783, clean=2520, min count=7, maximum on clean=63
+P=49, m=9, q=9, c=2, periods=35721, clean=3240, min count=9, maximum on clean=81
+P=49, m=9, q=13, c=2, periods=51597, clean=4680, min count=13, maximum on clean=117
+P=169, m=16, q=3, c=2, periods=129792, clean=28548, min count=3, maximum on clean=48
+P=169, m=16, q=5, c=2, periods=216320, clean=47580, min count=5, maximum on clean=80
+P=169, m=16, q=4, c=3, periods=173056, clean=31720, min count=4, maximum on clean=64
+P=169, m=16, q=5, c=3, periods=216320, clean=39650, min count=5, maximum on clean=80
+P=343, m=27, q=5, c=4, periods=1250235, clean=275880, min count=5, maximum on clean=135
+P=343, m=27, q=7, c=5, periods=1750329, clean=345576, min count=7, maximum on clean=189
+All finite examples passed.

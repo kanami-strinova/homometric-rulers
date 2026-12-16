@@ -1,0 +1,8 @@
+Spectral gap, exact rational arithmetic, lag zero included
+Main marks (0, 1, 4, 10, 12, 17) added mark 15, dimension 18
+Missing main lags [14, 15] full ruler complete
+Gaussian trace and product information agree on both samples
+Information ranks 16 18
+Schur update positive semidefinite, rank 7 bound 7
+Unique main lags <= d/2 [1, 2, 3, 4, 5, 6, 7, 8, 9]
+Unchanged information directions on selected lags 2
