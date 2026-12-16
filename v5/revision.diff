@@ -1,0 +1,262 @@
+--- a/v3/src/extended.tex
++++ b/paper/main-review.tex
+@@ -2,7 +2,7 @@
+ \usepackage{graphicx}
+ % The stock header says "Submitted to Bernoulli" even in preprint mode.
+ % Do not imply a submission in this unsigned review copy.
+-\setpkgattr{copyright}{text}{\textit{Unsigned manuscript}}
++\setpkgattr{copyright}{text}{\textit{Unsigned revised manuscript}}
+ \makeatletter\def\journal@name{Unsigned manuscript}\makeatother
+ \startlocaldefs
+ \theoremstyle{plain}
+@@ -28,7 +28,7 @@
+ \runauthor{Unsigned manuscript}
+ \end{aug}
+ \begin{abstract}
+-We compare complete sampling sets with exactly equal numbers of pairs at all distances in a real stationary Gaussian model. For each fixed atomless spectrum, if the sampling cap grows faster than the square root of dimension but sublinearly, the worst ratio of squared Frobenius risks under equal weighting tends to the sum of squared correlations. We determine a fixed-budget gap order for moving averages and a critical logarithmic coefficient for power laws. With a positive spectral floor and finite correlation energy, optimal unbiased weighting within each lag preserves the sparse limit. For every such nonwhite input the worst ratio of weighted inverse Fisher information bounds has lower limit strictly above that energy. For a bounded spectrum with an open gap and a positive lower bound on some interval, we show linear growth in the redundancy budget when dimension is sufficiently large. This order is sharp and occurs at any fixed correlation energy above one. Finite-range examples achieve exponents arbitrarily close to one. The constructions preserve all pair counts while arranging sharply different local interpolation problems. We also prove a uniform transfer of the equal-weight comparison to linear processes with finite fourth moments.
++We compare complete sampling sets with exactly equal numbers of pairs at all distances in a real stationary Gaussian model. For each fixed atomless spectrum, if the sampling cap grows faster than the square root of dimension but sublinearly, the worst ratio of squared Frobenius risks under equal weighting tends to the sum of squared correlations. We determine a fixed-budget gap order for first-order moving averages and a critical logarithmic coefficient for power laws. With a positive spectral floor and finite correlation energy, optimal unbiased weighting within each lag preserves the sparse limit. For every such nonwhite input the worst ratio of weighted inverse Fisher information bounds has lower limit strictly above that energy. For a bounded spectrum with an open gap and a positive lower bound on some interval, we show linear growth in the redundancy budget when dimension is sufficiently large. This order is sharp and occurs at any fixed correlation energy above one. Finite-range examples achieve exponents arbitrarily close to one. The constructions preserve all pair counts while arranging sharply different local interpolation problems. We also prove a uniform transfer of the equal-weight comparison to linear processes with finite fourth moments.
+ \end{abstract}
+ \begin{keyword}[class=MSC2020]
+ \kwdgroup[type=primary]{\kwd{62M10}}
+@@ -101,7 +101,7 @@
+  \le\frac{2\delta^2+\rho^2|\delta|}{1-\rho^2\delta_-}.
+ \end{equation}
+ \end{theorem}
+-Both $\rho$ and $\delta$ may depend on $d$. At every fixed positive cap density, a sufficiently small fixed nonzero perturbation gives a lower limit strictly above $J$. The linear term comes from triples of consecutive marks. Section~\ref{sec:dense} proves the theorem and a finite bound retaining the individual counts.
++Both $\rho$ and $\delta$ may depend on $d$. At every fixed positive cap density, a sufficiently small fixed nonzero perturbation gives a lower limit strictly above $J$. The linear term comes from triples of consecutive marks. Sections~\ref{sec:dense}--\ref{sec:denseend} prove the theorem. The first of these gives a finite bound retaining the individual counts.
+ 
+ \subsection{What changes under optimal weighting?}
+ For a Gaussian input with spectral density bounded below by a positive constant, consider $Q_d\to\infty$, $Q_d=o(d)$. Even with optimal signed unbiased weights chosen separately for every lag of each design, the worst ratio tends to the energy $J=\sum_{t\in\Z}r_t^2$. When all covariance parameters are fitted jointly, the supremum of the corresponding ratios of weighted inverse information has lower limit at least $J$ (Theorem~\ref{th:jointcr}). Both comparisons can diverge. Yet a finite pair can have opposite rankings under separate and joint estimation (Section~\ref{sec:six}). For equal weights, Section~\ref{sec:linear} extends the sparse limit to linear processes and exhibits a dense counterexample with white covariance.
+@@ -574,7 +574,7 @@
+ \end{equation}
+ We will absorb the last term with a different design.
+ 
+-\subsection{A local difference with small total variance}
++\subsection{A local difference with small total variance}\label{sec:denseend}
+ \begin{lemma}\label{lem:skeleton}
+ For absolute constants $C_0,C_1>0$ and $C_0\sqrt d\le K\le d$ there exist homometric complete pairs of size at most $K$ such that
+ \[
+@@ -1246,13 +1246,18 @@
+  b^\top I b=\tfrac12\|\Sigma^{-1/2}\operatorname{Re}(uu^*)\Sigma^{-1/2}\|_F^2
+  \le P^2/2 .
+ \]
+-Let $\Omega=\operatorname{diag}(\omega_h)$ be the weights from \eqref{eq:cr}. Uniformly in $\theta$, $b^\top\sqrt\Omega b\gtrsim d^{3/2}$. Indeed for $N=\lfloor(d-1)/2\rfloor$, $\sum_{j=0}^N\cos^2(j\theta)\gtrsim N+1$. If $|\sin\theta|\ge2/(N+1)$ use the geometric sum at $2\theta$. Otherwise the distance to $\pi\Z$ is at most $\pi/(N+1)$, so the first $\lfloor(N+1)/6\rfloor+1$ terms suffice. The finitely many small $N$ are immediate. Since $\int b b^\top\preceq{\rm Id}$, Cauchy--Schwarz gives
++Let $\Omega=\operatorname{diag}(\omega_h)$ be the weights from \eqref{eq:cr}. Counting each ordered difference and using the double-angle identity gives
++\[
++ \sum_{h=0}^{d-1}\omega_h\cos^2(h\theta)
++   =\tfrac12\left(d^2+\left|\sum_{j=0}^{d-1} e^{2ij\theta}\right|^2\right)\ge d^2/2 .
++\]
++Since $\omega_h\le2d$, we have $b^\top\sqrt\Omega b\ge d^{3/2}/(2\sqrt2)$. Using $\int b b^\top\preceq{\rm Id}$ and Cauchy--Schwarz gives
+ \[
+  F_S\ge\int b^\top\sqrt\Omega\, I^{-1}\sqrt\Omega b
+  \ge\int\frac{(b^\top\sqrt\Omega b)^2}{b^\top I b}
+- \gtrsim d^3\int P^{-2}.
+-\]
+-By H\"older, $\int f^{2/3}\le k^{2/3}(\int P^{-2})^{1/3}$ and $1\le(\int f^{2/3})^{3/4}J^{1/4}$. Consequently $F_S\gtrsim d^3/(Jk^2)$. The numerator is at most $2d^2$ by equal weighting. This proves \eqref{eq:qceil}.
++ \ge \tfrac14 d^3\int P^{-2}.
++\]
++By H\"older, $\int f^{2/3}\le k^{2/3}(\int P^{-2})^{1/3}$ and $1\le(\int f^{2/3})^{3/4}J^{1/4}$. Consequently $F_S\ge d^3/(4Jk^2)$. The numerator is at most $2d^2$ by equal weighting. This proves \eqref{eq:qceil}.
+ 
+ \subsection{Two colors and two kinds of lags}
+ The lower bound uses a new design. At a small fraction of lags there is just one pair in the first ruler, with both marks isolated. In the other ruler many of these pairs have one endpoint surrounded by a long run. Interpolating this endpoint reduces the variance. Products at the much more frequent other lags correct the change of expectation.
+@@ -1450,7 +1455,7 @@
+ Combining this theorem with Theorem~\ref{th:main} gives a single-process comparison. In the stated dimension range the worst equal-weight ratio tends to $J$ while the joint ratio grows linearly in $Q$. On arbitrary diverging budgets the latter maximum still diverges by using $\min(Q_d,d^{1/600})$. This is a statement about two maxima under different criteria. It does not assert that their maximizing pairs coincide.
+ 
+ \section{Scope and remaining questions}
+-Theorems~\ref{th:strict} and~\ref{th:zero} leave open the exact supremal information ratio. For a fixed spectrum bounded away from zero it would be useful to determine the optimal gain from joint estimation. Theorem~\ref{th:gap} settles the order for a fixed band with an open gap in a range of dimensions. The best dimension requirement, and the exact order for a spectral density with only isolated zeros, remain open here. The reversal in Section~\ref{sec:six} cautions against ranking two designs by a single criterion. It remains to analyze constrained or regularized estimation under a specified parameter class. The non-Gaussian extension in Section~\ref{sec:linear} concerns equal weights. The constraint is an upper bound on the number of marks. A construction can be very large even at a modest budget. The dimension condition \eqref{eq:joint} is a sufficient condition obtained from our proof. Whether a polynomial dimension suffices for the exact orders away from the critical exponent remains open here.
++Theorems~\ref{th:strict} and~\ref{th:zero} leave open the exact supremal information ratio. For a fixed spectrum bounded away from zero it would be useful to determine the optimal gain from joint estimation. Theorem~\ref{th:gap} settles the order for a fixed band with an open gap in a range of dimensions. The \href{https://github.com/kanami-strinova/homometric-rulers/releases/tag/v4}{subsequent addendum} removes that extra dimension restriction and determines the order for the first-order moving average. The case of an isolated zero of higher order remains open here. The reversal in Section~\ref{sec:six} cautions against ranking two designs by a single criterion. It remains to analyze constrained or regularized estimation under a specified parameter class. The non-Gaussian extension in Section~\ref{sec:linear} concerns equal weights. The constraint is an upper bound on the number of marks. A construction can be very large even at a modest budget. The dimension condition \eqref{eq:joint} is a sufficient condition obtained from our proof. Whether a polynomial dimension suffices for the exact orders away from the critical exponent remains open here.
+ 
+ For a fixed $Q$, existence of a limiting extremum and its exact value remain open here. For the first-order moving average, a second problem is to determine the sharp asymptotic constant in \eqref{eq:ma}. Even if the combinatorial cost in Theorem~\ref{th:comb} can be lowered, an extremal pair need not have essentially constant multiplicity.
+ 
+--- a/v4/addendum.tex
++++ b/paper/addendum-review.tex
+@@ -19,7 +19,7 @@
+ \setlength{\parskip}{1.8pt}
+ \setlength{\emergencystretch}{1.5em}
+ \begin{document}
+-\noindent{\small\color{navy}\textsc{Research addendum to v3}\hfill Unsigned draft \quad 16 December 2026}
++\noindent{\small\color{navy}\textsc{Research addendum to v3}\hfill Revised unsigned draft \quad 16 December 2026}
+ \par\smallskip\hrule\medskip
+ \noindent{\LARGE\bfseries Sharp joint ratios for a spectral gap\\[3pt] and an MA(1) zero\par}
+ \begin{abstract}
+@@ -46,7 +46,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-In particular the boundary $|a|=1/2$ gives order $Q^{3/5}$. The two terms meet at $\delta=Q^{-2/5}$. For a fixed interior parameter $|a|<1/2$, the ratio stays bounded since the covariance eigenvalues are bounded above and below uniformly in $S,d$. The results concern the full-model information criterion. They impose no universal risk lower bound on biased estimators. The cap need not be attained.
++In particular the boundary $|a|=1/2$ gives order $Q^{3/5}$. The two terms meet at $\delta=Q^{-2/5}$. For a fixed interior parameter $|a|<1/2$, the ratio stays bounded since the covariance eigenvalues are bounded above and below uniformly in $S,d$. The results concern the full-model information criterion. They impose no universal risk lower bound on biased estimators. The cap need not be attained. In part 2 the comparison constants and the threshold in $Q$ are independent of $a,d,Q$. The witnessing pair and its number of marks may depend on $a$.
+ 
+ We recall two facts proved in \cite{v3}. By the variational identity (36) there, $v_h$ is the minimum of $2\tr(H\Sigma H\Sigma)$ over symmetric $H$ with $\langle H,M_j\rangle=\ind_{\{j=h\}}$. Equivalently, the sums of the coefficients of unordered products at each lag give precisely the indicated vector. Thus the uniform average $\widehat r_h$ of the $m_h$ products has variance at most $2\|f\|_\infty^2/m_h$. For a linear combination of such averages at distinct positive lags the variance is at most $\|f\|_\infty^2\sum_j c_j^2/m_j$ by Frobenius orthogonality. Section 10.1 of \cite{v3} gives, for $k=|S|$,
+ \begin{equation}\label{eq:base}
+@@ -84,7 +84,7 @@
+  b^\top I b\lesssim\min(M^3\Delta,M\Delta^3),\qquad
+  v_h\gtrsim\max((M^3\Delta)^{-1},(M\Delta^3)^{-1})
+ \]
+-by $e_h^\top b=1$. For each dyadic $M\ge1$ order the positive lags with $M/2<m_h\le M$. Use the neighboring lags in the original list to test every interior term. Omit the two endpoints from the sum. Within this class $\sum_h\Delta_h\le2d$. With $\alpha_M=d^{-2}\sum_h\omega_h$ over retained terms we have $\sum\omega_h\Delta_h\le4d^2$. Weighted Jensen applied to $x^{-1},x^{-3}$ gives
++by $e_h^\top b=1$. For each dyadic $M\ge1$ order the positive lags with $M/2<m_h\le M$. For each interior lag take its two neighbors in that same class before removing either endpoint. For example, $S=\{0,1,3,5\}$ has class $M=1$ equal to $(1,3,4,5)$, so the test at $h=3$ uses $(1,3,4)$ since $m_2=2$. Discard at most two distinct endpoints per class, including classes of size one or two. Within this class $\sum_h\Delta_h\le2d$. With $\alpha_M=d^{-2}\sum_h\omega_h$ over retained terms we have $\sum\omega_h\Delta_h\le4d^2$. Weighted Jensen applied to $x^{-1},x^{-3}$ gives
+ \[
+  \lambda\gtrsim\max(\alpha_M^2/M^3,\alpha_M^4/M).
+ \]
+@@ -203,6 +203,8 @@
+ 
+ The resulting rulers $A=U+V$, $B'=U+(v-V)$ are direct and have the same counts by convolution. We call the second ruler $B'$ to distinguish it from the greedy subset. Each has endpoints $0,d-1$. There are $O(\sqrt N)$ auxiliary intervals of width $O(n)$, so $k=O(nN)$ and $k^2/d=O(n)$. The exceptional differences within a main type are contained in $O(N)$ intervals of width $O(n)$, by progression structure. Those involving auxiliary marks lie in $O(N^{3/2})$ such intervals. Crucially, for $p\mid n$ these intervals together contain only $O(nN^{3/2}/p)$ multiples of $p$. Thus a family of selected residues of fraction $\gtrsim1/p$ in each period $T$ consisting of multiples of $p$ still supplies $\gtrsim d/p$ unaffected lags in $[h_0,d/2]$, by taking $N$ larger than a fixed constant.
+ 
++For clarity, in both applications $r=48$, $2n\le a<3n$, $p\mid a$ already give $n/p$ positions per period in \eqref{eq:select}. Indeed $48\equiv6\bmod21$, $z\ge12$ and $H\ge1260$. Since $h_0=O(NT)$ and $d\ge TN^2$, whole periods in $[h_0,d/2]$ contribute at least $c_1 d/p$ lags for all sufficiently large $N$. The exceptions cost at most $c_2 d/(p\sqrt N)$. It suffices to choose a fixed threshold $N_0$ with $c_2/\sqrt{N_0}\le c_1/2$. This does not require $N$ to tend to infinity at $d=Q$.
++
+ Both low constructions below give $m_h\gtrsim n$ for $0<h<h_0$ and $m_h\gtrsim\min(n,d-h)$ for $h>h_1$. Also $k\gtrsim n$ in each. Their combined contribution including lag zero is $O_f(d^2/n)$ under uniform averaging: at the far end the weights cancel the loss of multiplicity when $d-h<n$. In using a correction within distance $n$ of a middle lag, an offset falling outside the middle still has multiplicity $\gtrsim n$, since $d-h_1\gg n$ for large $N$.
+ 
+ 
+@@ -274,7 +276,7 @@
+ 
+ If $p\nmid a$ in \eqref{eq:low}, some $f_0,g$ have $a+f_0-g\notin C\bmod p$. Otherwise $C$ has a nonzero period, impossible since it contains zero and is confined to $[-3,4D]$ modulo $p$, whereas every nontrivial subgroup meets $[p/3,2p/3]$. For each of $\gtrsim p$ matching pairs of filler digits and each of $M^4$ copies on the $R$ side, the equation modulo $n$ fixes the copy on the $S$ side. Then $zi+j$ is fixed modulo $5z$, and \eqref{eq:high} has a solution. This supplies $\gtrsim n$ pairs at every nonrare middle lag.
+ 
+-If $p\mid a$ only special digits can match. Indeed two fillers are forbidden and mixed matches are excluded by the separation of their ranges even modulo $p$. Write $a=a_0+nj+nzi$ with $0\le a_0<n$, $p\mid a_0$. For every $x_0\in X$ take $s=a_0+x_0+f_0$ using its unique representations above. The low equation holds with zero carry. These are all its solutions, by reducing first modulo $p$, then modulo $n$, then reading off $zi+j$. For each fixed high solution write $A_1=Lx'$, $B_1=L(P+A_0H)j'$ and $B_2=L(x_{i'}+A_0H(5z+i'))$ with $x_{i'}=x$. The ordinary endpoint pairs in the two blocks are
++In the $V_1$ to $V_2$ orientation of \eqref{eq:low}, if $p\mid a$ only special digits can match. Indeed two fillers are forbidden and mixed matches are excluded by the separation of their ranges even modulo $p$. Write $a=a_0+nj+nzi$ with $0\le a_0<n$, $p\mid a_0$. For every $x_0\in X$ take $s=a_0+x_0+f_0$ using its unique representations above. The low equation holds with zero carry. These are all its solutions, by reducing first modulo $p$, then modulo $n$, then reading off $zi+j$. The count $M-2$ is per fixed high solution in this orientation. We assert this exact count for the whole ruler only at unaffected selected lags in \eqref{eq:select}. For each fixed high solution write $A_1=Lx'$, $B_1=L(P+A_0H)j'$ and $B_2=L(x_{i'}+A_0H(5z+i'))$ with $x_{i'}=x$. The ordinary endpoint pairs in the two blocks are
+ \begin{align*}
+  (+)&\quad (A_1+B_1+b+f_0,\ B_2+a+b+f_0),\\
+  (-)&\quad (A_1+v-B_2+x_0-nj,\ v-B_1+a+x_0-nj).
+@@ -309,23 +311,37 @@
+ 
+ 
+ \subsection{An auxiliary mask for MA(1)}\label{sec:mask}
+-Put $\mathcal B=\{\pm3,\pm D,\pm2D,\pm3D,\pm4D\}$. We construct $W_0\subset[0,\lfloor4n/5\rfloor]$ containing zero and avoiding $\mathcal B$ as differences. Its two required properties, with $s_{W_0}$ counting ordered sums, are
++\begin{lemma}\label{lem:mask}
++Put $\mathcal B=\{\pm3,\pm D,\pm2D,\pm3D,\pm4D\}$. For every sufficiently large $M$ there exists $W_0\subset[0,\lfloor4n/5\rfloor]$ containing zero and avoiding $\mathcal B$ as differences. Its two required properties, with $s_{W_0}$ counting ordered sums, are
+ \begin{align}
+  d_{W_0}(t)&\gtrsim n &&(|t|\le 0.55n,\ t\notin\mathcal B),\label{eq:diffmask}\\
+  s_{W_0}(t)+s_{W_0}(t-3)&\gtrsim t+1 &&(0\le t\le1.1n).\label{eq:summask}
+ \end{align}
+-Here real endpoints are rounded inward. Let $L_0=\lfloor\sqrt D\rfloor$. Prescribe in $[0,L_0]$ exactly the residues $0,1,2\bmod6$. These points avoid $\mathcal B$ and give \eqref{eq:summask} through $3L_0/2$. Indeed use the residue sum $0,1$ or 2 after subtracting 0 or 3. Splitting the remaining multiple of six into two multiples in the prefix gives $\gtrsim t+1$ choices up to that threshold, including at least one for small $t$.
++\end{lemma}
++\begin{proof}
++Here real endpoints are rounded inward. Let $L_0=\lfloor\sqrt D\rfloor$. Prescribe in $[0,L_0]$ exactly the residues $0,1,2\bmod6$. These points avoid $\mathcal B$. For $0\le t\le3L_0/2$, write $t=6k+r+e$ with $0\le r\le2$, $e\in\{0,3\}$. Put $U=\lfloor L_0/6\rfloor$, $V=\lfloor(L_0-r)/6\rfloor$. The prescribed pairs $(6i,6(k-i)+r)$ of sum $t-e$ number
++\[
++ \max\{0,\min(k+1,U+1,V+1,U+V-k+1)\}\ge(t+1)/48.
++\]
++Indeed $k+1\ge(t+1)/6$, $U+1,V+1\ge(L_0-2)/6$ and $U+V-k+1\ge L_0/12-1$ by the integer remainders. These bounds suffice for $L_0\ge24$.
+ 
+ Remove from the remaining interval every neighbor of a prescribed point at a forbidden difference. Including the prefix, this excludes at most $11(L_0+1)$ sites from random selection. On the available sites use independent fair bits, keeping only selected vertices without a selected neighbor in the graph of forbidden differences. The graph has degree at most ten.
+ 
+ For each allowed nonzero difference in \eqref{eq:diffmask}, at least $0.25n-O(L_0)$ initial ordered candidates remain. For each $100L_0\le t\le1.1n$, the raw sum $t$ has at least $\min(t+1,1.6n-t-1)$ candidates before exclusions. After deleting at most $22(L_0+1)$ and at most 11 more for coincident or forbidden pairs, $\gtrsim t+1$ remain. For either count each candidate survives with probability at least $2^{-22}$. One bit can affect at most 22 ordered pairs at a fixed difference or sum. For differences there are $O(n)$ relevant bits, and for sums only $O(t+1)$, since only the sites in the candidate pairs and their boundedly many neighbors matter. Bounded differences gives failure probabilities $\exp(-c n)$ and $\exp(-c(t+1))$ for half the respective expected counts. Difference zero follows from any one realized nonzero difference.
+ 
+ For $3L_0/2<t<100L_0$, use a prescribed point $x\le L_0/4$ and the available site $t-x$. For sufficiently large $D$, this site lies above $L_0+3$ and below $D$, hence is never deleted by the prefix. There are $\gtrsim L_0$ such distinct sites and the same argument gives failure probability $\exp(-c L_0)$. The union bound costs $O(n e^{-cn}+L_0 e^{-c L_0}+\sum_{t\ge100L_0} e^{-ct})=o(1)$, proving existence.
++\end{proof}
++
++\paragraph{Using the mask.}
+ 
+ Avoiding $\mathcal B$ gives directness with both $F$ and $G$. In \eqref{eq:short}, if $h-nq$ is forbidden, we can shift it off $\mathcal B$ by changing one available low offset. For two $F$ groups and a multiple of $D$ choose the shift to give zero. For two $G$ groups and $\pm3$ do the same. In the other cases shift a multiple of $D$ by 3 or shift $\pm3$ by $D$, using whichever sign the group permits. Thus the new argument has absolute value at most $n/2+4D<0.55n$, and \eqref{eq:diffmask} suffices. In \eqref{eq:long} write the deficit as $nq+r$, $0\le r<n$. The choices $0,3\in\max G-G$ give the two counts in \eqref{eq:summask} at $r$. If $q\ge1$ and $r<n/10$ use coarse digit $q-1$ and low sum target $n+r$ instead. This proves the required multiplicity at the long end as well. In particular the two rulers are complete and \eqref{eq:Alow}--\eqref{eq:Blow} give a ratio $\gtrsim n/(pM)\asymp n^{3/5}$.
+ 
+ \section{Closing the budget and scope}
+-In each construction all high parameters and separation constants are fixed first. There is a constant $C_*$ such that for sufficiently large admissible $n$ and every $d\ge C_*n$ the placement works and $k^2/d\le C_*n$. In the gap case take the largest multiple of $2pb$ at most $Q/C_*$. Then $n\asymp_f Q$.
++Fix all high parameters and separation constants first. Next choose $N_0>t^2+K_0t$ large enough for all spacing, phase and counting estimates of Section~\ref{sec:place}. Only then choose $C_*$. Indeed, if $v\le V_* n$, it suffices for the placement threshold to take
++\[
++ C_*\ge \tau\big((tN_0+1)^2+K_0(tN_0+1)\big)+V_*+1,
++\]
++by testing the admissible candidate $tN_0+1$ in the lower inequality defining $N$. The upper bound on $k^2/d$ has its own fixed constant. Increasing $C_*$ to cover both gives a constant $C_*$ such that for sufficiently large admissible $n$ and every $d\ge C_*n$ the placement works and $k^2/d\le C_*n$. In the gap case take the largest multiple of $2pb$ at most $Q/C_*$. Then $n\asymp_f Q$.
+ For the MA(1) case put $T_0=\min(Q^{1/5},\delta^{-1/2})$, with the same convention at zero. When $T_0$ is sufficiently large, take
+ \[
+  M=10\lfloor cT_0/10\rfloor,\qquad c=\min\{1,(1200C_*)^{-1/5}\}.
+@@ -334,8 +350,101 @@
+ 
+ The exponent $3/5$ relies on both multiplicity and spacing. In the example a fraction of order $M^{-1}$ of all lags have order $M$ pairs. Their contributions after normalization by $d^2$ are of order at least $M^{-2}$ in one design, while filtering both endpoints makes the total at most of order $M^{-5}$ in the other. These estimates do not give sharp leading constants. The optimal exponents for higher orders of an isolated zero remain to be determined.
+ 
+-\paragraph{Status.}
+-This unsigned addendum was developed and checked by AI systems. It is separate from the public v3 record. Computational checks address only finite parts of the arguments. Independent human review is outstanding.
++\clearpage
++\appendix
++\section{A finite route from rectangles to the exponent}\label{app:finite}
++To specify the assumptions of the accompanying Lean proofs, we give a second argument for the $Q^{3/5}$ upper bound. The numerical constants are deliberately loose. This route avoids fractional powers of unknown losses, Jensen's inequality and a limiting argument. It does not use the spectral information floor of \cite{v3}.
++
++\subsection{A directed test on the optimal quadratic form}
++If necessary change signs so that the lag-one correlation is $-(1-\delta)/2$. When applying $T=\operatorname{diag}((-1)^x)$ to the sample, transform the coefficient matrix for lag $h$ by $P\mapsto(-1)^h TPT$ to preserve the sign of the target. Fix $h>0$ and take the symmetric optimizer $P$ from (36) of \cite{v3}. The sum of entries of $P$ on the directed positive diagonal $t$ equals $\ind_{t=h}/2$.
++
++On a run of length $r$, with rows indexed from 1 and innovation columns from 1 to $r+1$, put
++\[
++ D^\pm_{iu}=\ind_{u=i}\pm\ind_{u=i+1},\qquad
++ C_{iu}=\ind_{u\le i}-i/(r+1).
++\]
++Then $D^- C^\top=\Id$, $CC^\top=K/2$, where $K$ is the boundary inverse from Section 2, even when $\delta>0$. Within the run,
++\[
++ \Sigma=\tfrac12\big((1-\delta/2)D^-(D^-)^\top
++                         +(\delta/2)D^+(D^+)^\top\big).
++\]
++Use these arrays separately on each ordered pair of runs $U,V$. Different runs are uncorrelated. Writing $P_{UV}$ for the corresponding rectangle and $Y_{UV}=(D_U^-)^\top P_{UV}D_V^-$, the four-term expansion of $4\tr(P\Sigma P\Sigma)=2v_h$ is a nonnegative sum of squared Frobenius norms. The coefficient of $\sum\|Y_{UV}\|_F^2$ is $(1-\delta/2)^2\ge1/4$, hence
++\[
++ \sum_{U,V}\|Y_{UV}\|_F^2\le8v_h .
++\]
++
++For positive lags $g<h<j$, restrict the directed three-lag test in Section 2 to each rectangle, shifting the offsets by the difference of the two run origins. Denote it by $R_{UV}$ and put $Z_{UV}=C_U^\top R_{UV} C_V$. With $E_{UV}$ the squared norm in \eqref{eq:tent},
++\[
++ 4\|Z_{UV}\|_F^2=E_{UV},\qquad
++ \sum_{U,V}\langle Y_{UV},Z_{UV}\rangle_F
++ =\sum_{U,V}\langle P_{UV},R_{UV}\rangle_F=\tfrac12.
++\]
++Expanding $\sum\|Y_{UV}-16v_h Z_{UV}\|_F^2\ge0$ gives
++\[
++ 1\le 8v_h\sum_{U,V}E_{UV}.
++\]
++Here the expansion gives $16v_h\le8v_h+64v_h^2\sum E_{UV}$, and $v_h>0$. In particular no orthogonality assumption on a test and its transpose is needed. The auxiliary quantity $2\sum E_{UV}$ used in the code need not equal the actual Fisher quadratic form.
++
++\paragraph{The other design.}
++Let $S_h=\{x\in A:x+h\in A\}$ and $c(t)$ be the signed model's covariance at lag $t$. The equal-weight variance for $h\ge0$ is
++\[
++ \frac{1}{|S_h|^2}\sum_{x,y\in S_h}
++ \big[c(x-y)^2+c(x-y+h)c(x-y-h)\big].
++\]
++For each $x$ the bracket vanishes when $|x-y|>1$ and is at most two otherwise. This proves the convenient bound $8/m_h$ also at zero. By (36) of \cite{v3} the optimized variance is no larger. Homometry lets us use $m_h=|S_h|$ in both designs, and $\sum_{h>0}m_h\le |A|^2\le Qd$.
++
++\subsection{One scale for every class}
++Let $d\ge8$, $\lambda=F_{B'}/d^2$, $w_h=\omega_h/d^2$ and $m_h=m_h(B')$. Write $W=\sum\omega_h/m_h$. Take dyadic classes $M\le m_h<2M$, $M=1,2,4,\ldots$ (a different endpoint convention from Section 2). At an interior lag use the preceding and following members of that same class. Put $x=j-g$. The rectangle masses sum to $m_g+m_h+m_j<6M$. Using the common constant 48 from the formal proof of \eqref{eq:tent} and $\sum m^3\le(\sum m)^3$ gives, with $C=1728\cdot48$,
++\[
++ 1\le C v_h M^3 x,\qquad 1\le C v_h M x^3 .
++\]
++For a real scale $r>0$ set
++\[
++ b_r(M)=\frac{M}{(r+M)(r+2M)}
++       =\frac1{r+M}-\frac1{r+2M}.
++\]
++Then
++\[
++ 1/m_h\le C r^3 v_h+6x b_r(M)/r .
++\]
++Indeed the first term suffices if $M^2x\le r^3$ or $x\le r$. Otherwise bound $(r+M)(r+2M)$ by $6r^2$ for $M\le r$, or $6M^2$ for $M\ge r$, and use the second term. The sum of the spans $x$ inside a class is at most $2d$ and $w_h\le2/d$. The two endpoints cost at most $4/(dM)$, also for classes of size one or two. Summing the telescoping differences, including the lag-zero cost at most $1/d$, gives
++\[
++ W/d^2\le Cr^3\lambda+9/d+24/r^2 .
++\]
++
++\subsection{A finite denominator estimate}
++For $2\le h\le\lfloor d/2\rfloor$ use the three consecutive lags $h-1,h,h+1$, now without any class restriction. The linear mass bound gives
++$1\le3072v_h X_h$, where $X_h=m_{h-1}+m_h+m_{h+1}$. Completing the square gives
++\[
++ 24Q\le X_h+442368 Q^2 v_h .
++\]
++There are at least $d/4$ such indices. Since $\sum X_h\le 3Qd$ and $\sum v_h\le d\lambda$ on this range, $1\le147456 Q\lambda$. Taking the smallest positive integer $r$ with $r^5\ge Q$ gives $r^5\le32Q$ for $Q\ge1$. Substitution, $Q\le d$, and $F_A\le8W$ yield the desired bound. For the explicit constant write $\lambda'=24576\lambda$, so $6Q\lambda'\ge1$. Since $d\ge Q$ and $r^5\ge Q$, we have $9/d\le54r^3\lambda'$ and $24/r^2\le144r^3\lambda'$. This gives
++\[
++ (F_A/F_{B'})^5\le [24576\cdot8(1728\cdot48+198)]^5\,32^3 Q^3.
++\]
++The constants serve only to certify the exponent.
++
++\section{A finite counting alternative for the two selections}\label{app:count}
++Here is the mechanism of the accompanying counting proof. A fixed prefix $P$ is independent in a graph of maximum degree $r$, and the allowed random vertices avoid $P$ and all its neighbors. For each of finitely many families take $m$ candidate pairs from the prefix or the allowed vertices. The two endpoints of each pair must span no edge. Assume each vertex belongs to at most two pairs per family, as holds for the injective difference and sum parametrizations here. Use one independent fair bit per vertex, retaining an allowed vertex when its bit is one and all its neighbors have zero bits. Always retain $P$.
++
++A sufficient event for a pair uses at most $b=2(r+1)$ bits. Prescribe one at its allowed endpoints and zero at their neighbors. Prefix endpoints require no bit prescription. Each bit participates in at most $2(r+1)$ prescriptions per family. Greedy packing yields at least $m/(2b(r+1)+1)$ prescriptions on disjoint supports. For the number $X$ of hits in this packing of size $l$, independence gives
++\[
++ \E 2^{-X}\le (1-2^{-b-1})^l .
++\]
++For an integer $u\ge1$, if $m\ge K u$ with $K=2^{b+3}(2b(r+1)+1)$, this bounds the probability of fewer than $u$ hits by $2^{-u}$. Indeed, for $p=2^{-b-1}$ and $N=2^{b+3}$ we have $l\ge Nu$ and $(1-p)^N\le(1+Np)^{-1}=1/5$. Markov's inequality bounds the failure probability by $2^u5^{-u}\le2^{-u}$. Taking $u=\lfloor m/K\rfloor$ for each family gives at least $m/(2K)$ hits simultaneously once the number of families is at most a fixed polynomial in the minimum family size and that minimum is sufficiently large. The union bound requires no independence across families.
++
++In Section 5.1 take $r=20$ with two colored copies of the available interval. In Section 5.3 take $r=10$ with the prescribed prefix. There are $O(n)=O(L_0^{10})$ families since $n=100D M^4$, $D=6M+6$ and $L_0=\lfloor\sqrt D\rfloor$. The smallest random families have size at least a constant times $L_0$. Thus the two applications have fixed thresholds. Short sums come entirely from the deterministic prefix. More explicitly, set $K_r=2^{2(r+1)+3}(4(r+1)^2+1)$ and $K'=2K_{10}$. The formal estimates for the two applications are
++\[
++ \#\{\text{filler matches at a permitted residue}\}\ge 60D/(2K_{20}),
++\]
++\[
++ d_{W_0}(t)\ge n/(5K'),\qquad
++ s_{W_0}(t)+s_{W_0}(t-3)\ge(t+1)/(48+2400K')
++\]
++on the respective ranges of \eqref{eq:diffmask} and \eqref{eq:summask}. Here $s_{W_0}(u)=0$ for $u<0$. Both selections are available at the same rounded $M$. The selection threshold and a prescribed minimum $N_0$ are fixed before the budget constants in Section 6. Any smaller fixed $c>0$ satisfying $c\le1$ and $1200C_* c^5\le1$ works there, including $c=1/(1200C_*)$ for $C_*\ge1$.
++
++\paragraph{Scope of verification.}
++This unsigned revision was developed and checked by AI systems. The Lean files prove a finite upper estimate from explicit quadratic-form hypotheses, both selection lemmas and parts of the integer placement. The identification with the statistical model, the full assembly of the lower-bound designs and the resulting two-sided theorem still rely on mathematical arguments outside these files. Independent human review is outstanding.
+ 
+ \begin{thebibliography}{1}
+ \bibitem{v3} Unsigned manuscript (2026).

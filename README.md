@@ -1,5 +1,15 @@
 # Homometric sampling of Toeplitz covariances
 
+**[Revised main paper, 42 pages](v5/paper/main-review.pdf)** · **[Revised addendum, 14 pages](v5/paper/addendum-review.pdf)** · [Lean proofs](v5/proofs) · [中文复核记录](v5/README.md) · [v5 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v5)
+
+## Version 5 · 16 December 2026
+
+This revision clarifies which neighboring lags enter the three-lag test, where the exact pair count applies, and how to fix the placement threshold before choosing the budget constants. New appendices give a finite proof of the $Q^{3/5}$ upper bound from quadratic-form hypotheses and a counting argument for both random selections.
+
+The [Lean 4.19.0 audit](v5/verification.txt) covers 13 modules and 78 declarations. It includes the rectangular energy inequalities, the conditional upper estimate, both mask existence results and a simultaneous parameter choice. A separate [exact rational check](v5/interface_check.txt) tests the statistical identities at 760 lag instances. The statistical identification, the complete lower-bound construction and its risk calculation still require independent verification. The two-sided theorem has no end-to-end Lean proof in v5.
+
+These unsigned research drafts were developed with extensive AI assistance. Independent human verification and peer review remain outstanding. See the [revision diff](v5/revision.diff) and [file checksums](v5/SHA256SUMS.txt).
+
 **[Read the 11-page v4 addendum](v4/addendum.pdf)** · [Main paper (v3)](v3/output/pdf/extended.pdf) · [中文说明](v4/README.md) · [Release history](https://github.com/kanami-strinova/homometric-rulers/releases) · [Checksums](SHA256SUMS.txt)
 
 ## Version 4 · 16 December 2026
