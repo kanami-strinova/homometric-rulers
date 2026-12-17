@@ -1,5 +1,11 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 15 · 17 December 2026
+
+[Research notes](v15/README.md) · [All-sample result](v15/global.md) · [Iterated comparison](v15/global-A-iterated.md) · [Remaining gap](v15/window.md) · [v15 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v15)
+
+For fixed positive radius, these working proofs extend the all-sample constant minimax ratio to complete homometric rulers with O(d^(4/5)) marks. At d = j^8, n = j^3, and up to j^7 marks, the forward comparison covers all rulers. The unrestricted reverse bound and the full phase diagram remain open. Codex developed and checked these arguments. Independent human review and end-to-end formal verification are pending.
+
 ## Version 14 · 17 December 2026
 
 [Research notes](v14/README.md) · [Main argument](v14/main.md) · [Independent calculations](v14/audit-chaos.md) · [v14 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v14)
