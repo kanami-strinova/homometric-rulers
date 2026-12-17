@@ -1,0 +1,87 @@
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Donoho(1994)]{donoho1994}
+David~L. Donoho.
+\newblock Statistical estimation and optimal recovery.
+\newblock \emph{The Annals of Statistics}, 22\penalty0 (1):\penalty0 238--270,
+  1994.
+\newblock \doi{10.1214/aos/1176325367}.
+
+\bibitem[Hammami(2026)]{hammami2026}
+Aymen Hammami.
+\newblock Minimax robust mean estimation under anisotropic {Gaussian} noise and
+  star-shaped constraints.
+\newblock Preprint, arXiv:2612.01712, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.01712}.
+
+\bibitem[Koltchinskii and Li(2026)]{koltchinskii2026}
+Vladimir Koltchinskii and Minghao Li.
+\newblock Functional estimation in high-dimensional and infinite-dimensional
+  models.
+\newblock \emph{Bernoulli}, 32\penalty0 (2):\penalty0 849--873, 2026.
+\newblock \doi{10.3150/25-BEJ1882}.
+
+\bibitem[Lugosi and Mendelson(2019)]{lugosi2019}
+G{\'a}bor Lugosi and Shahar Mendelson.
+\newblock Sub-{Gaussian} estimators of the mean of a random vector.
+\newblock \emph{The Annals of Statistics}, 47\penalty0 (2):\penalty0 783--794,
+  2019.
+\newblock \doi{10.1214/17-AOS1639}.
+
+\bibitem[Neykov(2023)]{neykov2023}
+Matey Neykov.
+\newblock On the minimax rate of the {Gaussian} sequence model under bounded
+  convex constraints.
+\newblock \emph{IEEE Transactions on Information Theory}, 69\penalty0
+  (2):\penalty0 1244--1260, 2023.
+\newblock \doi{10.1109/TIT.2022.3213141}.
+
+\bibitem[Ozminkowski et~al.(2026)Ozminkowski, Jiang, and
+  Neykov]{ozminkowski2026}
+Samuel Ozminkowski, Hongmei Jiang, and Matey Neykov.
+\newblock Statistical guarantees for covariance estimation with adversarial
+  corruption under constraints.
+\newblock Preprint, arXiv:2610.10840, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.10840}.
+
+\bibitem[Pathak et~al.(2024)Pathak, Wainwright, and Xiao]{pathak2024}
+Reese Pathak, Martin~J. Wainwright, and Lin Xiao.
+\newblock Noisy recovery from random linear observations: Sharp minimax rates
+  under elliptical constraints.
+\newblock \emph{The Annals of Statistics}, 52\penalty0 (6):\penalty0
+  2816--2850, 2024.
+\newblock \doi{10.1214/24-AOS2446}.
+
+\bibitem[Peng et~al.(2026)Peng, Prasadan, and Neykov]{peng2026}
+Tuorui Peng, Akshay Prasadan, and Matey Neykov.
+\newblock Robust mean estimation under star-shaped constraints with
+  heavy-tailed noise.
+\newblock Preprint, arXiv:2604.05063, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.05063}.
+
+\bibitem[Upmeier(2021)]{upmeier2021}
+Harald Upmeier.
+\newblock Eigenvalues of {$K$}-invariant {Toeplitz} operators on bounded
+  symmetric domains.
+\newblock \emph{Integral Equations and Operator Theory}, 93:\penalty0 27, 2021.
+\newblock \doi{10.1007/s00020-021-02639-3}.
+
+\bibitem[Yang and Wu(2026)]{yang2026}
+Kaiyue Yang and Yunan Wu.
+\newblock Finite-resolution information in {Gaussian} covariance sketches.
+\newblock Preprint, arXiv:2612.16060, 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.16060}.
+
+\bibitem[Zhou et~al.(2021)Zhou, Li, and Zhang]{zhou2021}
+Fan Zhou, Ping Li, and Cun-Hui Zhang.
+\newblock High-order statistical functional expansion and its application to
+  some nonsmooth problems.
+\newblock Preprint, arXiv:2112.15591, 2021.
+\newblock URL \url{https://arxiv.org/abs/2112.15591}.
+
+\end{thebibliography}

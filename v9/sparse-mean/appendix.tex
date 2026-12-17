@@ -1,0 +1,38 @@
+\appendix
+\section{A large-deviation rule for polynomial tails}\label{sec:tail}
+We prove \eqref{eq:coord} for $\mathcal W_\nu(x)$ when $L_s\ge n/64$, retaining the coordinatewise variance bound. Take $\lambda=32e^{L_s/(\nu n)}$ and $V$ equal to the sample mean. Then $\lambda^2\lesssim_\nu a_s^2$.
+
+For $n\ge2$, return zero if $|V|<\lambda$. Otherwise choose the integer $j\ge0$ for which $v=2^j\lambda\le |V|<2v$. Retain $V$ exactly when
+\begin{equation}\label{eq:weak}
+ \#\{i:|Y_i|\ge v/4\}\ \ge\
+ n\left(1-\frac{j\log 2}{4\log(v/8)}\right).
+\end{equation}
+On failure return zero. For $|x|\le1$, a counted observation must satisfy $|Y_i-x|>v/8$. For each fixed bin, independence and a union bound over subsets give probability of retention in the bin at most
+\[
+ 2^n (v/8)^{-\nu n}\,2^{\nu nj/4}
+ =2^n4^{-\nu n}e^{-L_s}2^{-3\nu nj/4}
+ \le e^{-L_s}2^{-3j}.
+\]
+This bound applies before selecting a bin from the data. Multiplication by $4v^2$ and summation control $\E|\widehat x|^2$ by $8\lambda^2e^{-L_s}$. For $|x|>1$ the risk is at most $x^2+1/n$.
+
+To control errors uniformly over the mean, retention costs at most $1/n$ in expectation, and rejection costs at most $16\lambda^2$ when $|x|\le4\lambda$. Suppose $|x|>4\lambda$. On $|V-x|>|x|/2$ the expected rejection loss is bounded by $4/n$. Otherwise $j\ge1$ and $v\le 3|x|/2$. Every observation below the threshold $v/4$ in absolute value has error exceeding $|x|/2$. Rejection requires more than a fraction
+\[
+ \frac{j\log 2}{4\log(v/8)}\ge \frac{\log2}{4\log(\lambda/4)}
+\]
+of observations to have this error. Their expected fraction is at most $4/x^2$ by Chebyshev's inequality. Markov's inequality therefore bounds the remaining rejection cost by $16\log(\lambda/4)/\log 2$, which is $O(\lambda^2)$.
+
+When $n=1$ use $Y_1\ind_{\{|Y_1|\ge\lambda\}}$. The overall risk is at most $2+2\lambda^2$ and is at most $x^2+1$ for $|x|>1$. When $|x|\le1$ and $\nu>2$, integration of $\Prb(|Y_1|\ge y)\le(2/y)^\nu$ for $y\ge\lambda$ bounds the retained second moment by $C_\nu\lambda^{2-\nu}\lesssim_\nu \lambda^2e^{-L_s}$. For $\nu=2$, use $\E Y_1^2\le2$ and $\lambda^2e^{-L_s}=32^2$. This completes \eqref{eq:coord}. For $\nu=2$, a tail envelope alone would not imply the assumed variance bound.
+
+\clearpage
+\section{Absolute constants across moment orders}\label{sec:uniform}
+For the strong moment class $\mathcal P_\nu$, allow $\nu=\infty$ to mean $|Y_{1j}-x_j|\le1$ almost surely for every $j$. With the supremum over laws retained, \eqref{eq:k}--\eqref{eq:ball} hold with absolute constants for all $2\le\nu\le\infty$ upon using
+\[
+ \widetilde a_s^2=\min\{1,L_s/n\}\exp\{2L_s/(\nu n)\},
+\]
+where $1/\infty=0$. This statement allows the noise law to vary with the mean. For each fixed finite $\nu$ the two scales are comparable with constants depending on $\nu$.
+
+In the large-deviation regime the product rule has $\lambda^2\le576\widetilde a_s^2$. For $\nu=\infty$ in that regime retain $Y_1$ if $|Y_1|>2$ and set the estimate to zero otherwise. Rejection costs at most $\min(x^2,9)$, and retention costs at most one and requires $|x|>1$. In the moderate regime $\widetilde a_s^2$ is comparable to $L_s/n$ with absolute constants. Summation proceeds as in Section 3.
+
+For the lower bound reuse the blocks from Section 4. If $b\le2^n$, use independent observations taking values $\pm1/2$ with probabilities $1/2\pm x_j$. In each block test height $\min(A,\sqrt{L_s/n}/32)$ at a uniform position for $b\ge2$, or against zero for $b=1$. The heights are below $1/2$ since $L_s/n\le\log4$. Centered errors are bounded by one. The relative entropy for one coordinate against zero is at most $4x_j^2$ by the chi-squared bound. The decoding proof of Section 4 gives the claimed order, since $\widetilde a_s^2\le4L_s/n$. For two or three positions compare two hypotheses to zero by total variation.
+
+If $b>2^n$ take $q=b^{-1/n}$ and $h=\min(A,q^{-1/\nu}/2)$. The signal coordinate is always $h$. Null coordinates independently take value $h$ with probability $q$ and $-hq/(1-q)$ otherwise. For finite $\nu$ their centered moment is at most $2qh^\nu\le1$. For $\nu=\infty$ their absolute values are at most $1/2$. The posterior is uniform over positions always equal to $h$, yielding squared Bayes loss at least $h^2/4$ per block. Since $\widetilde a_s^2\le2q^{-2/\nu}$ the bound follows. At untested means one may complete the submodel with deterministic observations.

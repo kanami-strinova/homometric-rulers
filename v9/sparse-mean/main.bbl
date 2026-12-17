@@ -1,0 +1,49 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aden-Ali et~al.(2026)Aden-Ali, Cherapanamjeri, H{\o}gsgaard, Larsen,
+  and Zhivotovskiy]{AdenAli2026}
+Ishaq Aden-Ali, Yeshwanth Cherapanamjeri, Mikael~M{\o}ller H{\o}gsgaard,
+  Kasper~Green Larsen, and Nikita Zhivotovskiy.
+\newblock Phase transitions in heavy-tailed mean estimation under {$\ell_p$}
+  norms, 2026.
+\newblock Preprint, \href{https://arxiv.org/abs/2611.20176}{arXiv:2611.20176}.
+
+\bibitem[Comminges et~al.(2021)Comminges, Collier, Ndaoud, and
+  Tsybakov]{Comminges2021}
+La{\"e}titia Comminges, Olivier Collier, Mohamed Ndaoud, and Alexandre~B.
+  Tsybakov.
+\newblock Adaptive robust estimation in sparse vector model.
+\newblock \emph{The Annals of Statistics}, 49\penalty0 (3):\penalty0
+  1347--1377, 2021.
+\newblock \doi{10.1214/20-AOS2002}.
+
+\bibitem[Diakonikolas et~al.(2022)Diakonikolas, Kane, Lee, and
+  Pensia]{Diakonikolas2022}
+Ilias Diakonikolas, Daniel~M. Kane, Jasper C.~H. Lee, and Ankit Pensia.
+\newblock Outlier-robust sparse mean estimation for heavy-tailed distributions.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, pages 5164--5177, 2022.
+\newblock
+  \href{https://proceedings.neurips.cc/paper_files/paper/2022/hash/218cd617bd162199a13a5dcdea4a029d-Abstract-Conference.html}{Conference
+  proceedings}.
+
+\bibitem[Lugosi and Mendelson(2019)]{Lugosi2019}
+G{\'a}bor Lugosi and Shahar Mendelson.
+\newblock Sub-{G}aussian estimators of the mean of a random vector.
+\newblock \emph{The Annals of Statistics}, 47\penalty0 (2):\penalty0 783--794,
+  2019.
+\newblock \doi{10.1214/17-AOS1639}.
+
+\bibitem[Peng et~al.(2026)Peng, Prasadan, and Neykov]{Peng2026}
+Tuorui Peng, Akshay Prasadan, and Matey Neykov.
+\newblock Robust mean estimation under star-shaped constraints with
+  heavy-tailed noise, 2026.
+\newblock Preprint,
+  \href{https://arxiv.org/abs/2604.05063v2}{arXiv:2604.05063v2}.
+
+\end{thebibliography}

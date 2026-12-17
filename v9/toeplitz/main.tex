@@ -1,0 +1,479 @@
+\documentclass[11pt,oneside,onecolumn]{article}
+\usepackage[a4paper,margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage{setspace,graphicx,booktabs}
+\usepackage[authoryear,round]{natbib}
+\usepackage{url}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Local minimax comparison of sparse sampling designs for Toeplitz covariance estimation}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\as}{\asymp}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{1pt}
+\setlength{\bibsep}{2pt}
+\setstretch{1.5}
+\raggedbottom
+\title{\bfseries Local minimax comparison of sparse sampling designs for Toeplitz covariance estimation}
+\input{author}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\normalsize
+A sparse sampling design for a stationary Gaussian time series can determine how accurately the full autocovariance matrix can be estimated. We compare two designs with identical numbers of observed pairs at every lag. We observe $n$ independent replicates of a length-$d$ series on a fixed set of time points and allow all measurable estimators under squared Frobenius loss. In an operator-norm neighbourhood of a moving-average covariance of order one, we bound the ratio of the local minimax risks by a constant times $\eta^{-2}+\eta^{-3/2}d/n$, where $\eta$ is the normalised spectral minimum after regularisation. The proof estimates the mean of a decision rule from the second design using data from the first. Filtered comparisons remain bounded at a spectral zero under a condition on the extra pairs created by shifting the design. A second criterion uses the concentration of infrequently sampled lags within intervals of length $\eta^{-1/2}$. We construct a family on which this criterion improves a previous logarithmic upper bound by an unbounded factor.
+\end{abstract}
+\noindent\textbf{Keywords}\quad autocovariance estimation, Gaussian time series, homometric sets, local minimax risk, sparse sampling, Toeplitz matrices
+
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification}\quad Primary 62M10, secondary 62H12
+\clearpage
+
+\section{Sampling a common set of lags}\label{sec:sample}
+Suppose an experiment records the same subset of times on each of several independent replicates of a stationary time series. A common design principle is to observe every lag and to use as many pairs as possible at the lags of interest. This raises a question about the value of the sampling geometry. If two designs agree on the number of pairs at every lag, how different can their best attainable errors be? Figure~\ref{f:rulers} shows two such designs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/rulers.pdf}
+\caption{Two sampling designs with 30 marks in a window of length 64. The first two rows show the observed times. The bars show the common pair counts, indexed by lag $h$ from 0 to 63. The two designs differ even after allowing reflection. The construction in Section~\ref{sec:step} uses $D_0=16$.}
+\label{f:rulers}
+\end{figure}
+
+\subsection{Model and loss}
+Let $T(t)$ be the real symmetric Toeplitz matrix with first column $t\in\R^d$, $d\ge2$. A ruler $S\subseteq\{0,\ldots,d-1\}$ is complete if $m_h(S)=|\{i\in S:i+h\in S\}|>0$ for all $0\le h<d$. Write $D_S(t)=T(t)_{S,S}$. For $n\ge1$ we observe $n$ independent centred real Gaussian vectors of covariance $D_S(t)$. The parameter set is
+\[
+ \mathcal C=\{T(t)\succ0:\|T(t)-T_0\|_{\op}\le r\},\qquad 0<r\le1.
+\]
+The known centre $T_0$ has diagonal one and off-diagonal sequence $(a,0,\ldots)$ with $|a|\le1/2$. Only the centre has this moving-average structure. All $d$ lags, including the variance, may vary. The risk is
+\[
+ \M_S=\inf_{\widehat T}\sup_{T(t)\in\mathcal C}
+       \E_{D_S(t)}\|\widehat T-T(t)\|_F^2
+\]
+over all measurable rules, including biased estimators. The expectation uses the joint law of the $n$ replicates.
+
+Call two designs \emph{homometric} if all counts, including lag zero, agree. In that case write $m_h$ for their common counts. The loss is for the full covariance, so the contribution of a lag differs from its contribution to the observed covariance. For an arbitrary displacement $z$ these two quadratic forms are
+\[
+ \|T(z)\|_F^2=d z_0^2+2\sum_{h=1}^{d-1}(d-h)z_h^2,\qquad
+ \|D_S(z)\|_F^2=m_0(S) z_0^2+2\sum_{h=1}^{d-1}m_h(S)z_h^2 .
+\]
+The second form is identical for homometric designs, but may be much smaller than the first on some coordinates. Moreover, empirical products at two observed pairs depend on the positions of all four indices. For a centred Gaussian sequence,
+\[
+ \operatorname{Cov}(X_iX_{i+h},X_jX_{j+h})
+   =t_{|i-j|}^2+t_{|i-j-h|}t_{|i-j+h|}
+\]
+whenever the displayed pairs are in the window. Counts alone give no list of these four-index configurations. We compare risks after optimising the estimator separately for each design.
+
+\subsection{Related work and main result}
+\citet{eldar} study sparse rulers and a coverage coefficient that depends on inverse lag counts. \citet{sarangi} use a related redundancy criterion for sparse arrays. The direct-sum constructions of homometric sets studied by \citet{averkov} supply the geometric principle for our examples. Our criterion differs from the spectral-norm accuracy of a specified estimator. It concerns the worst-case expected loss near a known covariance, with the variance and all other lags free to vary.
+
+In time series, \citet{golubev} establish asymptotic equivalences for spectral density estimation under smoothness and positivity conditions. Here both the sample size and the observation window are finite, and the reference spectrum can vanish. \citet{ozmin} consider structured covariance estimation under Frobenius loss on the observed covariance. The two quadratic forms above explain why recovering the full matrix from a restricted one requires a separate comparison. \citet{yang} study a different design problem for covariance sketches and show that matching pairwise relative entropies can coexist with reversal of the minimax risk ordering.
+
+Earlier project preprints introduce the local decision problem \citep{v6}, give a general upper bound involving $\log(1+d/(nr^2))$ \citep{v7} and use testing arguments on groups of lags \citep{v8}. The present approach estimates a vector-valued functional of a decision rule in a second experiment. It gives a bound for arbitrary complete designs, a set of filtered bounds and a criterion using the locations and sizes of the lag counts. The companion preprint \emph{Finite-sample minimax comparison for linear recovery over convex sets} treats the shared polynomial argument for general linear targets. We give a self-contained proof here because the refinements exploit the geometry of the sampled time points.
+
+Let $\eta$ be the minimum of the symbol of $(T_0+rI)/(1+r)$. Write $\lesssim$ for an inequality up to an absolute factor, $\asymp$ for two such inequalities, and use subscripts for additional dependencies. In particular the constants do not depend on the sampling sets.
+
+\begin{theorem}\label{th:main}
+Suppose the two complete rulers $A,B$ have identical counts. Put
+$\eta=(1-2|a|+r)/(1+r)$ and $\beta=\eta^{-3/2}$. Then
+\[
+ \boxed{\displaystyle
+ \frac{\M_A}{\M_B}\lesssim \eta^{-2}+\beta\frac{d}{n}.}
+ \tag{1}
+\]
+If all consecutive runs of $B$ have length at most $b$ then the bound can also be taken to be $C_b(1+d/n)$, uniformly even at $|a|=1/2$. Constants without subscripts are absolute.
+\end{theorem}
+In the first assertion no geometric restriction beyond the counts is imposed. When $n\gtrsim d$ and $\eta$ is bounded below the conclusion holds even for $r$ so small that $d/(nr^2)$ is arbitrarily large. The term $\eta^{-2}$ is larger than the conjectural $\beta$ by $\eta^{-1/2}$ near the spectral zero. No claim of optimality of (1) is made there or for $n\ll d$.
+
+Theorem~\ref{th:transfer} below gives the underlying comparison of experiments. Section~\ref{sec:transfer} proves it. Sections~\ref{sec:shift} and~\ref{sec:step} use differencing to reduce sensitivity to the spectral minimum. Sections~\ref{sec:subset} and~\ref{sec:local} describe how the number and spacing of difficult lags affect the comparison. Section~\ref{sec:example} gives an explicit family for which these refinements improve the available upper bound.
+
+\section{Comparison in the observation metric}\label{sec:metric}
+We work in coordinates that normalise the first experiment. Write $a_0=m_0(A)$ and $a_h=2m_h(A)$ for $h>0$, $D=\operatorname{diag}(\sqrt{a_h})$, and $T_0=T(t^0)$. Put $x=D(t-t^0)$, $E(x)=T(D^{-1}x)$ and
+\[
+ K=\{x:\|E(x)\|_{\op}\le r\},\quad
+ C=(T_0+3rI/4)_{B,B},\quad
+ Lx=C^{-1/2}E(x)_{B,B}C^{-1/2}.
+\]
+Thus $\|E(x)_{A,A}\|_F=\|x\|_2$. The target space of $L$ is the Hilbert space of real symmetric matrices with Frobenius inner product. Set $\Lambda=\max\{1,\|L\|_{\op}^2\}$, using the induced norm between these Hilbert spaces. Define
+\[
+ \mathcal U=\Lambda+\inf_{\Pi}
+ \left\{\frac{\|\Pi L\|_{\HS}^2}{n}
+ +\sup_{x\in K}\|(\Id-\Pi)Lx\|_F^2\right\},
+ \tag{2}
+\]
+where $\Pi$ ranges over orthogonal projections in the target space.
+
+\begin{theorem}\label{th:transfer}
+For any two complete rulers with the same dimension and model,
+$\M_A\le C_*\mathcal U\,\M_B$ with an absolute $C_*$. Equality of counts is unnecessary for this assertion.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{th:main}]
+For homometric rulers $\|E(x)_{B,B}\|_F=\|x\|_2$. Hence $\Lambda\lesssim\eta^{-2}$ since $C\succeq(1-2|a|+3r/4)I$. To bound the trace, conjugate by alternating signs if necessary so the off-diagonal of $C$ is nonpositive. With $\zeta=1-2|a|/(1+3r/4)\as\eta$, the normalised inverse $P=(1+3r/4)C^{-1}$ after conjugation has nonnegative entries and row sums at most $\zeta^{-1}$ by its walk expansion. Comparison with walks on the infinite line gives
+\[
+ P_{ii}\le\sum_{j\ge0}\binom{2j}{j}
+ \bigl(|a|/(1+3r/4)\bigr)^{2j}\le\zeta^{-1/2}.
+\]
+Positive definiteness gives the same entrywise bound elsewhere. A lag matrix $B_h=D_B(e_h)$ has at most two ones per row, so $PB_hP$ has entries at most $2\zeta^{-3/2}$. Conjugation only changes a common sign on that lag. Thus $\|Le_h\|_F^2\lesssim\beta$ by taking the trace against $B_h$ and dividing by its mass $a_h$. This yields $\|L\|_{\HS}^2\lesssim d\beta$. Take $\Pi=\Id$ in (2) to get (1). If runs have length at most $b$, the minimum eigenvalue of $C$ is at least $1-\cos(\pi/(b+1))$ by the path eigenvalues, proving the second assertion.
+\end{proof}
+
+\paragraph{A refinement using the large counts.}
+For any index set $J$ project onto the span of $Le_h$ for $h\in J$. Then $\|\Pi L\|_{\HS}^2\le|J|\Lambda$. Since $\|D^{-1}x\|_2\le r$ on $K$ by the first column,
+\[
+ \mathcal U\le\Lambda\left(1+\frac{|J|}{n}+r^2\max_{h\notin J}a_h\right), \tag{3}
+\]
+where the empty maximum is zero. Replacing $\Lambda$ by $C\eta^{-2}$ makes this a count-based bound in the homometric case. This gives bounded comparison whenever $\Lambda=O(1)$ and only $O(n)$ counts exceed $O(r^{-2})$.
+
+\section{Transferring a rule between designs}\label{sec:transfer}
+\subsection{Coefficients and polynomial estimation}
+The transfer uses the mean of a decision rule on $B$ as a function of its covariance. We estimate this function from observations on $A$. The polynomial degree grows linearly with the number of independent replicates. This requires uniform bounds on all coefficients up to the truncation order and on the derivatives of the omitted tail after changing the expansion point.
+
+\citet{kolt} study functional estimation using sample splitting and Taylor expansion. For the covariance perturbation in Lemma~\ref{lem:chaos}, the kernel of Gaussian likelihood ratios at symmetric increments $W,V$ of operator norm less than one is $\det(I-WV)^{-n/2}$. Its coefficient bound is related to the determinant expansion in \citet[Eq.~(2.7)]{upmeier}. The polynomial variance formula in Lemma~\ref{lem:u} is a special case of the high-order expansion of \citet[Proposition~2.1 and Eqs.~(3.7)--(3.9)]{zhou}. Appendix~\ref{app:coeff} proves both facts with the tensor normalisation used here.
+
+For a Hilbert-valued variable $f$ use $\Var f=\E\|f-\E f\|^2$. A symmetric multilinear coefficient $G_j$ is the $j$th derivative divided by $j!$. We use its full Hilbert--Schmidt norm, summing over ordered input tuples. All Hilbert spaces here are finite dimensional.
+
+\begin{lemma}\label{lem:chaos}
+Let $f$ be a bounded vector-valued statistic of $n$ independent standard Gaussian vectors in $\R^k$. Its mean when each covariance changes to $I+W$ has an expansion
+\[
+ g(W)=g(0)+\sum_{j\ge1}G_j[W^{\otimes j}],\qquad
+ \|G_j\|_{\HS}^2\le \frac{(n/2)_j}{j!}\Var_0 f,
+ \tag{4}
+\]
+where $(z)_j=z(z+1)\cdots(z+j-1)$. The coefficient bound is for $j\ge1$. The expansion holds for symmetric $\|W\|_{\op}<1$. For a general positive definite base $C_*$ use $W=C_*^{-1/2}(\Delta C)C_*^{-1/2}$ and the variance at that base.
+\end{lemma}
+
+Suppose $Z_1,\ldots,Z_N$ are independent with common mean $x$ and common covariance bounded by $vI$. For a vector polynomial $P$ of degree $m\le N$, fix an origin $p$. In each homogeneous term of $P(p+y)$ replace the tensor power of $y$ by the average tensor product of distinct $Z_i-p$, using the symmetric coefficient. Call the result $\widehat P$.
+
+\begin{lemma}\label{lem:u}
+Writing $P_j(x)=D^jP(x)/j!$ for the symmetric coefficients at the true mean, one has
+\[
+ \E\widehat P=P(x),\qquad
+ \Var\widehat P\le\sum_{j=1}^m\binom Nj^{-1}v^j\|P_j(x)\|_{\HS}^2.
+ \tag{5}
+\]
+\end{lemma}
+
+For a single observation on $A$ let $Z$ be the vector of empirical averages of all lag products, including the diagonal, minus the centre lags and then multiplied by $D$. Its mean is $x$ and its covariance is at most $18I$. Indeed $\langle u,Z\rangle$ differs from a quadratic form with matrix $E(u)_{A,A}$ by a constant. This matrix has Frobenius norm $\|u\|_2$, while the true covariance has operator norm at most three. Moreover any centred linear combination has fourth moment at most a constant times its squared variance, by expanding a sum of independent multiples of $G_i^2-1$ with standard normal $G_i$.
+
+\subsection{Localisation and exceptional events}
+We first show that the cost of discarding a bad pilot is affordable. For every $n$,
+\[
+ \M_B\gtrsim d\min\{r^2,1/(n\Lambda)\}. \tag{6}
+\]
+The proof uses the cosine grid $\theta_j=\pi(j+1/2)/q$ for $q=\lceil d/2\rceil$ and $0\le j<q$. Signed sums of the corresponding covariance matrices provide a set of alternatives for which a single sign flip has bounded relative entropy. Appendix~\ref{app:pilot} gives the details.
+
+Assume now $n\ge8$. Use $n_0=\lfloor n/2\rfloor$ observations of $A$ for a pilot, reserving $N=n-n_0$ independent observations. Let $\bar Z$ be the pilot average. Choose $\Pi$ attaining (2), possible by compactness. Project $\Pi L\bar Z$ onto $LK$ in Frobenius norm and write the result as $Lp$. This is measurable because $K$ is compact convex and $L$ is injective by completeness of $B$. Then for an absolute $C_0$,
+\[
+ \Pr\{\|L(p-x)\|_F>C_0\sqrt{\mathcal U}\}\lesssim 1/n .
+ \tag{7}
+\]
+The proof in Appendix~\ref{app:pilot} controls the variance of a squared norm. The $1/n$ failure probability in (7) will be used with the lower bound (6).
+
+\subsection{Control of the translated Taylor tail}
+\begin{proof}[Proof of Theorem~\ref{th:transfer}]
+Take a rule $f$ on $B$ of risk at most $2\M_B$, projected into the closed operator ball of symmetric Toeplitz matrices around $T_0$ by metric projection in the Frobenius norm. Let $F(z)$ denote its mean under $n$ observations with covariance
+\[
+ C_z=C+\alpha E(z)_{B,B},\qquad
+ \alpha=\varepsilon/\sqrt{\mathcal U}
+\]
+on $B$. Here $\varepsilon>0$ is an absolute constant to be chosen small. For every $z\in K$ the associated full target $T_0+3rI/4+\alpha E(z)$ belongs to $\mathcal C$ since $\alpha\le1/4$. Hence
+\[
+ \Var_{C_z} f\le2\M_B,\qquad
+ \|F(z)-(T_0+3rI/4+\alpha E(z))\|_F^2\le 2\M_B. \tag{8}
+\]
+The map $F$ is known once the rule $f$ is chosen. This is an existence argument without an efficiency guarantee.
+
+Condition on all pilot observations and take the Taylor polynomial $P$ of $F$ at $p$ of degree $m=\lfloor n/4\rfloor$. Apply Lemma~\ref{lem:u} on the reserved $N$ observations. We claim on the good event in (7) that
+\[
+ \|P(x)-F(x)\|_F^2+\Var(\widehat P\mid p)\lesssim\M_B. \tag{9}
+\]
+In particular one must control derivatives of the \emph{translated polynomial} at $x$.
+
+For any $z\in K$, $C_z\succeq 2C/3$. Thus the whitened perturbation at base $z$ from a direction $v$ has norm at most $(3/2)\alpha\|Lv\|_F$. For $1\le j\le m$, applying (4) at $x$ gives
+\[
+ \|F_j(x)\|_{\HS}^2\le
+ 2\M_B(3\alpha\sqrt{\Lambda}/2)^{2j}\frac{(n/2)_j}{j!}.
+\]
+Since $(n/2)_j/[j!\binom Nj]\le 3^j$ for these $j$, the sum in (5) with $F_j(x)$ in place of $P_j(x)$ and $v=18$ is $O(\M_B)$ for sufficiently small $\varepsilon$.
+
+To bound the remainder use (4) at $p$ in whitened matrix coordinates, with $h=x-p$. Let $R_j=F_j(x)-P_j(x)$, including $j=0$. Multilinearity and the tensor norm bound give
+\[
+ \|R_j\|_{\HS}\le\sqrt{2\M_B}\sum_{l>m}\binom lj
+ \sqrt{\frac{(n/2)_l}{l!}}\,
+ (3\alpha\sqrt{\Lambda}/2)^j
+ (3\alpha\|Lh\|_F/2)^{l-j}. \tag{10}
+\]
+For $j=0$ use the output norm. Here each fixed slot contracts against the whitened increment, and in the $j$ free slots one composes with its linear map, paying the induced operator norm in each slot. On the good event the two bases of powers are bounded by $C_1\varepsilon$ for an absolute constant. For $l>m$, $n<4l$ and $(n/2)_l/l!\le(3e)^l$. Thus (10) is bounded by $C\sqrt{\M_B}\,u^{m+1}$ with $u=2\sqrt{3e}\,C_1\varepsilon<1/10$. This geometric majorant, also valid on a slightly larger ball, justifies differentiation of the series at $x$. The sum of squared errors weighted as in (5) is bounded by $C\M_B(m+1)18^m u^{2m+2}$. Combining the two estimates proves (9).
+
+Finally estimate $T$ by
+\[
+ T_0+\alpha^{-1}(\widehat P-T_0-3rI/4),
+\]
+projected onto the same closed ball. On the good event (8)--(9) give conditional risk at most $C\M_B/\alpha^2$. On the bad event the pointwise squared error is at most $4dr^2$. Its contribution is $O(dr^2/n)\lesssim\Lambda\M_B$ by (6) and $r\le1$. For $n<8$ simply output $T_0$ and use (6) again.
+
+\end{proof}
+
+\section{A comparison uniform at a spectral zero}\label{sec:shift}
+For $B^+=B\cup(B-1)$ use the same counts on integer sets, including negative marks, and set
+\[
+ \chi_h=\frac{m_h(B^+)}{m_h(A)},\qquad \chi=\max_{0\le h<d}\chi_h.
+\]
+The following comparison can improve (1) near the spectral boundary. In the homometric case it suffices that the ratios of adjacent counts in either direction (including lag zero) are bounded, since $m_h(B^+)\le 2m_h(B)+m_{h-1}(B)+m_{h+1}(B)$ with even and zero extension.
+
+\begin{theorem}\label{th:shift}
+For complete $A,B$ in the stated model,
+\[
+ \frac{\M_A}{\M_B}\lesssim \chi+\frac{1}{n}\sum_{h<d}\chi_h \le \chi(1+d/n). \tag{11}
+\]
+In particular the comparison is bounded for $n\gtrsim d$ and bounded $\chi$ even if $|a|=1/2$.
+\end{theorem}
+
+\begin{proof}
+Choose $s\in\{-1,1\}$ with $a=-s|a|$. Let $G$ have rows $e_i^\top-s e_{i-1}^\top$ for $i\in B$, on the column set $B^+$. With $A_B$ the adjacency matrix for consecutive marks,
+\[
+ GG^\top=2I-sA_B,\qquad C\succeq GG^\top/4,
+ \qquad \|C^{-1/2}G\|_{\op}\le2. \tag{12}
+\]
+Indeed $\|A_B\|_{\op}\le2$ and $|1/4-|a||\le1/4$.
+
+We first strengthen (6) to $\M_B\gtrsim d\min(r^2,1/n)$. Use the $q$-point cosine grid of Appendix~\ref{app:pilot}, but keep only signs with $s\cos\theta_j\le0$, setting all others to zero. At least $q/2$ signs remain. Set $\delta=c\min(r,1/\sqrt n)$. The norm bound on the signed sum is unchanged by positivity. For $y_l=e^{\mathrm i l\theta_j}$ one has
+\[
+ y_B=G y_{B^+}/(1-s e^{-\mathrm i\theta_j}),\qquad
+ y_B^* C^{-1}y_B\le 2|B^+|\lesssim d.
+\]
+The denominator has squared modulus at least two. Thus the whitened real cosine matrix, the real part of the whitened outer product, has Frobenius norm $O(d)$. A sign flip multiplies this by $2\delta/q$, so its relative entropy is $O(n\delta^2)$. The inverse-transform argument on the first $q$ lags proves the strengthened bound. Keeping $|B^+|\le2|B|$ instead of $O(d)$ permits $\delta=c\min(r,d/(|B|\sqrt n))$, giving also $\M_B\gtrsim d\min\{r^2,d^2/(n|B|^2)\}$.
+
+Extend $z$ by $z_{-1}=z_1$, $z_d=0$. Define
+\[
+ (Qz)_h=z_h-s(z_{h-1}+z_{h+1})/2,\qquad
+ (Rz)_h=(-1)^h z_h\quad(0\le h<d).
+\]
+Let $T^+(z)$ be the $(d+1)$-dimensional Toeplitz extension on $\{-1,\ldots,d-1\}$ with last lag zero. Direct multiplication gives
+\[
+ D_B(Qz)=G\, T^+(z)_{B^+,B^+}G^\top/2 .
+\]
+The same identity holds for all marks $0,\ldots,d-1$. The bordered matrix satisfies $\|T^+(z)\|_{\op}\le 2\|T(z)\|_{\op}$ by bounding the new off-diagonal column by the first-column norm. Hence $\|T(Qz)\|_{\op}\le4\|T(z)\|_{\op}$. Also $R$ preserves the operator and Frobenius norms by diagonal sign conjugation, and $Q+RQR=2I$ including the two boundary lags.
+
+Run the preceding construction twice on the same $A$ data, targeting lag displacements $Qz$ and $QRz$ for $z=D^{-1}x$. For either transformation $F_0\in\{Q,QR\}$ substitute
+\[
+ L' x=C^{-1/2}D_B(F_0 D^{-1}x) C^{-1/2}
+\]
+for $L$. By (12),
+\[
+ \|L'x\|_F^2\le4\|T^+(z)_{B^+,B^+}\|_F^2\le4\chi\|x\|_2^2.
+\] The extra lag $d$ contributes nothing. For a coordinate vector the same argument gives $\|L'e_h\|_F^2\le4\chi_h$. Since $\chi\ge1$ by the last lag, taking $\Pi=\Id$ in (2) bounds the new value by $4(\chi+\sum_h\chi_h/n)$. Decrease $\varepsilon$ so that $4\alpha\le1/4$. The shifted targets stay admissible, and (7)--(10) apply verbatim to their means. This pilot is unique. Indeed if $Qz=0$ then $z_1=sz_0$ and the recurrence gives $z_h=s^h z_0$ up to $h=d$. Since $z_d=0$, $Q$ is injective and so is $L'$.
+
+After undoing the shift and scaling, project each displacement estimate onto the symmetric Toeplitz ball of radius $4r$. Its pointwise loss is at most $64dr^2$, so the strengthened (6) controls the bad pilot cost and the case $n<8$. Undo $R$ on the second estimate and average the two. The identity $Q+RQR=2I$ and convexity of squared loss give (11) after adding back $T_0$. Independence between the two estimates is unnecessary.
+\end{proof}
+
+\paragraph{A smaller sample criterion.}
+For $a_h^+=(2-\mathbf1_{\{h=0\}})m_h(B^+)$ and any index set $J$, projecting onto the span of $L'e_h$ for $h\in J$ as in (3) gives
+\[
+ \frac{\M_A}{\M_B}\lesssim
+ \chi+\frac{\chi |J|}{n}+r^2\max_{h\notin J}a_h^+ . \tag{13}
+\]
+Indeed the squared norm of $L'x$ restricted to input coordinates outside $J$ is at most $4\sum_{h\notin J}\chi_h x_h^2\le4r^2\max_{h\notin J}a_h^+$ on $K$. This yields the target order $\beta$ if $\chi\lesssim\beta$ and at most $O(n)$ expanded counts exceed $\beta/r^2$.
+
+\section{Choice of the differencing step}\label{sec:step}
+An adjacent count may jump abruptly even if the counts two steps apart are comparable. We give a version that allows all integer steps, including even ones. Write $B_k=B\cup(B-k)$ for $1\le k<d$ and
+\[
+ \gamma_h=\frac{m_h(B_k)}{m_h(A)},\quad
+ \gamma=\max_{0\le h<d}\gamma_h,\quad
+ a_h^{(k)}=(2-\mathbf1_{\{h=0\}})m_h(B_k).
+\]
+\begin{theorem}\label{th:step}
+For every such step,
+\[
+ \frac{\M_A}{\M_B}\lesssim k^4\left[
+ \gamma+\inf_{t\ge0}\left\{t r^2+
+ \frac1n\sum_{h<d}\gamma_h
+ \left(1-\sqrt{t/a_h^{(k)}}\right)_+^2\right\}\right].
+ \tag{14}
+\]
+In particular one can use $Ck^4\gamma(1+d/n)$ or take the smallest of these bounds over $k$.
+\end{theorem}
+
+Inequality (15) in Appendix~\ref{app:step} controls the whitened map using a signed difference of step $k$ and the lag modulations $z_h\mapsto z_h\cos(h\theta)$. This works for even $k$ as well as odd $k$. The minimisation over $t$ trades the deterministic error of downweighting the pilot against its variance.
+
+\paragraph{An example distinguishing the steps.}
+For a large even $D_0$ take $R_0$ to be all even marks of $[0,D_0-1]$ together with the last $\lfloor\sqrt{D_0}\rfloor$ marks. Put $A=R_0+D_0\{0,1,3\}$ and $B=R_0+D_0\{0,2,3\}$, with $d=4D_0$. The low set is complete by taking differences of evens and subtracting evens from the last mark. The outer factors are complete reflections. The direct sums are complete and homometric. The sets differ, and the low set is not reflection symmetric. Both have unbounded consecutive runs. For step one, $m_1(B_1)\ge|B|$ whereas $m_1(A)=O(\sqrt{D_0})$. For step two the symmetric difference between $B$ and $B-2$ has bounded size since each block is a union of two step-two progressions. Each added point increases any one count by at most two. Thus $\gamma=O(1)$ for step two. Theorem~\ref{th:step} gives a bound uniform in $a$ and $r$ for $n\gtrsim d$ even though (11) has a diverging coefficient.
+
+The design in Figure~\ref{f:rulers} is the first case in Table~\ref{t:counts}. The entries compare count inflation before multiplication by $k^4$. For $D_0=1024$ the leading factor in the simple bound following (14) falls from $62.125$ to $32$ when the step changes from one to two. This calculation concerns a bound and does not estimate the risk ratio.
+
+\begin{table}[htbp]
+\centering
+\caption{Maximum expansion of pair counts at two differencing steps. Each row uses $d=4D_0$.}\label{t:counts}
+\begin{tabular}{rrrr}
+\toprule
+$D_0$ & $|A|=|B|$ & $\gamma$ at $k=1$ & $\gamma$ at $k=2$\\
+\midrule
+16&30&7&2.25\\
+64&108&14.5&2\\
+256&408&30.25&2\\
+1024&1584&62.125&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Removing the variance count at step one.}
+One can dispense with comparing $m_0$ to $m_1$. In (11), replace $\chi_1$ by $(m_1(B)+m_2(B))/m_1(A)$, with $m_2=0$ if $d=2$, and include one in the maximum. To see this, replace $Q$ by $QF$ with $Fz=z+s z_1 e_0$. This at most doubles the operator radius before filtering. Direct multiplication gives
+\[
+ QFe_1=(e_1-se_2)/2,\qquad QF+RQFR=2I-e_1e_1^\top ,
+\]
+with $e_2=0$ if absent. The reconstruction now doubles the first positive lag after averaging. Only input column one has changed. Let $U$ consist of marks in $B$ having a distinct neighbor within distance two. The new column has support in $U\times U$, and $C$ is block diagonal across $U$ and $B\setminus U$. Apply (12) on $U$ with input $e_1+s e_0$. The squared whitened Frobenius norm on this input is at most $4(|U^+|+2m_1(U^+))\lesssim |U|\le 2(m_1(B)+m_2(B))$. Split off this column and use the squared triangle inequality for the two parts. This gives the claimed replacement up to absolute constants by the same transfer argument. Thus for homometric rulers bounded adjacent ratios among the positive lags alone suffice for a uniform $O(1+d/n)$ comparison.
+
+\section{Transferring only a subset of lags}\label{sec:subset}
+For a set of lags $I$ write $P_I$ for coordinate selection with zero extension. Let $J$ be any set and $P$ its complement. We will pay an explicit price for inserting the pilot on $P$ and run the polynomial estimator only on $J$. This avoids a bound on the norm of cutting out $J$ as a map between Toeplitz operator balls. Write $\omega_0=d$ and $\omega_h=2(d-h)$ for positive $h$.
+
+\begin{theorem}\label{th:subset}
+For complete homometric rulers, define
+\[
+ b_h=\frac{\log(4d)}{m_h r^2}\left(1+\frac{\log(4d)}n\right),
+ \qquad B_P=\frac1n\sum_{h\in P} b_h,\qquad
+ \Lambda_J=\|LP_J\|_{\op}^2 . \tag{16}
+\]
+Then for every $1\le k<d$, with the counts of Theorem~\ref{th:step},
+\[
+ \boxed{\displaystyle
+ \frac{\M_A}{\M_B}\lesssim\min\left\{
+ \Lambda_J+\beta(1+|J|/n)+B_P,\
+ k^4\left(\gamma+\frac{\sum_{h\in J}\gamma_h}{n}\right)+kB_P
+ \right\}.} \tag{17}
+\]
+\end{theorem}
+
+In particular, if $B_P=O(1)$, one can replace $d$ by $|J|$ in (1) and in the simpler bound following (14). The smallest $|J|$ with $B_P\le1$ is obtained by adding lags to $P$ in decreasing order of $m_h$ up to that budget. Alternatively use $\Lambda_J\lesssim\eta^{-2}$ and minimise the additive costs separately for each lag. This gives
+\[
+ \frac{\M_A}{\M_B}\lesssim \eta^{-2}+
+ \frac1n\sum_h\min\{\beta,b_h\}. \tag{18}
+\]
+The filtered analogue is $k^4\gamma+n^{-1}\sum_h\min\{k^4\gamma_h,kb_h\}$ up to an absolute factor.
+
+The proof, including the deviation bound (19), is in Appendix~\ref{app:subset}. The first sample group supplies initial estimates on all lags. Keeping those on $P$ fixed, we work on the resulting affine slice and use independent data on the remaining coordinates to estimate the polynomial. A sign-testing bound then pays for the risk of the pilot on $P$.
+
+\section{A local criterion for the lag counts}\label{sec:local}
+We now bound $\Lambda_J$ in (17) without computing a matrix inverse. Put $H=\eta^{-1/2}$, so $\beta=H^3$. Partition the nonnegative lag axis into intervals $I_i=[iH,(i+1)H)$, and partition counts into dyadic ranges $[2^j,2^{j+1})$, $i,j\ge0$. Define
+\[
+ \Delta_J=\max_{i,j\ge0}\min\{1,2^j/H\}^2
+       \#\{h\in J\cap I_i:2^j\le m_h<2^{j+1}\}.
+\]
+An empty table gives zero. Define $S_P=\sum_{h\in P}1/m_h$ and $A_P=S_P\log(4d)/(nr^2)$.
+
+\begin{theorem}\label{th:local}
+For every complete homometric pair and every lag subset $J$,
+\[
+ \boxed{\displaystyle
+ \frac{\M_A}{\M_B}\lesssim
+ \beta\big(1+\Delta_J+|J|/n\big)+A_P+r^2 A_P^2 .} \tag{20}
+\]
+Consequently $|J|=O(n)$, $\Delta_J=O(1)$ and $A_P=O(\beta)$ suffice for the conjectured $O(\beta)$ comparison. These conditions allow $\eta$ arbitrarily close to zero. In particular, lags of multiplicity at most $\sqrt H$ contribute at most an absolute constant to $\Delta_J$, even if densely spaced.
+\end{theorem}
+
+\begin{proof}
+Let $U$ be $C^{-1}$ conjugated by alternating signs if needed, so that the corresponding covariance matrix being inverted has negative or zero off-diagonal entries. Its blocks are consecutive runs. We record an entrywise estimate. Within a run let $d_i$ be the distance of mark $i$ to the first missing integer on its left. Then
+\[
+ 0\le U_{ij}\lesssim H e^{-c|i-j|/H}
+       \min\{1,d_i/H,d_j/H\} . \tag{21}
+\]
+Across runs use zero. To prove this, normalise $C$ by $1+3r/4$ as in Section~\ref{sec:metric}. With $t=|a|/(1+3r/4)$ set $z=\sqrt{1-4t^2}\asymp1/H$ and $\xi=2t/(1+z)=\sqrt{(1-z)/(1+z)}$. The inverse on the whole line has kernel $\xi^{|i-j|}/z$ by the second-order recurrence and the equation at the origin. On the positive half-line with boundary zero subtract the reflected kernel, obtaining
+$\xi^{|i-j|}(1-\xi^{2\min(d_i,d_j)})/z$.
+The formulas include $t=0$ by continuity. Finite-run entries are no larger by the nonnegative walk expansion. Now $\xi\le e^{-z}$ and $1-\xi^2\le2z$, proving (21).
+
+Let $\mathcal D_h=\{(i,j)\in B^2:|i-j|=h\}$, of size $a_h$, and $f_h=\min(1,m_h/H)$. For every pair in $\mathcal D_h$, $\min(d_i,d_j)\le m_h$ since translating both marks to the left up to the first missing point produces that many representations. In the Gram matrix of $L$, remove signs to bound the absolute $(h,l)$ entry by
+\[
+ \frac1{\sqrt{a_h a_l}}
+ \sum_{(i,j)\in\mathcal D_h}\sum_{(b,c)\in\mathcal D_l}
+          U_{ib} U_{jc}.
+\]
+By (21) each product costs at most
+$C H^2\min(f_h,f_l)e^{-c'(|i-b|+|j-c|)/H}$.
+Because $|h-l|\le|i-b|+|j-c|$, one half of the exponential yields $e^{-c''|h-l|/H}$. For a fixed first pair the remaining exponential sums to $O(\min\{H,m_l\})$ over the second pair, since each $b$ has at most two possible partners. Interchanging the pairs gives the other estimate. If $m_h\le m_l$ use the first orientation. In either case
+\[
+ |(L^*L)_{hl}|\lesssim H^3 e^{-c''|h-l|/H}\, f_h f_l
+         \sqrt{\min(m_h,m_l)/\max(m_h,m_l)} . \tag{22}
+\]
+For two cells $(i,j)$ and $(i',j')$ the two decay factors are jointly bounded by a constant times $e^{-c''|i-i'|}2^{-|j-j'|/2}$. In each cell of $J$ the sum of $f_l^2$ is at most $4\Delta_J$. Thus the absolute row sums on $J$, weighted by $f_l/f_h$, are $O(H^3\Delta_J)$ by two geometric series. The symmetric Schur bound gives $\Lambda_J\lesssim\beta\Delta_J$.
+
+For the ordinary branch of (17), one may replace $B_P$ by $A_P+r^2 A_P^2$. Recall $u=nr^2$ and $w=4\log(4d\max(1,u))$ from the proof of (19) in Appendix~\ref{app:subset}. Each pre-whitening quadratic form has row sums of absolute values bounded by $2S_P$, because at most two entries occur per positive lag with coefficient at most $2/a_h$. The diagonal obeys the same sum bound. The Gaussian change of variables costs at most three in operator norm. With matrix $D_0$, the same log moment bound applies up to $|t|\le1/(4\|D_0\|_{\op})$. Consequently the pilot error bound is now
+\[
+ C\left(\sqrt{S_P w/n}+S_P w/n\right).
+\]
+For $u\le d^2$ this is $O(r\sqrt{A_P}+r^2 A_P)$, and for $u>d^2$ it is $O(r)$ as before. The sign argument needs only that the budget dominate $A_P$, so (17) gives (20). Finally $r^2\beta\le 2^{3/2}$, and a cell containing only counts at most $\sqrt H$ has at most $\lceil H\rceil$ integer lags weighted by at most $1/H$. The same bound holds for their contribution within a mixed cell.
+\end{proof}
+
+\subsection{Sharper cost of a longer step}
+
+Here is a refinement of the filtered branch of (17). Allow any two complete rulers, use $m_h(A)$ in (16), and interpret empty maxima as zero. Then
+\[
+ \frac{\M_A}{\M_B}\lesssim
+ \log^2(2k)(1+B_P)+k^4\max_{h\in J}\gamma_h
+ + k^3\left(\max_{h\in P}\gamma_h+\frac{\sum_{h\in J}\gamma_h}{n}\right).
+ \tag{23}
+\]
+
+The proof in Appendix~\ref{app:long} uses a separate estimate for each column of the filtered map and a dyadic decomposition of the additional rows and columns in the Toeplitz extension.
+
+\section{A family with prescribed lag counts}\label{sec:example}
+Here is an application of (20) that permits prescribed counts at many well-separated lags. For a sufficiently large integer $s$ put
+\[
+ q=2^{s^2},\quad b=2^{3s},\quad D=6q,\quad d=4D,\quad n=2^s .
+\]
+Choose any set $E$ of $n$ integers in $[4q+1,4q+b]$ with gaps at least $s$. Prescribe any counts $1\le c_e\le n$. We construct two complete noncongruent homometric rulers with
+\[
+ J=3D+E,\qquad m_{3D+e}=c_e,\qquad
+ \sum_{h\notin J}1/m_h=O(\log D).\tag{24}
+\]
+Start with the integers in
+\[
+ U=[0,q-4b)\ \cup\ [2q+4b,4q-4b)\ \cup\ [5q+4b,6q).
+\]
+Insert the $b$ points $x_i=3q/2+100bi$, $1\le i\le b$. For each $e\in E$ delete $x_i+e$ when $i>c_e$. Call the result $R$. Insertions lie in the first gap, and deletions in the final interval, since $b^2=o(q)$. The three original intervals give no pairs at any $e\in E$. In $|h-4q|\le32b$ the potential pairs $(x_i,x_i+h)$ all reach the last interval. A deletion corresponding to another start cannot interfere, since $|h-e|\le33b<100b$. Thus $m_e(R)=c_e$ and all other central counts are at least $b$.
+
+For $0\le h\le3q/2$ the middle interval gives at least $q/2-8b$ pairs. From $3q/2$ to $4q-32b$ the first and middle intervals give
+$\min(q-4b,h-q-8b,4q-4b-h)\gtrsim4q-h$ pairs.
+From $4q+32b$ to $6q-1$ the first and last give $\min(h-4q-8b,6q-h)$ before deletions. A deletion can affect these last pairs only for $4.5q\le h\le5.5q+100b^2+b$, where the count is of order $q$ and at most $bn=o(q)$ pairs are lost. Harmonic summation yields $\sum_{0\le h<D,\,h\notin E}1/m_h(R)=O(\log D)$.
+
+Take the two rulers $R+D\{0,1,3\}$ and $R+D\{0,2,3\}$. Their counts at $tD+u$, $0\le t\le3$, $0\le u<D$, are both
+\[
+ v_t m_u(R)+v_{t+1}m_{D-u}(R),
+ \qquad (v_0,\ldots,v_4)=(3,1,1,1,0)
+\]
+with $m_D(R)=0$, by splitting pairs by block difference. For $u\in E$ and $t<3$ the second term has order $q$. This proves (24) and completeness. The block supports differ, and reflection cannot identify them since $D-1-x_i$ lies in the second gap of $R$.
+
+Take $r^2=s^4/n$, $\eta=s^{-2/3}$ and $|a|=(1+r)(1-\eta)/2$, feasible for large $s$. Then $H=s^{1/3}$, $\beta=s$, $\Delta_J\le1$ and $A_P=O(1)$. By (20) the risk ratio for any ordered pair in this entire count class is $O(s)$, while $\log(1+d/(nr^2))\asymp s^2$. For instance assign the $c_e$ as evenly as possible to the $s+1$ values $2^j$, $0\le j\le s$. The weights $(d-h)/m_h$ within $J$ then range over an exponential factor and $\sum_J1/m_h\asymp n/s$. Taking $J$ empty in (20) would lose the improvement. This example compares upper bounds. It gives no matching lower bound of order $s$ for these particular tables.
+
+\section{Discussion}
+The coefficients in the comparison bounds are functions of the two designs, the sample size and the reference model. In particular the lag-cell criterion (20) only requires the count table. The bounds apply to optimised risks, allowing estimators beyond the usual lag-product average. Our construction can require integrating a near-optimal rule under many Gaussian laws and estimating a polynomial of high degree. Computationally efficient rules attaining the same guarantees would be of independent interest.
+
+For $L_0=d/(nr^2)$, combining (1) with the earlier information bound \citep{v7} gives, uniformly over complete homometric pairs,
+\[
+ \frac{\M_A}{\beta\M_B}\lesssim
+ \min\left\{1+\frac{\log(1+L_0)}{\beta},
+             \ \eta^{-1/2}+\frac dn\right\}.
+\]
+A sequence on which $\M_A/(\beta\M_B)$ diverges must make both entries diverge. When the spectral minimum stays bounded below one needs $n/d\to0$, and (17) forces $|J|/n\to\infty$ for every choice of sets with $B_P=O(1)$. When $n\gtrsim d$, every fixed step in (14) must instead have $\gamma/\beta\to\infty$. The construction in Section~\ref{sec:example} shows how to improve an upper bound in the logarithmic regime. It does not establish a matching lower bound there. Whether every ordered complete homometric pair satisfies $\M_A\lesssim\beta\M_B$ remains open.
+
+\section*{Data and code availability}
+The results concern mathematical models and use no empirical data. Figure~\ref{f:rulers} and the finite comparisons in Section~\ref{sec:step} are generated from the stated integer sets. The included script \texttt{figures/make\_figure.py} reproduces the counts and figure source using the Python standard library.
+
+\section*{Use of generative artificial intelligence}
+OpenAI Codex contributed substantially to the formulation of the theoretical approach, derivation and drafting of proofs, literature searches, manuscript preparation, review of the mathematical arguments and computational verification of finite examples. The numerical checks address specific identities and constructions. They do not constitute formal verification of the theorems.
+
+\clearpage
+\appendix
+\input{appendix}
+\clearpage
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+\end{document}

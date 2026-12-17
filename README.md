@@ -1,5 +1,15 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 9 · 17 December 2026
+
+[Three manuscripts by YZsx](v9/README.md) · [Release with PDFs and source archive](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v9)
+
+- [Sparse mean estimation at every sample size under moment and tail bounds](v9/sparse-mean/output/pdf/main.pdf)
+- [Finite-sample minimax comparison for linear recovery over convex sets](v9/linear-recovery/output/pdf/main.pdf)
+- [Local minimax comparison of sparse sampling designs for Toeplitz covariance estimation](v9/toeplitz/output/pdf/main.pdf)
+
+Each preprint includes appendices, figure sources, a bibliography and checks on finite examples. The latter two papers share a polynomial transfer argument. The unrestricted logarithmic gap in the comparison of homometric designs remains open. OpenAI Codex contributed substantially to the research and preparation of these preprints. They have not been peer reviewed.
+
 ## Version 8 · 17 December 2026
 
 **[Comparing local Toeplitz risks by the geometry of lag increments](v8/output/pdf/comparison.pdf)** · [TeX](v8/comparison.tex) · [中文说明](v8/README.md) · [v8 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v8)
