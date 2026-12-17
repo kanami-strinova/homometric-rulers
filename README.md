@@ -1,5 +1,13 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 16 · 17 December 2026
+
+**[中文速读 · 研究成果与开放问题](v16/quick-read.md)**
+
+[Research index](v16/README.md) · [Full ball](v16/sharp.md) · [Prior mixtures](v16/trial-mixture.md) · [Convex submodels](v16/rev-alternation.md) · [v16 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v16)
+
+For fixed positive radius the all-sample constant comparison now covers up to O(d^(5/6)) marks. A separate working theorem quantifies the worst Bayes risk over mixtures of log-concave priors for a constructed family. Risk rankings can alternate on a specially chosen convex submodel. The unrestricted logarithmic gap on the full ball remains open. Codex developed the arguments and checks. They await independent human review and formal verification.
+
 ## Version 15 · 17 December 2026
 
 [Research notes](v15/README.md) · [All-sample result](v15/global.md) · [Iterated comparison](v15/global-A-iterated.md) · [Remaining gap](v15/window.md) · [v15 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v15)
