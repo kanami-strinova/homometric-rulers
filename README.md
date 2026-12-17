@@ -1,5 +1,11 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 14 · 17 December 2026
+
+[Research notes](v14/README.md) · [Main argument](v14/main.md) · [Independent calculations](v14/audit-chaos.md) · [v14 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v14)
+
+This working proof compares Gaussian covariance sampling to a common Gaussian shift at sample sizes of order √d or larger. Combined with a small-sample lower bound, it gives a constant minimax risk ratio at all sample sizes when the spectral parameter stays bounded below and Qr² = O(√d). The full phase diagram remains open. Codex developed and checked these arguments. They await human review and formal verification.
+
 ## Version 13 · 17 December 2026
 
 [Research notes](v13/README.md) · [Sparse construction](v13/sparse-lift.md) · [Recursive comparison](v13/recursive-transfer.md) · [v13 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v13)
