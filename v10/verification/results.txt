@@ -1,0 +1,74 @@
+Finite checks of formulas, algorithms and examples. No minimax risks simulated.
+
+== checks ==
+matchings: 146599 ; exact normalizations: 70
+exact translated polynomial means and variances: 42
+d=2..16 nonmirror homometric pairs: 47 ; orientation/parameter cases: 564
+max factorization residual 4.44e-16; max directional energy ratio 0.46153; max weighted squared transfer ratio 0.30051
+cosine sign grids d=2..257 passed
+all steps d=2..40: 1560 ; max recovery residual 2e-15
+step example tables: 80 ; last D0,chi1,chi2: (1024.0, 62.125, 2.0)
+PASS. Finite identities and bounds only.
+
+== check_geometry ==
+Half-line kernel and Gram envelope tests: 470
+Deterministic construction checks: 4 largest ambient dimension 3538944
+PASS. Finite identities and bounds only.
+
+== check_revision ==
+Exact determinant and cycle-coefficient comparisons: 210
+Exact algebra for the count-based comparison: 23916
+Finite checks only. No minimax risk was evaluated.
+
+== select_lags ==
+Lag selection: O(d log d) unit-cost arithmetic/comparisons, O(d) numbers.
+Pair counting, validation and bit complexity are excluded.
+Exact checks: 275 instances, 31318 subsets.
+Independent prefix scans: 1490 queries including exact ties.
+Direct caps: 150 instances, 16118 prefixes, 10 cell widths.
+d |J| Delta Phi_best Phi_empty Phi_full
+64 60 2 256.53454210 695.41813582 320.00000000
+256 118 1 245.17906193 325.52355684 384.00000000
+1024 0 0 177.73449637 177.73449637 384.00000000
+4096 0 0 117.31289361 117.31289361 384.00000000
+
+== weighted ==
+Instances, subset-budget pairs, cap checks, soft-grid checks: 83 112560 3020 13600
+
+== continuous ==
+Decimal precision 65; instances, subsets, cases with interior weights: 96 12240 17
+Largest observed ratio to the enumerated objective optimum: 1.056138527
+
+== dual_grid ==
+Exact rational instances, weight-grid comparisons, lag zero included, interior weights: 30 32736 6 13
+
+== check_hybrid ==
+l d exceptional_lag left_count right_count max_other_neighbor_ratio
+2 2016 1980 14 12 4.0
+4 7488 7416 24 22 2.5
+8 28800 28656 46 44 2.5
+16 112896 112608 88 86 2.375
+32 446976 446400 174 172 2.375
+64 1778688 1777536 344 342 2.344
+128 7096320 7094016 686 684 2.344
+
+== comb_check ==
+Exact phase reconstruction checks: 336 (d,p,sign) cases.
+p W d max_mixed_A max_mixed_B
+5 8 1280 3 3
+5 16 5120 3 3
+5 32 20480 3 3
+6 8 1536 3 3
+6 16 6144 3 3
+6 32 24576 3 3
+7 8 1792 3 3
+7 16 7168 3 3
+7 32 28672 3 3
+11 8 2816 3 3
+11 16 11264 3 3
+11 32 45056 3 3
+17 8 4352 3 3
+17 16 17408 3 3
+17 32 69632 3 3
+
+All checks completed.

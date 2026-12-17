@@ -1,5 +1,11 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 10 · 17 December 2026
+
+[Updated Toeplitz paper](v10/output/pdf/main.pdf) · [中文增补稿](v10/output/pdf/extensions.pdf) · [Algorithms and checks](v10/README.md) · [v10 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v10)
+
+This update gives an exact optimiser for the earlier local bound, weighted pilot estimates and mixed differencing steps. Two explicit homometric families admit a uniform two-way O(1 + d/n) comparison. Removing the logarithmic loss for all complete homometric designs remains open. The proofs await independent human review.
+
 ## Version 9 · 17 December 2026
 
 [Three manuscripts by YZsx](v9/README.md) · [Release with PDFs and source archive](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v9)

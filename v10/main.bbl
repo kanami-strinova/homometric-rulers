@@ -1,0 +1,115 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Averkov and Langfeld(2016)]{averkov}
+G.~Averkov and B.~Langfeld.
+\newblock Homometry and direct-sum decompositions of lattice-convex sets.
+\newblock \emph{Discrete \& Computational Geometry}, 56:\penalty0 216--249,
+  2016.
+\newblock \doi{10.1007/s00454-016-9786-2}.
+
+\bibitem[Eldar et~al.(2020)Eldar, Li, Musco, and Musco]{eldar}
+Y.~C. Eldar, J.~Li, C.~Musco, and C.~Musco.
+\newblock Sample efficient {Toeplitz} covariance estimation.
+\newblock In \emph{Proceedings of the 2020 {ACM}--{SIAM} Symposium on Discrete
+  Algorithms}, pages 378--397, Philadelphia, 2020. SIAM.
+\newblock \doi{10.1137/1.9781611975994.23}.
+
+\bibitem[Golubev et~al.(2010)Golubev, Nussbaum, and Zhou]{golubev}
+G.~K. Golubev, M.~Nussbaum, and H.~H. Zhou.
+\newblock Asymptotic equivalence of spectral density estimation and {Gaussian}
+  white noise.
+\newblock \emph{The Annals of Statistics}, 38\penalty0 (1):\penalty0 181--214,
+  2010.
+\newblock \doi{10.1214/09-AOS705}.
+
+\bibitem[{Homometric Rulers Project}(2026{\natexlab{a}})]{linear}
+{Homometric Rulers Project}.
+\newblock Finite-sample minimax comparison for linear recovery over convex
+  sets.
+\newblock Companion research preprint, version 9, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://github.com/kanami-strinova/homometric-rulers/tree/v9/v9/linear-recovery}.
+
+\bibitem[{Homometric Rulers Project}(2026{\natexlab{b}})]{sampling9}
+{Homometric Rulers Project}.
+\newblock Local minimax comparison of sparse sampling designs for {Toeplitz}
+  covariance estimation.
+\newblock Earlier research preprint, version 9, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://github.com/kanami-strinova/homometric-rulers/tree/v9/v9/toeplitz}.
+
+\bibitem[{Homometric Rulers Project}(2026{\natexlab{c}})]{v6}
+{Homometric Rulers Project}.
+\newblock Local minimax separation for homometric rulers near a spectral zero.
+\newblock Research preprint, version 6, 2026{\natexlab{c}}.
+\newblock URL
+  \url{https://github.com/kanami-strinova/homometric-rulers/blob/v6/v6/minimax/minimax.tex}.
+
+\bibitem[{Homometric Rulers Project}(2026{\natexlab{d}})]{v7}
+{Homometric Rulers Project}.
+\newblock Improved upper bounds for risk ratios at all sample sizes.
+\newblock Research note in Chinese, version 7, 2026{\natexlab{d}}.
+\newblock URL
+  \url{https://github.com/kanami-strinova/homometric-rulers/blob/v7/v7/upper.md}.
+
+\bibitem[{Homometric Rulers Project}(2026{\natexlab{e}})]{v8}
+{Homometric Rulers Project}.
+\newblock Comparing local {Toeplitz} risks by the geometry of lag increments.
+\newblock Research preprint, version 8, 2026{\natexlab{e}}.
+\newblock URL
+  \url{https://github.com/kanami-strinova/homometric-rulers/blob/v8/v8/comparison.tex}.
+
+\bibitem[Koltchinskii and Li(2026)]{kolt}
+V.~Koltchinskii and M.~Li.
+\newblock Functional estimation in high-dimensional and infinite-dimensional
+  models.
+\newblock \emph{Bernoulli}, 32\penalty0 (2):\penalty0 849--873, 2026.
+\newblock \doi{10.3150/25-BEJ1882}.
+
+\bibitem[M{\"u}ller et~al.(2024)M{\"u}ller, Schick, and Wefelmeyer]{msw}
+U.~U. M{\"u}ller, A.~Schick, and W.~Wefelmeyer.
+\newblock Estimation for {Markov} chains with periodically missing
+  observations.
+\newblock \emph{Journal of Time Series Analysis}, 45\penalty0 (6):\penalty0
+  1006--1019, 2024.
+\newblock \doi{10.1111/jtsa.12747}.
+
+\bibitem[Ozminkowski et~al.(2026)Ozminkowski, Jiang, and Neykov]{ozmin}
+S.~Ozminkowski, H.~Jiang, and M.~Neykov.
+\newblock Statistical guarantees for covariance estimation with adversarial
+  corruption under constraints.
+\newblock \href{https://arxiv.org/abs/2610.10840}{arXiv:2610.10840}, 2026.
+
+\bibitem[Sarangi et~al.(2023)Sarangi, H{\"u}c{\"u}meno{\u{g}}lu, Rajam{\"a}ki,
+  and Pal]{sarangi}
+P.~Sarangi, M.~C. H{\"u}c{\"u}meno{\u{g}}lu, R.~Rajam{\"a}ki, and P.~Pal.
+\newblock Super-resolution with sparse arrays: A nonasymptotic analysis of
+  spatiotemporal trade-offs.
+\newblock \emph{IEEE Transactions on Signal Processing}, 71:\penalty0
+  4288--4302, 2023.
+\newblock \doi{10.1109/TSP.2023.3330670}.
+
+\bibitem[Upmeier(2021)]{upmeier}
+H.~Upmeier.
+\newblock Eigenvalues of {$K$}-invariant {Toeplitz} operators on bounded
+  symmetric domains.
+\newblock \emph{Integral Equations and Operator Theory}, 93:\penalty0 27, 2021.
+\newblock \doi{10.1007/s00020-021-02639-3}.
+
+\bibitem[Yang and Wu(2026)]{yang}
+K.~Yang and Y.~Wu.
+\newblock Finite-resolution information in {Gaussian} covariance sketches.
+\newblock \href{https://arxiv.org/abs/2612.16060}{arXiv:2612.16060}, 2026.
+
+\bibitem[Zhou et~al.(2021)Zhou, Li, and Zhang]{zhou}
+F.~Zhou, P.~Li, and C.-H. Zhang.
+\newblock High-order statistical functional expansion and its application to
+  some nonsmooth problems.
+\newblock \href{https://arxiv.org/abs/2112.15591}{arXiv:2112.15591}, 2021.
+
+\end{thebibliography}

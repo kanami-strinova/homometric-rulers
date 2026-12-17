@@ -1,0 +1,167 @@
+\section{Two polynomial identities}\label{app:coeff}
+
+\begin{proof}[Proof of Lemma~\ref{lem:chaos}]
+Let $\ell(W)$ denote the likelihood ratio of the $n$ observations with covariance $I+W$ relative to the standard law. The following proof of the coefficient bound in \citet[Lemma~2]{linear} uses the likelihood kernel in place of Hermite tensors. For symmetric $W,V$ of operator norm less than one,
+\[
+ \langle\ell(W),\ell(V)\rangle_{L^2}
+     =\det(I-WV)^{-n/2}.
+\]
+Indeed $(I+W)^{-1}+(I+V)^{-1}-I$ is positive definite, and multiplying this matrix on the left by $I+W$ and on the right by $I+V$ gives $I-WV$. Gaussian integration proves the identity, including square integrability.
+
+Write $U_j(W^{\otimes j})$ for the coefficient of $t^j$ in $\ell(tW)$ at zero. Gaussian domination permits derivatives of every fixed order in $L^2$ near zero. By polarisation $U_j$ acts linearly on the symmetric tensor power of the space of symmetric matrices with the Frobenius inner product. Compare coefficients using the two arguments $tW$ and $uV$. Different orders are orthogonal since the kernel depends on $tu$. For equal orders,
+\[
+ \langle U_j(W^{\otimes j}),U_j(V^{\otimes j})\rangle
+  =\frac{1}{j!}\sum_{\pi\in\mathfrak S_j}(n/2)^{c(\pi)}
+    \prod_{D\in\mathcal C(\pi)}\tr((WV)^{|D|}),
+\]
+where $\mathcal C(\pi)$ is the set of cycles and $c(\pi)$ its cardinality. To see this, expand the exponential of
+$(n/2)\sum_{l\ge1}(tu)^l\tr((WV)^l)/l$.
+For $b_l$ cycles of length $l$ the coefficient contains $\prod_l(l^{b_l}b_l!)^{-1}$, the fraction of permutations with those cycle counts.
+
+For each permutation the trace product pairs $W^{\otimes j}$ with a permutation of the $2j$ vector slots of $V^{\otimes j}$. Specifically, use entries $W_{i_a j_a}$ and $V_{j_a i_{\pi(a)}}$ and sum over all indices. Pure powers span the symmetric tensor power, so the bilinear identity extends to all tensors in that space. Each slot permutation is an isometry on the ambient tensor product. Hence
+\[
+ \|U_j\|_{\op}^2\le (j!)^{-1}\sum_{\pi\in\mathfrak S_j}(n/2)^{c(\pi)}
+ = (n/2)_j/j!.
+\]
+The final identity follows by inserting $j$ into one of $j-1$ existing positions or as a singleton cycle.
+
+For fixed $\|W\|_{\op}<1$ the coefficients of $\det(I-tW^2)^{-n/2}$ are the squared norms of $U_j(W^{\otimes j})$. They sum at $t=1$ to $\|\ell(W)\|_2^2$. Expanding the kernel at $(W,tW)$ gives the same numbers as inner products of $\ell(W)$ with these terms. Orthogonality therefore gives convergence to $\ell(W)$ in $L^2$. Apply $U_j^*$ to each centred component of $f$ and sum squared norms. The symmetric tensor norm is the sum-of-squares norm over ordered matrix indices, with no extra factorial. This proves (4). For differentiation on smaller Frobenius balls one can also sum the coefficient bounds directly. A change of variables proves the assertion at a general base.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:u}]
+Substitute $Z_i-p=(x-p)+(Z_i-x)$ into every term. The terms containing $j$ centred factors are the average of $P_j(x)$ applied to the centred observations on all $j$-element subsets. This follows by multilinearity, since each $j$-subset has the same number of extensions and a term of degree $l$ contributes the Taylor multiplier $\binom lj$. Distinct subsets, also those of different sizes, have zero cross expectation by centring an index occurring only once. For one subset the product covariance is bounded by $v^j I$ in tensor order. The constant term and the sum of the resulting variances give (5).
+\end{proof}
+
+\section{Localisation bounds}\label{app:pilot}
+\subsection{A cosine hypercube for (6)}
+Let $q=\lceil d/2\rceil$ and $\theta_j=\pi(j+1/2)/q$ for $0\le j<q$. With independent fair signs $u_j$ use lag perturbations
+\[
+ z_h=\frac{\delta}{q}\sum_j u_j\cos(h\theta_j),\qquad
+ \delta=c\min\{r,1/\sqrt{n\Lambda}\}
+\]
+around $T_0+3rI/4$. The cosine matrices indexed by $j$ are positive semidefinite and their average is identity by discrete orthogonality since $1\le h<d$ implies $h<2q$ for each positive lag. Thus $\|T(z)\|_{\op}\le\delta$, and all parameters are admissible for $c\le1/4$. On $B$ the sampled covariances are between $2C/3$ and $4C/3$. For a flip of one sign, the change $h'$ of the lag vector satisfies $\|Dh'\|_2^2\le16\delta^2$ since $\sum_h a_h=|A|^2\le d^2$. For covariances $\Sigma_1,\Sigma_2\succeq 2C/3$, the divergence for $n$ Gaussian observations is at most
+\[
+ \frac{9n}{16}\|C^{-1/2}(\Sigma_1-\Sigma_2)C^{-1/2}\|_F^2.
+\]
+Indeed the Gaussian formula gives $n/2$ times the first-order Taylor remainder of $-\log\det$ along the segment. Its second derivative there in direction $H$ is $\|\Sigma^{-1/2}H\Sigma^{-1/2}\|_F^2$, at most $9/4$ times the squared norm with $C$ as base. Thus the relative entropy along the edge is at most $C' n\|LDh'\|_F^2\lesssim n\Lambda\delta^2$ by the Gaussian formula. By Pinsker's inequality take $c$ sufficiently small for total variation at most $1/2$.
+
+By the product-to-sum identity the $q$ rows of the cosine transform on lags $0,\ldots,q-1$ are orthogonal, with squared lengths $1/q$ at zero and $1/(2q)$ otherwise. On these lags every weight is at least $d$, and the transform has squared minimum singular value at least $1/(2q)$ before multiplying by $\delta$. Project the estimate onto the symmetric Toeplitz subspace and subtract $T_0+3rI/4$. For the resulting first $q$ lags $\widehat z$ and $A_{hj}=q^{-1}\cos(h\theta_j)$, read off the signs of $\delta^{-1}A^{-1}\widehat z$. A wrong sign gives at least unit squared error in the corresponding sign coordinate. Each error costs at least $d\delta^2/(2q)$ in squared loss. Pairing adjacent vertices along each sign direction gives average error probability at least $1/4$ per sign. This proves (6).
+
+\subsection{The fourth-moment estimate for (7)}
+Set $b=\|\Pi L\|_{\HS}^2$, $Y=\Pi L(Z-x)$ and $V=\operatorname{Cov}(Y)$. We have $\tr V\le18b$, $\|V\|_{\op}\le18\Lambda$ and $\E\|Y\|^4\lesssim b^2$ by the coordinate fourth moment bound and Cauchy--Schwarz. For its average,
+\[
+ \E\|\bar Y\|^2\lesssim b/n,\qquad
+ \Var(\|\bar Y\|^2)= \frac{\Var(\|Y\|^2)}{n_0^3}
+       +\frac{2(n_0-1)\tr(V^2)}{n_0^3}
+ \lesssim \frac{(\Lambda+b/n)^2}{n}.
+\]
+The identity follows by expanding the squared norm of the sum. Terms with a single appearance of an index have zero expectation, and $\tr(V^2)\le324\Lambda b$. Chebyshev's inequality controls $\|\bar Y\|^2$ at a sufficiently large multiple of $\Lambda+b/n$. Projection cannot increase the distance to $Lx$. Orthogonality gives
+\[
+ \|L(p-x)\|_F^2\le\|\Pi L\bar Z-Lx\|_F^2
+   =\|\bar Y\|_F^2+\|(\Id-\Pi)Lx\|_F^2
+   \le\|\bar Y\|_F^2+\mathcal U.
+\] This gives (7).
+
+\section{Filtering at an arbitrary integer step}\label{app:step}
+\begin{proof}[Proof of Theorem~\ref{th:step}]
+Let $G_k$ have rows $e_i^\top-s^k e_{i-k}^\top$ indexed by $i\in B$ on columns $B_k$. For a vector on $B$ extended by zero to all integers, its $k$-step signed difference is a sum of $k$ signed translates of the one-step difference. This proves $G_kG_k^\top\preceq k^2 GG^\top$, hence
+$\|C^{-1/2}G_k\|_{\op}\le2k$.
+Extend lags evenly and put $z_h=0$ for $|h|\ge d$. Define
+\[
+ (Q_kz)_h=z_h-\tfrac12s^k(z_{h-k}+z_{h+k}),
+ \qquad (M_\theta z)_h=z_h\cos(h\theta).
+\]
+The latter preserves the operator ball by averaging two opposite phase conjugations. Let $T^{(k)}$ be the extended Toeplitz matrix on the indices $-k,\ldots,d-1$, meaning that lags of magnitude at least $d$ are set to zero. As before,
+\[
+ D_B(Q_kz)=\tfrac12G_k T^{(k)}(z)_{B_k,B_k}G_k^\top.
+\]
+The full extension has norm at most $(1+\sqrt k)\|T(z)\|_{\op}$ since its two diagonal blocks are copies of the original matrix or a principal submatrix, and the rectangular cross block has $k$ rows of Euclidean norm at most $\|T(z)\|_{\op}$. Thus $T(Q_kM_\theta z)$ has norm at most $2(1+\sqrt k)r$ for $\|T(z)\|_{\op}\le r$. For $L_\theta x=C^{-1/2}D_B(Q_kM_\theta D^{-1}x)C^{-1/2}$,
+\[
+ \|L_\theta x\|_F^2\le 4 k^4\sum_h\gamma_h x_h^2 . \tag{15}
+\]
+
+For weights $w_h=(1-\sqrt{t/a_h^{(k)}})_+$ let $W_t=\operatorname{diag}(w_h)$. This time project $L_\theta W_t\bar Z$ onto $L_\theta K$. A measurable preimage in $K$ can be selected by minimising
+$\|L_\theta p-L_\theta W_t\bar Z\|_F^2+\lambda\|p\|_2^2$ over $p\in K$ and taking the limit as $\lambda\downarrow0$. Compactness and uniqueness of the least-norm minimiser justify the limit. By (15),
+\[
+ \|L_\theta W_t\|_{\HS}^2\le4 k^4\sum_h\gamma_hw_h^2,\qquad
+ \|L_\theta(I-W_t)x\|_F^2\le4 k^4 t r^2\quad(x\in K),
+\]
+using $\gamma_h=a_h^{(k)}/a_h$ and the first-column bound. Apply the proof of (7) to the random term $L_\theta W_t(\bar Z-x)$, then use the triangle inequality for the deterministic bias. With $\mathcal U_k$ denoting $k^4$ times the bracket of (14) at the chosen $t$, this gives (7) with $\mathcal U_k$ in place of $\mathcal U$ and a modified absolute constant. Since $\gamma\ge1$ by the last lag, $\alpha=\varepsilon/\sqrt{\mathcal U_k}$ keeps the transformed target admissible for a sufficiently small absolute $\varepsilon$. Equation (15) controls the free slots in (10). Thus (8)--(10) apply for each angle with target displacement $T(Q_kM_\theta z)$, $z=D^{-1}x$. Project the resulting displacement estimate onto the operator ball of radius $2(1+\sqrt k)r$. The bad pilot now costs $O(kdr^2/n)$, covered by $\mathcal U_k\M_B$ by the strengthened (6). For $n<8$ the centre alone suffices.
+
+Use the same data for all angles $2\pi l/(2d)$, $0\le l<2d$. Use the symmetric Toeplitz displacement estimates after Frobenius metric projection, so their squared loss equals the weighted sum of squared lag errors. Multiply the estimated lag displacements by $M_\theta$ once more and average. By discrete orthogonality, $\E_\theta M_\theta Q_kM_\theta$ is diagonal with entries
+\[
+ 1\quad(h=0),\qquad 1/4\quad(2h=k),\qquad
+ 1/2\quad\text{otherwise}.
+\]
+Indeed only at $2h=k$ does a neighboring absolute lag equal $h$, and then $s^k=1$. Divide by these entries and add back the centre. Convexity of squared loss and $\|M_\theta\|_{\omega\to\omega}\le1$ control the risk by $16$ times the average transformed risk, where $\|z\|_\omega=\|T(z)\|_F$. Taking the infimum proves (14).
+\end{proof}
+
+\section{Transfer restricted to a subset of lags}\label{app:subset}
+\begin{proof}[Proof of Theorem~\ref{th:subset}]
+Write $U_J$ for the chosen term in (17), which is at least one. For $n<8$ use the centre and the strengthened (6). For $n\ge8$ use the first $n_0$ samples for the pilot $\bar Z$ in the normalised coordinates of Section~\ref{sec:metric}. Put $u=nr^2$. With probability at least $1-C\min\{1,1/u\}$,
+\[
+ \|E(P_P(\bar Z-x))\|_{\op}\le (R-1)r ,
+ \qquad R=1+C_2(1+\sqrt{B_P}) . \tag{19}
+\]
+Indeed the symmetric circulant embedding of order $2d$ with zero middle lag bounds the norm by a maximum of $2d$ linear forms in the pilot errors, with normalised coefficients at most $2/\sqrt{a_h}$ on $P$. After expressing the data as a linear image of standard normals, the single-sample quadratic form matrices have Frobenius norms at most $C(\sum_P1/m_h)^{1/2}$. For a matrix of Frobenius norm $F>0$ the centred Gaussian quadratic form has log moment generating function at most $2t^2F^2$ for $|t|\le1/(4F)$ by diagonalization. Taking a union bound with $w=4\log(4d\max(1,u))$ gives the error bound
+\[
+ C\left(\sum_P1/m_h\right)^{1/2}
+ \left[\sqrt{w/n}+w/n\right]
+\]
+with the asserted confidence. For $u\le d^2$, $w\le12\log(4d)$ and (16) applies. For $u>d^2$ use $\sum_P1/m_h\le d<\sqrt u$, $w=O(\log u)$ and $n\ge u$ to bound this expression by $Cr$. This proves (19).
+\paragraph{Fixing the pilot coordinates.}
+Given the pilot, consider the compact convex slice
+\[
+ \mathcal K_p=\{y:P_Py=P_P\bar Z,\quad
+               \|E(y)\|_{\op}\le Rr\}.
+\]
+On (19) it contains $x'=P_Jx+P_P\bar Z$. For an empty slice take every transformed displacement estimate to be zero, and still use the raw pilot on $P$. For a nonempty slice take the pilot expansion point $p$ by minimising $\|L'(p-\bar Z)\|_F$ there, where $L'$ is $L$ or $L_\theta$ as appropriate. Measurability follows, for example, by minimising the squared distance plus a vanishing strictly convex norm penalty with a growing penalty for violating the coordinate equalities on the fixed enlarged ball. Equivalently, use the unique least-norm minimiser on each slice.
+
+For precision about this selection, at fixed positive norm penalty first take the limit of the squared equality penalty coefficient to infinity, then let the norm penalty tend to zero. These limits exist by compactness and uniqueness. Feasibility itself is measurable since the projection of the enlarged ball is compact.
+
+In both cases, by the column trace bounds of Section~\ref{sec:metric} or by (15),
+\[
+ \|L'P_J\|_{\op}^2\lesssim U_J,\qquad
+ \|L'P_J\|_{\HS}^2\lesssim nU_J .
+\]
+Apply the fourth-moment proof of (7) to $L'P_J(\bar Z-x)$ under the original pilot law. Except on a further event of probability $O(1/n)$ it has norm $O(\sqrt{U_J})$. When both bounds hold, minimality gives
+\[
+ \|L'(p-x')\|_F\le2\|L'P_J(\bar Z-x)\|_F\lesssim\sqrt{U_J}.
+\]
+There is no conditioning on (19) in these probability bounds.
+
+Now condition on the pilot for the estimation step. Use $P_J Z_i+P_P\bar Z$ for every reserved observation. These vectors are independent with conditional mean $x'$ and covariance at most $18P_J$. The target on good pilots is defined by the lag displacement of $x'$ or its filtered image. The proof of (8)--(10) applies on the affine slice with $\alpha=\varepsilon/\sqrt{U_J}$. The coefficient in (5) is restricted to the free slots in $J$, namely $P_j(x')\circ P_J^{\otimes j}$. The fixed increment $x'-p$ also lies there. All free slots in (10) act on $J$, so only $\|L'P_J\|_{\op}$ is needed. The admissibility condition holds since $R^2\lesssim U_J$ in the ordinary case and $kR^2\lesssim U_J$ in the filtered case. Project displacement estimates onto the operator ball of radius $Rr$ or $2(1+\sqrt k)Rr$, respectively.
+
+For the analysis use the common auxiliary target $x^\star=x'$ on (19) and $x^\star=x$ otherwise. It is always in the enlarged ball and agrees with $x$ on $J$. Its transformed losses on exceptional pilots are bounded pointwise by $C U_J dr^2$ by projection, including the empty slice case. Their expected contribution is at most
+\[
+ C U_Jdr^2\left(1/n+\min\{1,1/u\}\right)\lesssim U_J\M_B
+\]
+by the strengthened (6). Perform angle averaging after these bounds for each angle, as in Appendix~\ref{app:step}. No simultaneous good event over angles is needed. Retain only the $J$ entries of the reconstructed lag displacement.
+
+\paragraph{Paying for the remaining lags.}
+Use the raw pilot on $P$ in all cases. Its risk is at most $C\sum_P\omega_h/(na_h)$. We prove that this sum is bounded by $C U_J\M_B$. If $P$ is empty there is nothing to prove. Take independent signs on $P$ with lag amplitudes
+\[
+ \lambda_h=c/\sqrt{U_Jna_h}.
+\]
+Add this signed vector $z$ or $Q_k z$, respectively, to the lags of $T_0+3rI/4$. The circulant test and the sign moment generating function bound the failure probability for $\|T(z)\|_{\op}\le v$ by $4d\exp(-v^2/(8\sum_h\lambda_h^2))$. Here
+\[
+ \sum_h\lambda_h^2\le \frac{c^2 B_P r^2}{U_J\log(4d)} .
+\]
+Take $v=r/4$ without filtering and $v=r/[8(1+\sqrt k)]$ with filtering. Since $U_J\ge B_P$ and in the latter case $U_J\ge kB_P$, at least $15/16$ of the signs are good for small absolute $c$. Their actual perturbations have operator norm at most $r/4$ by the bound for $Q_k$.
+
+On a flip of coordinate $h$ between good endpoints the relative entropy is at most a constant times $n a_h\lambda_h^2$ times $\|Le_h\|_F^2\lesssim\beta$ in the ordinary case, or times $4k^4\gamma_h$ by (15) in the filtered case. Both bounds are $O(c^2)$. Decrease $c$ so total variation is at most $1/2$. In direction $h$ at least $7/8$ of edges have both endpoints good. Project any estimate onto the Toeplitz subspace. On each such edge the two true values of lag $h$ differ by at least $\lambda_h$, since $(Q_k)_{hh}\ge1/2$. Compare that estimated lag to the midpoint of this particular edge, with the other signs fixed. The sum of the two testing error probabilities is at least $1/2$, and a testing error costs at least $\omega_h\lambda_h^2/4$. Summing these coordinate losses over good edges and dividing by the full number of sign vectors gives a lower bound $c'\sum_P\omega_h\lambda_h^2$ for the worst-case risk. This pays for the pilot on $P$ and proves (17).
+\end{proof}
+
+\section{The cost of extending a ruler}\label{app:long}
+\begin{proof}[Proof of (23)]
+We have $G_k=G W$, with $W_{ij}=s^{i-j}\mathbf1_{\{0\le i-j<k\}}$ on $B^+\times B_k$ by telescoping. Each row and column has at most $k$ entries. For $V=G_k^\top C^{-1}G_k$ we have $V\preceq4W^\top W$, so $\|V\|\le4k^2$ and $V_{ii}\le4k$. If $E_h$ is the zero-one lag matrix on $B_k$, then
+$|(VE_hV)_{ij}|\le 2\sqrt{(V^2)_{ii}(V^2)_{jj}}\le32k^3$.
+The squared column norm in (15) is thus at most
+$\tr(E_h V E_h V)/(4a_h)\le8k^3\gamma_h$.
+
+For the extension in Appendix~\ref{app:step} the rectangular cross block has entries $z_{i+j}$, $1\le i\le k$, $0\le j<d$. Its first $d-k$ columns are a submatrix of $T(z)$ with row $k-i$ and column $j+k$. Reverse the final $k$ columns, writing $l=d-j$. The entries become $z_{d+i-l}\mathbf1_{\{i<l\}}$ with zero extension. Recursively bisect the common index interval. At a split after $m$, the rectangle $i\le m<l$ within the interval is a submatrix of $T(z)$ with row $m-i$ and column $d+m-l$. Rectangles at each level have disjoint row and column supports. Each entry above the diagonal occurs at a single split. Adding the diagonal blocks and first rectangular part gives
+$\|T^{(k)}(z)\|_{\op}\le (2+\lceil\log_2 k\rceil)\|T(z)\|_{\op}$.
+
+Thus a transformed displacement costs a radius factor $\tau=2(2+\lceil\log_2 k\rceil)$. Use the right side of (23) as the budget in Appendix~\ref{app:subset}. The free slots use (15) on $J$, the pilot trace uses the new column bound on $J$, and the sign edges on $P$ use it on $P$. The pilot radius is $\tau Rr$, and the raw sign test uses $v=r/(4\tau)$. The budget dominates $\tau^2(1+B_P)$ up to an absolute factor, so both exceptional costs and admissibility follow exactly as before. The counts in the first experiment determine the pilot and sign scaling, while $B_k$ determines (15). This proves (23) without equality of the two count tables. The preceding row-sum argument also permits replacing $B_P$ by $A_P+r^2 A_P^2$, using the counts of $A$.
+
+\end{proof}
