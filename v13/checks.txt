@@ -1,0 +1,22 @@
+review-lift-mask.py
+H K t e seed |S| 1536 1 48 1040 137 310
+carry cases, lags 24 983964
+review-variable.py
+band (U,M,r) cases and lags 8432 927928
+stress U M r t | M*r/U | inv/(U/r) | min/max middle | last 200000 2000 2000 1 20.0 1.955737 4000 6000 3
+stress U M r t | M*r/U | inv/(U/r) | min/max middle | last 160001 1599 795 2 7.94498 1.923431 1599 2400 3
+stress U M r t | M*r/U | inv/(U/r) | min/max middle | last 120000 1301 651 1 7.05793 0.979501 2602 3903 3
+H x es coarse size (2304, 576, [1600, 1664]) 1419
+U M r0 r1 rem | d size 5 1 1 1 0 46100 21264
+U M r0 r1 rem | d size 7 3 1 3 1 64541 21288
+U M r0 r1 rem | d size 8 4 2 3 4 73764 25548
+U M r0 r1 rem | d size 9 7 2 7 33 83013 25587
+U M r0 r1 rem | d size 13 3 1 2 48 119908 29874
+U M r0 r1 rem | d size 17 4 2 4 65 156805 38421
+U M r0 r1 rem | d size 22 5 1 5 85 202925 42726
+U M r0 r1 rem | d size 24 6 2 5 92 221372 42768
+full ruler cases and all lags 8 968428
+all checks passed
+check-transfer.py
+multiplier cases, max errors (interpolation, Gram, Fejer) 3400 1.1243253501363671e-11 4.107825191113079e-15 4.973799150320701e-14
+finite table and partition checks 112

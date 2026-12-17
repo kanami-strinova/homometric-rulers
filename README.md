@@ -1,5 +1,11 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 13 · 17 December 2026
+
+[Research notes](v13/README.md) · [Sparse construction](v13/sparse-lift.md) · [Recursive comparison](v13/recursive-transfer.md) · [v13 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v13)
+
+A sparse family at the specified sampling budget exhibits a full logarithmic loss in the coordinatewise bound, while all designs with its lag counts have comparable minimax risks. We derive a four-regime law for this family and a recursive upper bound for general count tables at the test parameters. The worst-case ratio across all tables remains open. These AI-developed working proofs await human review.
+
 ## Version 12 · 17 December 2026
 
 [Research notes](v12/README.md) · [Two-sided comparison](v12/grid.md) · [Polynomial degree lower bound](v12/degree-log.md) · [v12 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v12)
