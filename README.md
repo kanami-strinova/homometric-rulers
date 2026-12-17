@@ -1,5 +1,11 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 11 · 17 December 2026
+
+[中文研究稿](v11/output/pdf/four-regimes.pdf) · [Proofs and checks](v11/README.md) · [v11 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v11)
+
+For a constructed family of homometry classes, the coordinatewise risk bound loses a full logarithmic factor over a range of sample sizes. Every realisation in a class follows the same four-regime minimax law. New comparison arguments cover additional budgets. The unrestricted logarithmic gap remains open. These AI-developed proofs await independent human review.
+
 ## Version 10 · 17 December 2026
 
 [Updated Toeplitz paper](v10/output/pdf/main.pdf) · [中文增补稿](v10/output/pdf/extensions.pdf) · [Algorithms and checks](v10/README.md) · [v10 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v10)

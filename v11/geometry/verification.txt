@@ -1,0 +1,5 @@
+Random exact-formula checks (floating point), cases = 149
+max observed [Lambda/(4 Xi), HS^2/(8 sum), paired Lambda/H^3, abs angular error] = [np.float64(0.219742587858981), np.float64(0.08347170333552861), np.float64(1.5270661876951117), np.float64(1.0658141036401503e-14)]
+Two finite families: d = [6144, 8448, 11520, 16128, 230400, 691200, 2073600]
+[p, |E|, max rare-group factor, max regular adjacent factor/p] = [(8, 1, 1.875, 0.25), (11, 1, 1.909091, 0.181818), (15, 1, 1.933333, 0.133333), (21, 1, 1.952381, 0.095238), (300, 4, 4.0, 0.006667), (900, 8, 4.0, 0.002222), (2700, 16, 4.0, 0.000741)]
+Reduced count-template tests passed for b = 8, 12, 16, 24.

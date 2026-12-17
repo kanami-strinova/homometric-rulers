@@ -1,0 +1,3 @@
+Scaled stress test of weighted score and second moment, successful/skipped: 1325 1075 total removed over 20 runs: 5.35004
+Reconstruction with shifted grid, 1140 evaluations, max error: 6.442681511627032e-13
+Homometry classes containing the 0,1,3 direct factor for d=5..15: 14 members: 36
