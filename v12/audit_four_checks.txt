@@ -1,0 +1,5 @@
+d=4..22: 2097148 endpoint sets, 111 factor families, 362 members, 70 families of size >2.
+Scaled geometry W=2, freq=(1, 2), d=122880, |R|=16414, |S|=49242, min nonexceptional near multiplicity=102.
+Scaled geometry W=4, freq=(1, 4), d=147456, |R|=19470, |S|=58410, min nonexceptional near multiplicity=111.
+Budget: 524 exact rational primal/dual comparisons.
+Sign cube: 4077445 bad-set/direction pairs, good edge ratio >= 7/8.

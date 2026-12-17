@@ -1,0 +1,6 @@
+j=3 ambient=56 nullity=1 star=10 star-to-kernel=2.5e-15 max inverse=4.000000
+j=4 ambient=126 nullity=6 star=15 star-to-kernel=5.3e-15 max inverse=8.000000
+j=5 ambient=252 nullity=21 star=21 star-to-kernel=1.5e-14 max inverse=16.000000
+cases 1056
+frame eigenvalue range 0.12199722439734821 4.835604908043261
+worst p*r^2 times variance operator norm 0.6320439073405679

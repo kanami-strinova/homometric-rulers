@@ -1,5 +1,11 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 12 · 17 December 2026
+
+[Research notes](v12/README.md) · [Two-sided comparison](v12/grid.md) · [Polynomial degree lower bound](v12/degree-log.md) · [v12 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v12)
+
+This update improves the sample-size dependence of the comparison and gives a degree lower bound for polynomial estimators in the v11 family. It also clarifies the Toeplitz range requirement in the v11 transfer note. The general logarithmic gap remains open. The proofs await independent human review.
+
 ## Version 11 · 17 December 2026
 
 [中文研究稿](v11/output/pdf/four-regimes.pdf) · [Proofs and checks](v11/README.md) · [v11 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v11)
