@@ -1,0 +1,22 @@
+python -B audit-grid.py
+scalar n*lower, n*upper without sigma floor 0.5782659042796114 0.25
+real Fourier projectors 1088
+row coefficients, joint matrices, min individual, max joint, max whitened ratio
+836 66 0.3778314224048091 5.116748066091165 23.129260562250156
+python -B audit-mixtures.py
+window gram, U=3..83: min-center*U 0.1267718672, max-full*U 0.4988353481
+real contraction and noise completion: 56 cases, 14581 double rows, max op^2 0.54012549, max error 7.4e-15
+alphabet and cap checks: 1111
+python -B active-check.py
+Exact integer endpoint tests: 48 max center offset divided by V 1.1832510674743837e-21
+Overlap and shift checks: 135 largest squared row-map norm 1.9228514134125176
+All finite tests passed.
+python -B check-comb.py
+Comb scaled nonmirror pairs, all FFT lags, direct lags, band lags: 80 3231616 640 34320
+Dilation identities and boundary weights: 945
+python -B check-channel.py
+All nonmirror homometric pairs through d=17, complete pairs, directions: 128 78 256
+Minimum signed spectral margin divided by eps^2, proved floor: 0.24223350580258554 0.0625
+python -B check-differences.py
+direction from [0, 1, 2, 6, 8, 11] h 4 exact sign verified at 8 local points, unchanged Gaussian target coefficient negative at degree 1179685
+direction from [0, 1, 6, 7, 9, 11] h 3 exact sign verified at 8 local points, unchanged Gaussian target coefficient negative at degree 1179685

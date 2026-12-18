@@ -1,5 +1,13 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 18 · 18 December 2026
+
+**[中文速读 · 为什么同差尺不能精确模拟彼此的观测](v18/README.md)**
+
+[Finite decision witnesses](v18/direct-obstruction.md) · [Independent derivation](v18/review-channel.md) · [Active coordinates](v18/active-grid.md) · [Modular comparison](v18/modular.md) · [v17 corrections](v18/audit-grid.md) · [v18 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v18)
+
+For distinct non-reflected homometric rulers, no finite sample from one ruler can exactly simulate a single Gaussian observation from the other on an open Toeplitz model with a variable diagonal. We give a finite binary decision problem witnessing each direction. The resulting advantage can be very small. The worst-case ratio for estimating the full matrix under squared Frobenius loss remains open. These AI-assisted research drafts await human review.
+
 ## Version 17 · 18 December 2026
 
 **[中文速读 · 分块比较、混合先验与未解问题](v17/README.md)**
