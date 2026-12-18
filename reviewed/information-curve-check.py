@@ -90,3 +90,67 @@ for d in (2,3,4,5,7,11,12,23,40):
                 assert abs(energy-np.sum(A*A))<1e-8
             runs+=1
 print('Projection checks passed',runs)
+
+# Support reduction. Deterministically choose each within-block sign
+# against the running sum in the whitened Frobenius inner product.
+from itertools import product
+def gaussian_kl(v,w,n):
+    chol=np.linalg.inv(np.linalg.cholesky(w))
+    z=np.linalg.eigvalsh(chol @ v @ chol.T)
+    return (n/2)*np.sum(z-1-np.log(z))
+
+families=0
+flips=0
+detchecks=0
+for d,marks in [(2,[0,1]),(3,[0,1,2]),(12,P),(12,Q),
+                (14,[0,1,2,3,5,6,8,10,13]),(14,[0,1,3,4,5,6,8,11,13])]:
+    h=np.arange(d)[:,None]-np.arange(d)
+    sm=np.ix_(marks,marks)
+    p=len(marks)
+    for a in (-.5,-.1,0,.3,.5):
+        center=np.eye(d)+a*(abs(h)==1)
+        mats=[np.eye(2)] if d==2 else [
+            (1 if (2*k)%d==0 else 2)*np.cos(2*np.pi*k*h/d)/d
+            for k in range(d//2+1) if a*np.cos(2*np.pi*k/d)>=-1e-14]
+        L=np.linalg.inv(np.linalg.cholesky(center[sm]))
+        A=np.array([L @ X[sm] @ L.T for X in mats])
+        keep=np.flatnonzero(np.trace(A,axis1=1,axis2=2)<=32*p/d)
+        assert len(keep)>=d/16
+        for k in range(1,min(4,len(keep))+1):
+            blocks=[]
+            for ids in np.array_split(keep,k):
+                B=np.zeros((p,p))
+                T=np.zeros((d,d))
+                for i in ids:
+                    sign=1 if (B*A[i]).sum()<=0 else -1
+                    B+=sign*A[i]
+                    T+=sign*mats[i]
+                assert (B*B).sum()<=(A[ids]**2).sum()+1e-9
+                assert (T*T).sum()>=len(ids)-1e-9
+                blocks.append(T)
+            for n,radius in ((8,1.),(73,.03)):
+                amp=np.sqrt(1e-5*min(radius**2,d*k/(p*p*n)))
+                laws={}
+                for bits in product((-1,1),repeat=k):
+                    shift=amp*sum(b*X for b,X in zip(bits,blocks))
+                    true=center+shift
+                    assert np.linalg.norm(shift,2)<=radius+1e-10
+                    assert np.linalg.eigvalsh(true-.5*center).min()>-1e-9
+                    laws[bits]=true[sm]
+                    D=L @ shift[sm] @ L.T
+                    I=np.eye(p)
+                    # Integral of the squared Gaussian likelihood in two forms.
+                    l2=-n*np.linalg.slogdet(I+D)[1]-(n/2)*np.linalg.slogdet(2*np.linalg.inv(I+D)-I)[1]
+                    closed=-(n/2)*np.linalg.slogdet(I-D @ D)[1]
+                    assert abs(l2-closed)<1e-9
+                    detchecks+=1
+                assert len(laws)==2**k
+                for bits,V in laws.items():
+                    for i in range(k):
+                        target=list(bits)
+                        target[i]*=-1
+                        assert gaussian_kl(V,laws[tuple(target)],n)<1/8
+                        flips+=1
+                families+=1
+print('Block families',families,'directed one-bit KL checks',flips,
+      'likelihood identities',detchecks,'passed')

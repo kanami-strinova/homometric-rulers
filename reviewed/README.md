@@ -28,9 +28,9 @@
 
 ## 信息预算研究的有限核查
 
-[程序](information-curve-check.py) · [复跑记录](information-curve-check.txt) · [论证范围](../pending/information-curve.md)
+[程序](information-curve-check.py) · [复跑记录](information-curve-check.txt) · [论证范围](../pending/information-curve.md) · [有限支撑的推导与文献对照](curve-review.md)
 
-在本目录运行 `python -B information-curve-check.py`，需要 Python 3 与 NumPy，须保留断言。程序检查整数尺的构造、距离重数、投影和白化恒等式。对 $j=7$ 的大例使用 FFT 后舍入，另有小型直积的精确计数。程序没有求出极小极大风险的数值，也没有证明矩阵球替换引理。
+在本目录运行 `python -B information-curve-check.py`，需要 Python 3 与 NumPy，须保留断言。程序检查整数尺的构造、距离重数、投影、白化、分组固定符号、单比特翻转 KL 和高斯似然二阶矩。对 $j=7$ 的大例使用 FFT 后舍入，另有小型直积的精确计数。程序没有求出极小极大风险的数值，也没有证明矩阵球替换引理。
 
 ## 如何复跑
 

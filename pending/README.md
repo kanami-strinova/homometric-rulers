@@ -6,7 +6,7 @@
 
 [定理与证明](information-curve.md)讨论全部样本提供的信息以及先导批次后的新增信息。命题 1 依赖项目较早的两个矩阵球引理。第 4–5 节给出不需要这些引理的全预算界和反例。反例排除了普遍存在低信息量近最坏先验的设想，未证明两把尺的风险比发散。
 
-[方法局限草稿](method-limits.md) · [有限核查](../reviewed/information-curve-check.txt)
+[有限支撑下的风险比较](support.md) · [查新与初审](../reviewed/curve-review.md) · [方法局限草稿](method-limits.md) · [有限核查](../reviewed/information-curve-check.txt)
 
 ## 独立论文
 
