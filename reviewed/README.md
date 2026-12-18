@@ -30,7 +30,19 @@
 
 [有限先验论文](../pending/finite-priors.pdf) · [复核与源码包](finite-priors.zip)
 
-资料包中有正向、逆向矩阵球引理的独立 AI 推导及两份统计论证审查。五套程序核对分拆、似然、平移恒等式、傅里叶方向和整数构造。解压后在 finite-priors 目录用 Python 3.12 和 NumPy 运行 `python -B verify.py`。全部脚本已复跑，包内源码可重编译论文。程序没有验证无穷极限，文中判断尚未经人类评审。包内收录的额外研究草案不视作已证明结果。
+本次发布的预印本共 19 页。资料包中的三份查新针对[修订前的 18 页稿](https://github.com/kanami-strinova/homometric-rulers/commit/d5e811b3fb239c0fa11626cfd52e4297dc112fad)。报告里的页码、漏引和修改意见依据当时的稿件，保留原文便于对照。
+
+| 资料包内位置 | 内容与证据范围 |
+|---|---|
+| novelty/decision.md | 统计决策、信息预算、有限支撑的近邻文献及候选增量 |
+| novelty/matrix.md | 两条矩阵替换引理的理论前身与式 (28) 的审查重点 |
+| novelty/rulers.md | 同差尺、重数加权风险和项目早期结果的重叠 |
+| notes/assembly.md | 独立重组时的算子范数损失，仅限制该论证方法 |
+| audits/ | 原有四份 AI 数学复核、五套检验程序与预期输出 |
+
+修订稿已在图 1 补引 Mandereau 等人例 6.3，在第 1.3 节说明两端极限的项目来源以及相关理论的适用条件。报告中的附加推导单独保留，未据此宣布新定理成立。AI 审读不能认证首创，整篇论文尚未经独立人工评审。
+
+在解压后的 finite-priors 目录用 Python 3.12 和 NumPy 运行 `python -B verify.py`。五套程序已复跑，涵盖分拆、似然、平移恒等式、傅里叶方向和整数构造。LaTeX 源码已从压缩包重编译并逐页核对。程序没有证明全部解析推导或求出一般极小极大风险。
 
 [程序](information-curve-check.py) · [复跑记录](information-curve-check.txt) · [论证范围](../pending/information-curve.md) · [有限支撑的推导与文献对照](curve-review.md)
 
