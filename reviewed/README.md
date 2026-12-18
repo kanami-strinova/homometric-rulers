@@ -28,6 +28,10 @@
 
 ## 信息预算研究的有限核查
 
+[有限先验论文](../pending/finite-priors.pdf) · [复核与源码包](finite-priors.zip)
+
+资料包中有正向、逆向矩阵球引理的独立 AI 推导及两份统计论证审查。五套程序核对分拆、似然、平移恒等式、傅里叶方向和整数构造。解压后在 finite-priors 目录用 Python 3.12 和 NumPy 运行 `python -B verify.py`。全部脚本已复跑，包内源码可重编译论文。程序没有验证无穷极限，文中判断尚未经人类评审。包内收录的额外研究草案不视作已证明结果。
+
 [程序](information-curve-check.py) · [复跑记录](information-curve-check.txt) · [论证范围](../pending/information-curve.md) · [有限支撑的推导与文献对照](curve-review.md)
 
 在本目录运行 `python -B information-curve-check.py`，需要 Python 3 与 NumPy，须保留断言。程序检查整数尺的构造、距离重数、投影、白化、分组固定符号、单比特翻转 KL 和高斯似然二阶矩。对 $j=7$ 的大例使用 FFT 后舍入，另有小型直积的精确计数。程序没有求出极小极大风险的数值，也没有证明矩阵球替换引理。
