@@ -1,4 +1,0 @@
-Exact geometric posterior identities: 79
-Product-test cases: 78120
-Estimator configurations: 560
-PASS. Finite formula and branch checks only.

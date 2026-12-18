@@ -1,5 +1,0 @@
-symmetric matrix families 36 max column-swap residual 2.220446049250313e-16
-disk contour quadratures 12 max absolute discrepancy 3.0654406787387176e-16
-complex square completions 60 max residual 1.0741085019148343e-14
-complete rulers, d=2..13, both orientations 1990 nontrivial pairs modulo reflection 7
-dense nonmirror examples with complete identical histograms, D=6..80 75

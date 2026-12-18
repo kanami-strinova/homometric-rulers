@@ -1,4 +1,0 @@
-P=169 m=16 q=3 c=2 reverse=False period=129792 clean=34936 unique=24180 multiple=10756
-P=169 m=16 q=5 c=2 reverse=True period=216320 clean=56288 unique=39000 multiple=17288
-P=343 m=27 q=2 c=3 reverse=True period=500094 clean=151204 unique=53150 multiple=98054
-Total clean, unique, multiple: 242428 116330 126098

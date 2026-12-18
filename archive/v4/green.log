@@ -1,7 +1,0 @@
-Green inverses verified for run lengths 1..12
-Unit-vector differences, including outside indices: 934
-All ordered rectangle sizes 1..7 by 1..7
-Empty stencils: 196 nonempty clipped stencils: 6958
-Both bounds verified for m <= span: 6670 m > span: 3179
-Complete rulers of dimensions 4..9: 129
-Three-positive-lag information and inverse tests: 5132

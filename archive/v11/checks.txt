@@ -1,3 +1,0 @@
-joint: 2545 design/parameter cases, maximum ratio on triples 2.5464118, max ratio/bound 1, extended 2.5464518
-fourier: log-factor inequality on 601701 grid points, 606 Parseval checks, max moment/bound 1.000000000
-stress trajectories: accepted 3151 skipped 49 sum of deleted masses across 20 runs 10.216809756

@@ -1,4 +1,0 @@
-Gram compression identity and lower eigenvalue bound: 18 cases passed
-Matrix-ball inverse, two factor identities and Jacobian: 240 cases passed
-Weighted subset expectation: 90 cases passed, all subsets through size 9
-Finite algebra checks only. No minimax risks were computed.

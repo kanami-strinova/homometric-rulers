@@ -1,4 +1,0 @@
-matchings: 146599 ; exact normalizations: 70
-exact translated polynomial means and variances: 42
-Binary linear maps: 66064 fixed-rank covariance tests: 6
-PASS. Finite identities and bounds only.
