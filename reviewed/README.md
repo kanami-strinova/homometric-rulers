@@ -26,6 +26,12 @@
 
 独立论文的补充复核见[合并包](https://github.com/kanami-strinova/homometric-rulers/releases/download/v19/homometric-complete.zip)的 `audits/` 目录。新脚本对完整尺穷举至跨度 13，确认一个方向必须用三个滞后的最小跨度是 12，两个方向都必须用三个的最小跨度是 13。该检查与下方覆盖至 17 的分离验证采用不同判据。
 
+## 信息预算研究的有限核查
+
+[程序](information-curve-check.py) · [复跑记录](information-curve-check.txt) · [论证范围](../pending/information-curve.md)
+
+在本目录运行 `python -B information-curve-check.py`，需要 Python 3 与 NumPy，须保留断言。程序检查整数尺的构造、距离重数、投影和白化恒等式。对 $j=7$ 的大例使用 FFT 后舍入，另有小型直积的精确计数。程序没有求出极小极大风险的数值，也没有证明矩阵球替换引理。
+
 ## 如何复跑
 
 在本目录使用 Python 3。第一项只需标准库，第二项需要 NumPy。

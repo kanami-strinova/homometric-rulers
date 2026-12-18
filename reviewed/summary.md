@@ -1,5 +1,7 @@
 # v18 复核和一般问题的进展
 
+[后续研究](../pending/information-curve.md)排除了对所有尺都能选到低信息量近最坏先验的设想。下面保留早期摘要，完整球的一般问题仍然开放。
+
 2026 年 12 月 18 日 · YZsx · 本轮由 Codex 进行推导、写作、检索与多进程复核。尚未经人类同行审查或端到端形式化验证。
 
 **[GitHub v18](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v18)** 于北京时间 2026 年 12 月 18 日 18:05:49 公开，[对应提交](https://github.com/kanami-strinova/homometric-rulers/commit/ee0139116bd5366a374ee2da5aaec11f5c71ed9a)。本次增量在 v18 之后单独发布，见[公开记录](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v19)。

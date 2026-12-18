@@ -2,6 +2,12 @@
 
 [首页](../README.md) · [已有核验记录](../reviewed/README.md) · [历次原稿](https://github.com/kanami-strinova/homometric-rulers/blob/v18/README.md)
 
+## 信息预算与最坏风险
+
+[定理与证明](information-curve.md)讨论全部样本提供的信息以及先导批次后的新增信息。命题 1 依赖项目较早的两个矩阵球引理。第 4–5 节给出不需要这些引理的全预算界和反例。反例排除了普遍存在低信息量近最坏先验的设想，未证明两把尺的风险比发散。
+
+[方法局限草稿](method-limits.md) · [有限核查](../reviewed/information-curve-check.txt)
+
 ## 独立论文
 
 [Sharp three-lag separation for homometric integer sets（英文 PDF）](three-lags.pdf) 证明两把非全等同差尺的局部正定检验可以双向分离。完整尺也可能需要主对角和两个正滞后。固定单位主对角、直径和一个长滞后时，最优统一间隔为 $7-4\sqrt{3}$。允许两个正滞后自由选取时，最优间隔仍未知。
