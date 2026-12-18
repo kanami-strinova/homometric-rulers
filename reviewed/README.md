@@ -24,6 +24,8 @@
 | 分块比较、多重数和混合先验 | [分块审查及 v17 勘误](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v18/audit-grid.md) · [先验审查](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v18/audit-mixtures.md) · [活动分块](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v18/review-active.md) · [循环重排](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v18/review-modular.md) |
 | 较早的上、下界及迭代 | [有限样本检查](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v14/README.md) · [迭代审读](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v15/audit-iterated.md) · [相图材料](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v16/README.md)。整条依赖链仍列入待验证。 |
 
+独立论文的补充复核见[合并包](https://github.com/kanami-strinova/homometric-rulers/releases/download/v19/homometric-complete.zip)的 `audits/` 目录。新脚本对完整尺穷举至跨度 13，确认一个方向必须用三个滞后的最小跨度是 12，两个方向都必须用三个的最小跨度是 13。该检查与下方覆盖至 17 的分离验证采用不同判据。
+
 ## 如何复跑
 
 在本目录使用 Python 3。第一项只需标准库，第二项需要 NumPy。

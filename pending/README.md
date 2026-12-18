@@ -2,6 +2,12 @@
 
 [首页](../README.md) · [已有核验记录](../reviewed/README.md) · [历次原稿](https://github.com/kanami-strinova/homometric-rulers/blob/v18/README.md)
 
+## 独立论文
+
+[Sharp three-lag separation for homometric integer sets（英文 PDF）](three-lags.pdf) 证明两把非全等同差尺的局部正定检验可以双向分离。完整尺也可能需要主对角和两个正滞后。固定单位主对角、直径和一个长滞后时，最优统一间隔为 $7-4\sqrt{3}$。允许两个正滞后自由选取时，最优间隔仍未知。
+
+分离和最优性经过独立 AI 审读。枚举与直积检验见[合并包](https://github.com/kanami-strinova/homometric-rulers/releases/download/v19/homometric-complete.zip)中的 `paper-source/verify.py`。全文尚待独立人工审查，高斯模拟障碍不能推出完整球风险比发散。
+
 ## 需要继续核对的论证
 
 * [先验信息量判据](information.md)给出任意同差尺的必要条件。先导误差与条件互信息的整条比较取 $n\ge4$，还依赖 [v15 矩阵球](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v15/matrix-ball.md)和 [v16 余数组白化](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v16/rev-eta.md)。[数值核算](../reviewed/checks.txt)仅检查部分恒等式。
