@@ -1,0 +1,6 @@
+python -B referee.py
+{'representatives': 66045, 'pairs': 234, 'complete': 130, 'center': 21, 'directions': 1143}
+python -B check-information.py
+Two-lag impossibility example, matching path lists: 13
+Posterior and conditional information identities: 200 maximum residual 2.220446049250313e-15
+Penalized selection inequalities: 1000

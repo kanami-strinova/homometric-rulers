@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+src/authors.tex
+src/*.aux
+src/*.log
+src/*.out
+src/homometric.pdf
+src/*.synctex.gz

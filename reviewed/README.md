@@ -1,0 +1,36 @@
+# 已有验证或复核
+
+[首页](../README.md) · [待验证](../pending/README.md) · [原始档案](../archive/README.md)
+
+本页按证据列出具体主张。一个定理有机器证明，不表示整篇文章都已验证。
+
+## 形式化验证
+
+| 已核范围 | 证据和限制 |
+|---|---|
+| MA(1) 谱零点的联合 Fisher 信息比 $Q^{3/5}$ 下界 | [最终 Lean 命题](../archive/v6/lean/proofs/EndToEnd.lean) · [范围和环境](../archive/v6/lean/README.md) · [原始构建日志](../archive/v6/lean/verification.txt)。从有限维高斯信息公式出发，覆盖几何构造与预算；概率公式的推导和完整统计相变未形式化。 |
+| 矩形能量、掩码与部分算子界 | [证明目录](../archive/v5/proofs) · [核查记录](../archive/v5/verification.txt)。上界须保留原假设。 |
+| 配对核、有限维比较与部分几何引理 | [核验说明](../archive/verification/README.md) · [收紧上界](../archive/verification/Refined.lean)。不推广到整篇极限定理。 |
+
+以上列出原始发布时的构建记录。本轮没有重新构建 Lean 环境。
+
+## 独立 AI 审读与有限计算
+
+| 研究问题 | 复核入口 |
+|---|---|
+| 双向三滞后分离、有限决策见证 | [原定理](../archive/v18/direct-obstruction.md) · [独立审查](referee.md) · [精确验证脚本](referee.py)。原始四项主张允许主对角变化。固定对角附加结果另标待核。 |
+| 三个滞后是否必要 | [第 3 节及具体尺对](prior-cone.md) · [路径长度验证](check-information.py)。这是对最坏支持大小的结论。 |
+| 正定锥与统计决策的近邻文献 | [几何查新](prior-cone.md) · [统计查新](prior-decision.md)。只说明所核对的先例，不能保证首创。 |
+| 分块比较、多重数和混合先验 | [分块审查及 v17 勘误](../archive/v18/audit-grid.md) · [先验审查](../archive/v18/audit-mixtures.md) · [活动分块](../archive/v18/review-active.md) · [循环重排](../archive/v18/review-modular.md) |
+| 较早的上、下界及迭代 | [有限样本检查](../archive/v14/README.md) · [迭代审读](../archive/v15/audit-iterated.md) · [相图材料](../archive/v16/README.md)。整条依赖链仍列入待验证。 |
+
+## 如何复跑
+
+在本目录使用 Python 3。第一项只需标准库，第二项需要 NumPy。
+
+~~~sh
+python -B referee.py
+python -B check-information.py
+~~~
+
+[预期输出](checks.txt) · [结果摘要](summary.md)。有限枚举覆盖至跨度 17，去反射后 234 对。条件后验和选择步骤测试只核查代数。
