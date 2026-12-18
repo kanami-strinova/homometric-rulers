@@ -1,0 +1,2 @@
+n=18 subsets=262144 transitions=2359296 edges=65 flops=428 score17=1534
+n=25 subsets=33554432 transitions=419430400 edges=104 flops=742 score17=2527

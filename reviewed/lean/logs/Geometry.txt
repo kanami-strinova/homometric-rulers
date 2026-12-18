@@ -1,0 +1,57 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+a55b323675987642d206a31774c38e4ef476a715c527fe06d325ba5e32657fdd  Endpoints.lean
+'ThreeLag.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.both_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+2ac9761fb7db8b4685b22cc1784e96874d40ef4101f13518cd55dc3d20a45fe9  Bounds.lean
+'ThreeLag.op_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2a4c2cda7d77c6e67a5eb844019119baf6da5f12d3c75896836152ae728df95b  Separation.lean
+'ThreeLag.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.two_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+cf29f1629ce034004ae8c238804b1564ba4e2a16e795802e7c1df7ee97971b2e  Exact.lean
+'ThreeLag.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b5486d0ee68978f8cd59f7b1d843a7a22bd7b358feaa5866c902fed20829192  Nine.lean
+'ThreeLag.Nine.one_lag_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Nine.sharp_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Nine.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Nine.all_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+25b00ee09a27904d77920c04074a1adc8f8018bd7d675e78d70ec879c74a77cb  Families.lean
+'ThreeLag.Families.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.diameter' depends on axioms: [propext, Quot.sound]
+'ThreeLag.Families.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.undirected' depends on axioms: [propext, Classical.choice, Quot.sound]
+f855676e945f836b82feda55fa7ce6a8b5c6f4d3d067f4cb1b1efd4e8149cf09  Optimal.lean
+'ThreeLag.Nine.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.sharp_two_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+07f7e0dcb1dec2795a72a1a18c29a81fff6d2d0965da870d77e6d332e2e22f3f  Roots.lean
+'ThreeLag.sharp_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+3ba44370aae7362818361d7c79c20556dc5346f64fd5b7427712c8c676978aac  PairCounts.lean
+'ThreeLag.Families.separation_to_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.two_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.large_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.homometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+518d79a790d5356cfc5ade4a6acf3b448f6d0a4568b13ad74289718f4967a5fa  ConeOrder.lean
+'ThreeLag.Families.adjusted_PD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.cone_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+63611761b4b8e53eba66464fcc8ab35c5901c284e5682e759ef951d61d265f55  Simulator.lean
+'ThreeLag.Families.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.link_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.choose_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.independent_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+1e47b757ffd8e1fed39ac78e0ba722ba8b49489c25c98f3c75c0e299273da51e  Spectral.lean
+'ThreeLag.Families.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+6be035b72f633090afd9ed0d9a9a50668dc5d891881559025c689c301ee3729d  Dense.lean
+'ThreeLag.Families.Dense.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.Dense.undirected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.Dense.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.Dense.density_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.Dense.density_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLag.Families.Dense.dense_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 13 source modules, 409 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Geometry 13 modules, 39 distinct explicit checks

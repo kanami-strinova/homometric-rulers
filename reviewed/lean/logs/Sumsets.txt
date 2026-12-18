@@ -1,0 +1,31 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+0c3b99bc0a1061f1b4ec7f92f93e8b7245efbe3a14647a819e2770cba5566de0  Blocks.lean
+
+f2701ee5c80a8d6a09fdddf158843896140690683fdb0ab5cc4878d3df7f6d34  Harmonic.lean
+'Sumsets.conditional_fourier_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+8245312d96b258d45a2d366c9de2a65ef89ba9994b84890b98150e7df171e931  Assemble.lean
+
+4dd3be2553042e19598eb5720c45d39d18bdc1355937757d7ec0766da836ce20  Optimum.lean
+'Sumsets.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+ccd30a6f9e85656ec02a5df858f980e013433573be726d08f6354cc04bdeefd8  Seed.lean
+'Sumsets.positive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+0eff086d982453f550dde62c9c7bf825503794fadf2fbb68f8ecd8965a5363fc  Limit.lean
+'Sumsets.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+087fe34ce7e718952e24acf96f163d0d91edcc6624e0fa6fedf8c5d5ab192a8e  Main.lean
+'Sumsets.positive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.positive_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.signed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.compare_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.signed_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+19a79bb46d2f7b1eebe9d1d1cc11a885cf698a08eeb756465bb722d1c77ae8f6  Baseline.lean
+'Sumsets.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumsets.le_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 8 source modules, 130 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Sumsets 8 modules, 13 distinct explicit checks

@@ -1,0 +1,31 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+0eb096129e9f41603cc95796b43d8c696b06fe3b58395b9dbf915dd89219ebad  Decoding.lean
+'AllMean.survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllMean.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed115001bc80e8951ec5064d9daa001c527626a2a263bbfb65672e55075de326  Experiment.lean
+'AllMean.block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+71f4f6b44ec54deca684b8c20725698919e1c93788fce79f343dbdad649f44f9  Root.lean
+
+8b06efdc90fc7382099240d30ee5945e39cee5a2705e7db428c9c6f82c4bf753  BlocksRisk.lean
+'AllMean.many_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed2055baf70d36f132cf61d45bf4a4192c1fb2af52a305e7230a08efd514948a  Covariance.lean
+'AllMean.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllMean.block_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2dcce99ed935a9a46027489fd15cb06cbc1bc8154eee875458344a1f6748fb8d  Bernoulli.lean
+'AllMean.bayes' depends on axioms: [propext, Classical.choice, Quot.sound]
+7ee6086a1ade7482e3adead9e1630a147601687bf8c5efe3bdb9970394875035  Lower.lean
+'AllMean.finite_variance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+e843521806ba175cf1f423e6f417c9d29251be56f3501f682def8095e3a32286  Padded.lean
+'AllMean.lower_all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+a97442a48845e25611b768e80abcce186975526a7fb6dcb5cd0aeeffdf0414e2  Rate.lean
+'AllMean.rate_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+d7c165db59fbf97a5e54002004828a3898ca24f54ad71670c9a239be5301934f  Final.lean
+'AllMean.complete_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+c4d96be07e8b23b94d9931003797e709e0cb78316f7abdfd235999ce4d4e78da  Scalar.lean
+'AllMean.scalar_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f6cdf61d7eadb99e2ebe56a3a8fed9383f51dba0e196b153a5025bdddce8249  Unified.lean
+'AllMean.all_dimensions_all_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 12 source modules, 78 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS AllMean 12 modules, 13 distinct explicit checks

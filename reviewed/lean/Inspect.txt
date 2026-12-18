@@ -1,0 +1,23 @@
+import Lean.Util.CollectAxioms
+open Lean in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let mods : List Name := [GROUPNAMES]
+  let mut found := 0
+  let mut thms := #[]
+  for name in env.header.moduleNames, data in env.header.moduleData do
+    if mods.contains name then
+      found := found + 1
+      for entry in data.constants do
+        match entry with
+        | .thmInfo d => thms := thms.push d.name
+
+        | _ => pure ()
+  if found != mods.length || thms.isEmpty then throwError "incomplete import"
+  let (_,s) := ((thms.forM CollectAxioms.collect).run env).run {}
+  for ax in s.axioms do
+    unless [`propext, `Quot.sound, `Classical.choice].contains ax do
+      throwError "unapproved dependency {ax}"
+  IO.println s!"CHECKED {found} source modules, {thms.size} theorem declarations including generated lemmas. Union of axiom dependencies {s.axioms}"
+

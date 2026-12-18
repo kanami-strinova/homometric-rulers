@@ -6,3 +6,5 @@ src/*.log
 src/*.out
 src/homometric.pdf
 src/*.synctex.gz
+/reviewed/lean/.cache/
+/reviewed/lean/replay/

@@ -1,0 +1,237 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+91770ec242d1841f85afe0876cfffab187a76c312cd72bd932da36579d30d141  Projection.lean
+
+0a917465b9304b24099cff8f83c9c54e63cfdc7de50235d5cf7de3f48e4eb05d  Character.lean
+
+8ab06050975674cc400726f6ee5c33dd9489fbc4ae7981241432a5fcf8942b7b  Local.lean
+
+d5f197086e3d59dcdf0f2c22075eea5864326750c7b1cb93f88e05196a7485e9  Rigidity.lean
+
+2756f455d46d2efab321dd1f04b9365b420001f23226f1d006c9668525813f80  Walsh.lean
+
+c8f4c15adb5790d1359b74d85e900e5f88eacec4bc295c93581229a86059cee9  Binary.lean
+
+75581835ca3328cbc9a17ba26633454ba919b3204f8ad3db4de2f965d8fae4c6  Component.lean
+
+e684c2170efc5538d3b22ae5f6b3b564f460b26efeb4e81eb5a6add29890ef5b  Host.lean
+
+a2c6ec5e73714ccb953a73fbf813a98976bc3b90820c0178ff43bd834dbc18a8  Orbits.lean
+
+91440e5824f072a94020661d6b4cad5814f413f69d17601babb624867607498e  Repair.lean
+
+cd26b3d45936604928771d09a0c0d18cfb783f277c227cfaf85b767f90168c20  Switch.lean
+
+c851466ded967cab0b05916f6ef2183d8d04cb5f5d6f7a1c068d03c5755558d1  Circuit.lean
+
+4ff307a4e64835064c0449ca74fa0953dc8e91c89de2cec1147e5c49f76315ea  Freeze.lean
+'SRGAudit.Plant.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+2e435a550fb545930e8e0d09a0ce8522bc8dc6ae4c01723f7a4a068f66e5f9e3  Incidence.lean
+
+9d659d241b9b4e7a06c0c4c0feb08678aca9d470e96022863261a21dce2d5b8c  RowPool.lean
+
+fdca1516f95c3616d89931c7e8a5160af9c3399086538035d57e5617c400db4f  Threshold.lean
+
+f75168b9bda0865d765cdb5828e5df75ee0750ceddf59d5cc6cd08aa17cabfd0  Completion.lean
+'SRGAudit.Plant.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+c0e45ffcce4c24c2a717894fbab13a92b7400865622c205f5182797ec089ceae  Many.lean
+
+d275edf27ee9a75da1836fbf2090a848fe298c7df82e3c543e08a50c82b71147  HostInjection.lean
+
+6eec34d8acb9c8642cc39e0c818f7fd59b98737f24612167301482bf4e03b54c  PlantLocks.lean
+'SRGAudit.Plant.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+e2e2eb025f69214164dc74fe5cb53fe71664056264294816935db60b8129fbeb  AutCount.lean
+
+b4906d0495ccff2b55aa730be9d0d14b3acf620cc560ed074b55c0b4356bd192  NormalizedSwitch.lean
+
+3450fe6a6a96baf243df3b96b8aaf713ce21314ae3691a68c219f9e8091a5fb3  Axioms.lean
+'SRGAudit.total_nsmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.push_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.parity_smul' depends on axioms: [propext]
+'SRGAudit.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.parity_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.parity_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.pull_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.recover_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Pairing.sq' depends on axioms: [propext]
+'SRGAudit.Pairing.add_left' depends on axioms: [propext]
+'SRGAudit.Pairing.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Pairing.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Pairing.chi_nsmul' depends on axioms: [propext]
+'SRGAudit.Pairing.chi_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Pairing.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Pairing.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.ch_add' does not depend on any axioms
+'SRGAudit.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.unit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.label_distinct' depends on axioms: [propext]
+'SRGAudit.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.host_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.hit_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.isolate_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.fibre_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.flip_phase' depends on axioms: [propext, Quot.sound]
+'SRGAudit.sign_of_parity' depends on axioms: [propext, Quot.sound]
+'SRGAudit.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.one_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.copies_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.entry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.quiet_phase' depends on axioms: [propext, Quot.sound]
+'SRGAudit.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.signed_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Walsh.local_ortho' depends on axioms: [propext, Quot.sound]
+'SRGAudit.Walsh.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Walsh.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Walsh.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Walsh.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Walsh.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Walsh.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Walsh.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Avoidance.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Avoidance.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Avoidance.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Avoidance.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Avoidance.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Avoidance.decode_row' depends on axioms: [propext, Quot.sound]
+'SRGAudit.Avoidance.repair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Avoidance.avoid_by_repairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Avoidance.incidence_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Avoidance.row_isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.collision_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.shifted_separation' depends on axioms: [propext, Quot.sound]
+'SRGAudit.projected_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.injected_collision_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.collision_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.collide_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.collision_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.collision_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.signed_many_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.mem_isos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.aut_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.iso_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.push_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.exact_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.copies_isos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.copies_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.edgeSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.normalize_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.normalized_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.smaller_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.signs_square' depends on axioms: [propext]
+'SRGAudit.switched_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+a795a55a49f3fffe35c366d37e3b2f7ae43902f252a5c484dc0fc22e5c1a1089  OrbitBridge.lean
+
+279de7f808ae0aab4e2705379e59f820a9afcde459ead1a86ce2ecf400289c1a  Histogram.lean
+
+a776888f18cc64cdc127b3340e66d807cbb2fa1f9483fef3a25b952fc4860972  GraphCounts.lean
+
+041a70f02c90cfc73d323a2cbc602a8d2cca217cf80f16a3f3c8c0749a79eda4  Directions.lean
+
+292219857996a4fdfb0e3456ab1df71482bc94fe05d749262af1f8b173fa44cd  RecoverProfile.lean
+'SRGAudit.Bridge.walsh_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.canonical_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.lower_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+e7fb2790ff7354c0c2c237684df0619b3a05c04e0739718b75a8e2e6c23f02f0  AuditExtension.lean
+'SRGAudit.Bridge.mem_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.orbit_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.multiply_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.perm_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.sum_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.subset_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.coordinate_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.key_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.factor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.evaluate_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.histogram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.signed_histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.labels_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.key_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.edge_histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.switch_histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.smaller_histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.single_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Bridge.axis_nonredundancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+c8b6a0d8c785ca62f699c8f5551e3cb65d54a3ca3cde8234917a63004be8616f  Planting.lean
+'SRGAudit.Plant.planted' depends on axioms: [propext, Classical.choice, Quot.sound]
+2b35eec78a6783cb609a9c0764fc4b45ad3ed045ea69ad530e3055e7a2faf03b  Realization.lean
+'SRGAudit.Plant.good_matrix' depends on axioms: [propext, Quot.sound]
+'SRGAudit.Plant.host_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+1390fba3c1186ec668f63a97d572129b9fe4c67ed8bccda6341d33fc78eabad0  IntegralDirection.lean
+'SRGAudit.Plant.canonical_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.labelled_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.integral_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+17135e1e0f58d21f2af0444f365189485600cdf18241f8b8ced795bfd8cf844f  CoreTypes.lean
+'SRGAudit.Plant.complete_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+cd78c478c9b75146aeef110008e2a9d787c3395ab3972c9b9b4072e2b2b4d901  Multiplicities.lean
+'SRGAudit.Plant.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.signed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+9b6f9aff8fcc7993ce59f92e6e4363d5d851ccd3af4c09520e77a8a8d8b5c048  AllDirections.lean
+'SRGAudit.Plant.order_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.independent_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.key_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.no_other_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.every_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.sign_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.all_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+368989a4d386fb18244e52320e0f456f5427072ef5a4edf6d12b72b3c6b46bc7  Marginals.lean
+
+2565c14d8ad91bac1b2a181a4477d28f1918c0e911fabd43a0fe62ce381ee98e  MarginInjective.lean
+'SRGAudit.Plant.coord_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.coord_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+efa52b67851d7d2ccce95dc96a9073527e101afbafbca6ab57cf081b752bddd3  Collision.lean
+
+a07a2090a465ba426cdb2a03d55508948f6dac2fb7e7b889f9477a5521c0fd13  LowDegree.lean
+'SRGAudit.Plant.Nec.low_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ae68c3feaddbcd940309b90df5862fc4d10540a82458a7981daf11f3b46bfec9  MarginBasis.lean
+'SRGAudit.Plant.core_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.simultaneously' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+a4a2e83859f05148e11e9951e506b4546cce3a78658095ec98914bf98e47ffcd  MarginCounts.lean
+'SRGAudit.Plant.Nec.agree_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.agree_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+1094177918913681db533e2a5b7f643efdd0a7f5f1fb24b93526e75e17a0ea8f  SameSRG.lean
+'SRGAudit.Plant.Nec.common_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.hist_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+dcc579db8404afefa451bf12e547ab9f953aaf86c2ca22767cc1bbce7ef6d9eb  SplitTerms.lean
+'SRGAudit.Plant.Nec.split_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.split_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.disconnected_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+7a447b11e768eaf912b0926ba90393b7375f4fc706882927d401280ab5de10e9  CancelDup.lean
+'SRGAudit.Plant.Nec.no_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+86c62bc5514268f737cfcb7d7b1e6c57c48a509f554dd959297e7ae3f989c1aa  MarginLifts.lean
+'SRGAudit.Plant.Nec.cancel_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.present_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.partial_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+f4e8217f97ad4ead6fae23668b23bc99178a2d4f744c0c1eb070cef0a432be43  MarginProof.lean
+'SRGAudit.Plant.Nec.same_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.marginal_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+fa21c5870a5cfcbb010f4ab84c5c40520ff9974ead2b9eeb1c801595680fc664  Necessity.lean
+'SRGAudit.Plant.Nec.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.common_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+a1f9e85c982cbca7ad474decd5804ba8964ffb3075ff6da04012d2a95527f4c7  ExactDirections.lean
+'SRGAudit.Plant.Nec.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.exact_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+8c419458737a5b118e307e3e297f6c44952102b0bf0966113ac19df4f5f95ca2  FractionsSRG.lean
+'SRGAudit.Plant.Nec.rat_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Nec.allowed_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+8106daadf0e7a1a11f0d619f9fec6e4802666ebf3bbb254de00d74e0ca587a75  RationalBasis.lean
+'SRGAudit.Plant.Nec.rational_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+96bf22bda4862345af1363c69cb7577acd89cccb17c194e9b748a47f8cef0786  MainProfile.lean
+'SRGAudit.Plant.Nec.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 51 source modules, 442 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Regular 51 modules, 156 distinct explicit checks

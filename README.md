@@ -2,15 +2,21 @@
 
 两把尺测得的每种距离出现次数完全相同，采样位置还能改变统计推断吗？
 
-**[下载当前合并稿](https://github.com/kanami-strinova/homometric-rulers/archive/refs/heads/main.zip)** · **[有限先验论文（PDF）](pending/finite-priors.pdf)** · **[三滞后分离论文（PDF）](pending/three-lags.pdf)** · [研究摘要](reviewed/summary.md) · [已有验证或复核](reviewed/README.md) · [待验证与开放问题](pending/README.md)
+**[下载当前合并稿](https://github.com/kanami-strinova/homometric-rulers/archive/refs/heads/main.zip)** · **[有限先验论文（PDF）](pending/finite-priors.pdf)** · **[三滞后分离论文（PDF）](pending/three-lags.pdf)** · [研究摘要](reviewed/summary.md) · [Lean 证明与核验](reviewed/lean/README.md) · [已有验证或复核](reviewed/README.md) · [待验证与开放问题](pending/README.md)
 
 | 核心成果 | 结论与证据 |
 |---|---|
 | 三滞后分离 | 任意两把非全等同差尺都能双向分离。计入主对角，最坏情形恰需三个滞后。[证明与最优常数](pending/three-lags.pdf) · [早期复核](reviewed/referee.md) |
-| 联合 Fisher 信息 | [Lean 证明及边界](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v6/lean/README.md)覆盖 MA(1) 谱零点处的 $Q^{3/5}$ 下界。 |
+| 联合 Fisher 信息 | [Lean 矩阵定理](reviewed/lean/MA/Global.lean)给出 MA(1) 联合逆信息比的同阶上下界。谱零点处为 $Q^{3/5}$，完整极小极大风险比较仍待证明。 |
 | 有限先验与完整风险 | [19 页修订稿](pending/finite-priors.pdf)给出单位阵中心、距离重数均衡时，达到任意固定风险比例所需的最小先验支撑数阶。推论 1.4 的两个极限来自本项目早期稿。[查新与复核范围](reviewed/README.md) |
 | 信息预算与风险 | 在 $\log 2\le J\le n^2$ 内，定理 1.1 将三种预算下的最坏风险与同一局部高斯平移风险比较。信息量约束可延至 $0<J<\log 2$。第 4 节说明该预算范围可能只覆盖完整风险的一小部分。[早期推导](pending/information-curve.md) |
 | 完整矩阵的估计风险 | [先验信息量判据](pending/information.md)限制了风险比发散的可能机制。任意重数表上的统一常数比较尚未证明。 |
+
+## Lean 证明与复核
+
+[五项复核说明](reviewed/lean/five.md) · [逐条核验表](reviewed/lean/claims.tsv) · [编译日志](reviewed/lean/logs)
+
+[强正则图实现定理](reviewed/lean/Regular/MainProfile.lean)覆盖任意 $k\ge 4$ 的必要条件、整数方向实现和有理基。[三模型比较](reviewed/lean/Linear/RankRisk.lean)已验证有限方差模型的风险下界。两项高斯上界、矩阵球替换以及 Cholesky 单块的三个最优值仍缺完整的 Lean 证明。
 
 ## 查新和修订
 

@@ -1,0 +1,44 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+f08f929fe039274ca362c876028165605c7cbc2382157e490bd40171ffb0107f  Schedule.lean
+'Ranking.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.prior_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.future_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+a6972b613c2b8cf78a8395cf7bca6b95681d6abfaf64e6c92ccba5876fd127f3  ProductRuler.lean
+'Ranking.Rulers.product_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+9368287c0c0db2c94ced4675c982167131f8a2745efad8c50659022f46b9da6e  Stage.lean
+'Ranking.ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+774a8236d978193efe65125e984023fecc20e7afe39d9a344535b0b040dee50b  ExactPair.lean
+'Ranking.Rulers.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Rulers.homometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+e6a8cba99ed870a452d2c1c574cf144ee00889a5b4251add8889efcd7ac2840b  RadialLoss.lean
+'Ranking.Thickening.clip_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.loss_change_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+53ffb6036bc8773d2fc745db55141129ccd7f334c6af0899012618002d5b6698  Bands.lean
+'Ranking.Rulers.stripe_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Rulers.mirror_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+be9fd209a31299401998bfb83eb17241cd421d533f10d62d8c00388c224a3db5  TransferRisk.lean
+'Ranking.Thickening.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.covariance_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.shift_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+864bd36b918f98a90e75165b488fa119683c7fc89f2fe999a4b9b2b67f571417  Enlarge.lean
+'Ranking.Thickening.shift_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.shift_in_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.minimax_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+33b389eec836a466ef3d31e02dd86e57f80ea8ec9f5d26963a6312311b5ce15f  NetBounds.lean
+'Ranking.Thickening.net_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.net_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+d586ab208418ef817954904dadaa45ae2f5115ffb45e133fe7e1d2c57d8ad25b  ThickStage.lean
+'Ranking.Thickening.enlarge_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.ordering_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+92a2726d5fe22cd1eafa9de95f9c46f0203762a0d86db4e62e49ea8260648b0a  FrobRows.lean
+'Ranking.Thickening.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.Thickening.needed_energy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 11 source modules, 115 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Alternation 11 modules, 28 distinct explicit checks

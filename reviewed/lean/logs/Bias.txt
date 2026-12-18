@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+0e617be81e53e1141b47173f64e77af1b43f2ef67a5bff53cf7a0404fdeaf719  Differences.lean
+'MomentGrid.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentGrid.factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentGrid.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentGrid.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentGrid.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentGrid.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+8406755872012e92ffd44ff26ba26d6d6e73fc35bfce39bfba39fe74bec32088  BiasBound.lean
+'MomentGrid.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentGrid.closed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentGrid.bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+7a7f556309d0d2fddc1ef7279a5958e46c7ebb314fe0bc476a6e1b67b02e9480  GridFormula.lean
+'MomentGrid.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentGrid.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 3 source modules, 43 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Bias 3 modules, 11 distinct explicit checks

@@ -6,13 +6,27 @@
 
 ## 形式化验证
 
+[核验总表与复编方法](lean/README.md) · [五项复核](lean/five.md) · [稿件与命题对应表](lean/claims.tsv) · [编译汇总](lean/summary.tsv) · [文件散列](lean/SHA256SUMS.txt)
+
+同一目录收录 12 组、234 个 Lean 源文件。五组新增 71 个模块并从空目录重编，另外七组保留此前的源码和核验日志。检查环境为 Lean 4.19.0，逐条核验表只覆盖选定稿件中列明的命题。
+
+| 研究方向 | 已核内容和边界 |
+|---|---|
+| 强正则图 | [实现定理](lean/Regular/MainProfile.lean)给出必要性、整数实现和有理基。采用较大的充分阈值，短初段的维数公式仍待核验。 |
+| 有限先验 | [Durfee 支撑](lean/FinitePriors/YoungFilter.lean)及[二项反演](lean/FinitePriors/YoungInverse.lean)已证。两条统计替换引理还需要表示论和概率部分。 |
+| 风险反转 | [底尺组合与镜像](lean/Alternation/ExactPair.lean)和[有条件的增厚界](lean/Alternation/ThickStage.lean)已证。实际高斯组件和完整反转仍待核验。 |
+| 三模型比较 | [非高斯下界](lean/Linear/RankRisk.lean)覆盖均值、协方差与任意估计器。风险比还需两项高斯上界。 |
+| Cholesky | [实图轨迹](lean/Elimination/Block25.lean)和[动态规划正确性](lean/Elimination/Solver.lean)已证。三个最优值只有[外部计算](lean/external/README.md)记录。 |
+
+## 较早的形式化记录
+
 | 已核范围 | 证据和限制 |
 |---|---|
 | MA(1) 谱零点的联合 Fisher 信息比 $Q^{3/5}$ 下界 | [最终 Lean 命题](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v6/lean/proofs/EndToEnd.lean) · [范围和环境](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v6/lean/README.md) · [原始构建日志](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v6/lean/verification.txt)。从有限维高斯信息公式出发，覆盖几何构造与预算；概率公式的推导和完整统计相变未形式化。 |
 | 矩形能量、掩码与部分算子界 | [证明目录](https://github.com/kanami-strinova/homometric-rulers/tree/v18/v5/proofs) · [核查记录](https://github.com/kanami-strinova/homometric-rulers/blob/v18/v5/verification.txt)。上界须保留原假设。 |
 | 配对核、有限维比较与部分几何引理 | [核验说明](https://github.com/kanami-strinova/homometric-rulers/blob/v18/verification/README.md) · [收紧上界](https://github.com/kanami-strinova/homometric-rulers/blob/v18/verification/Refined.lean)。不推广到整篇极限定理。 |
 
-以上列出原始发布时的构建记录。本轮没有重新构建 Lean 环境。
+以上链接保留历史发布时的构建记录。当前合并稿的 [MA(1) 双侧界](lean/MA/Global.lean)覆盖两种符号及整个谱参数区间。
 
 ## 独立 AI 审读与有限计算
 

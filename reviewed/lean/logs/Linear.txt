@@ -1,0 +1,63 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+bdd40bd52034521fbb25b012216d930cba21d0a8a4b929536d4618a4c61c4868  RowCov.lean
+'RowCov.block_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowCov.scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowCov.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowCov.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+35b28aa5f075e7b5c9ecb52c45c34dffabd84c57d0c742a98e0a1597ec2a53dd  ExchangeCap.lean
+'RowCov.exchange_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+3e8050f46be36415d3dbea937473f4fa04df91c201b7adae8a23aa40ca346621  SeparationCode.lean
+'LinearCode.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+97ea3a3320910c3572cd7c0ce7a8e6572aa35a1ca612d76c6300780df4754aa8  Counting.lean
+'LinearCode.count_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+c12a3f009cc922f66258db5b58a09068534cf253ff51af5380a36bb5f043030a  FiniteLower.lean
+'LinearCode.budget' depends on axioms: [propext]
+'LinearCode.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b97863dc99e06ff16b80053b3b77fe959ddb6096c6ba6cca5907c4cec13dc78  Bits.lean
+'LinearCode.ev_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.add_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+1840bc0eab29304d4ed74cd2246970c90363a02f2666aebaa837cd92e09c0bc4  LargeFiber.lean
+'LinearCode.many_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+97a841f278a37e96635cbea076c49831797936d3ead29eb0b1152d384edd96be  RankCount.lean
+'LinearCode.rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.graph_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+cae9a7ed6bdce85462b3a3b13dccceb0a0079865345f90d10e755741160d1c52  LinearSymmetry.lean
+'LinearCode.rank_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.RankGL.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.RankGL.input_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.RankGL.output_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+6910083b52440ae6850a08afdab6755e858c8d7180f17cef0126d47df287b43d  RankExperiment.lean
+'LinearCode.rank_experiment' depends on axioms: [propext, Classical.choice, Quot.sound]
+3cae350d598e6b0bd92a44e4e873913b4a59528fe1497dca7e95bf2e4a524eb8  Moments.lean
+
+2b82dea60513687efb883242fbedc4b5e610fbcc9c2b140241a9d1837902f593  FiberCounts.lean
+'LinearCode.Law.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Law.nonzero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+f78289b9fbe2a55ad6a26d0679717d24e6c9a01c4bec7ad480d5113057f15d90  First.lean
+'LinearCode.Law.mean0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Law.mean_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+5504de3cf1fb8479846b5858d7f427ea545732e43f02731c9e2e9f8be7a9acf0  RowBridge.lean
+'LinearCode.Law.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Law.cross_bil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Law.block_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Law.constant_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Law.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+9592658edb5b41bdda2c32c43bcabbf1aef67ca332c4997adefdcf8303dd9fe5  ColMoments.lean
+'LinearCode.Law.capT' depends on axioms: [propext, Classical.choice, Quot.sound]
+efeb51a321f78d3d89c46649d0ec54617aec5ce073dfd90391e034289b7c8fbb  OneRow.lean
+'LinearCode.Law.row_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+0c1406b230ff5bf56aa38e247a7e2fe7caa5bff58ed8d9af50992f17e8550c18  ScaleRank.lean
+'LinearCode.Law.choose_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+87d6b3220d354fe9f29a4409c1bcb421eb988cb20b9206f38e8ed12e3c349eb4  CenterRank.lean
+'LinearCode.Law.covariance_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Law.exact_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+06ae4e0c745d9e445fda4e33b9f46ea5ae5862a15e9a582c3fc60b52480161ee  Actual.lean
+'LinearCode.Law.obs_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Law.obs_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+f2d76a5ff5fc9dec137502f1bc89491d12079c5e882e1f0795d7dc932f8f4f41  RankRisk.lean
+'LinearCode.Law.rank_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 20 source modules, 178 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Linear 20 modules, 37 distinct explicit checks

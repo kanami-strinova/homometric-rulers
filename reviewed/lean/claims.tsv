@@ -1,0 +1,67 @@
+﻿稿件	行	环境	标签或序号	核验状态	入口	核验范围
+SRG	66	thm	th:real	已证对应命题	Regular/MainProfile.lean	任意 k ≥ 4 的必要条件、整数方向实现、同一基图上的有理基。维数用唯一展开表述，充分阈值较大。
+SRG	75	thm	th:dim	部分	Regular/RationalBasis.lean	只覆盖 r=k−1。较短初段的乘积项和维数尚缺。
+SRG	144	lem	lem:iso	部分	Regular/Planting.lean	只证明固定有限个指定同阶块的构造所需条件，未核验稿件的统一阈值及全部外部支撑的排除。
+SRG	207	thm	th:alg	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+SRG	239	thm	th:pois	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+SRG	263	thm	th:fold	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+SRG	301	cor	cor:law	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+SRG	325	thm	th:hook	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+SRG	368	thm	th:gp	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+MA-v5	37	theorem	th:both	部分	MA/Global.lean	仅第 2 项的矩阵迹定义。第 1 项开谱隙未完成
+MA-v5	314	lemma	lem:mask	部分	MA/LowMask.lean	通过最终构造所需的掩码。尚未独立逐字核对正文常数
+Toeplitz-v5	77	theorem	th:main	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	97	theorem	th:dense	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	118	theorem	th:ma	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	138	theorem	th:profile	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	321	theorem	th:comb	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	396	lemma	le:lift	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	517	theorem	th:nonuniv	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	578	lemma	lem:skeleton	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	654	corollary	cor:complex	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	664	theorem	th:joint	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	704	theorem	th:poly	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	849	theorem	th:jointcr	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	1032	proposition	prop:white	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	1117	theorem	th:strict	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	1228	theorem	th:zero	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	1359	theorem	th:gap	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Toeplitz-v5	1373	lemma	le:arc	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+ThreeLag	72	theorem	thm:sep	已证对应命题	Geometry/Spectral.lean + Geometry/Nine.lean	按实二次型解释谱界。最优间隔限于正文所列支撑
+ThreeLag	95	lemma	lem:ends	已证对应命题	Geometry/Endpoints.lean	从有限整数集和同差直接推出两个长距离方向
+ThreeLag	104	lemma	lem:local	部分	Geometry/Exact.lean + Geometry/Optimal.lean	采用二次型替代证明。未逐一形式化局部谱公式
+ThreeLag	154	corollary	cor:cones	已证对应命题	Geometry/ConeOrder.lean	平移到最小点为零的非空有限集合。证正定到半正定包含推出全等
+ThreeLag	229	theorem	thm:many	已证对应命题	Geometry/PairCounts.lean	按实际整数集与逐距离图定义
+ThreeLag	251	theorem	thm:binary	部分	TwoPoint/Density.lean	抽象概率和密度接口。高斯测度实例未构造
+ThreeLag	275	proposition	prop:fixed	部分	Geometry/Simulator.lean + TwoPoint/Binary.lean	小系数时协方差构造及一般加权检验。无完整的两端概率证明
+ThreeLag	301	theorem	thm:bias	部分	Bias/GridFormula.lean	需要已经给定矩混合与级数逼近条件
+Priors	96	theorem	thm:general	部分	FinitePriors/YoungFilter.lean	已证两类截断的组合支撑、系数、反演。还缺表示分解、矩阵球替换及统计比较。
+Priors	124	theorem	thm:toe	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Priors	133	theorem	thm:profile	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Priors	154	corollary	cor:unif	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Priors	179	lemma	lem:pilot	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Priors	228	lemma	lem:compress	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Priors	290	corollary	cor:one	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Priors	301	proposition	prop:tail	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Priors	376	lemma	lem:fwd	部分	FinitePriors/YoungInverse.lean	行截断的组合反演和支撑界。矩阵替换本身未证。
+Priors	382	lemma	lem:rev	部分	FinitePriors/YoungFilter.lean	列截断的组合反演和支撑界。矩阵替换本身未证。
+Priors	568	lemma	lem:durfee	已证对应命题	FinitePriors/YoungDurfee.lean + FinitePriors/YoungWidth.lean	按逐格增长路径定义标准表。支持任意 m，列截断采用共轭形。不包含解析投影的识别。
+SparseMean-main	75	theorem	thm:main	部分	AllMean/Unified.lean	协方差有界、均值依赖分布、严格稀疏类的全样本下界
+LinearRecovery-main	78	theorem	th:tri	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+LinearRecovery-main	94	corollary	cor:lag	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+LinearRecovery-main	116	theorem	th:g	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+LinearRecovery-main	172	lemma	le:pilot	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+LinearRecovery-main	188	lemma	le:coef	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+LinearRecovery-main	270	proposition	pr:entropy	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+LinearRecovery-main	286	theorem	th:counter	部分	Linear/RankRisk.lean	实际二进制随机秩抽样、有限样本均值与协方差、任意估计器平方风险下界。高斯上界、完整比值和渐近推论未证。
+ToeplitzRisk-main	87	theorem	th:main	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+ToeplitzRisk-main	117	theorem	th:transfer	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+ToeplitzRisk-main	146	lemma	lem:chaos	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+ToeplitzRisk-main	158	lemma	lem:u	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+ToeplitzRisk-main	234	theorem	th:shift	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+ToeplitzRisk-main	295	theorem	th:step	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+ToeplitzRisk-main	339	theorem	th:subset	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+ToeplitzRisk-main	373	theorem	th:local	未逐条认证		可能已用另一条证明绕开，未认定本条已证
+Sumsets	1	研究笔记	主结论	部分	Sumsets/Main.lean	两个极限和两条构造下界。傅里叶上界有前提
+Elimination	1	研究笔记	主结论	部分	Elimination/Solver.lean + Elimination/Block25.lean	实图两条消元轨迹、三连通、端口、DP 正确性及最优性的等价判据。缺三个值的 Lean 计算证书及具体长链。
+Alternation	1	研究笔记	主结论	部分	Alternation/Bands.lean + Alternation/ThickStage.lean	已证完整底尺的乘积与镜像、给定条带的点对传递和条件增厚稳定性。实际统计组件、底尺植入及高斯假设尚缺。

@@ -1,0 +1,75 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+4df79d78331ea2a68f8164b4393409f1587e1947ed1e1f9c155d8ebb1e7ddc69  Core.lean
+
+876db50f9a6a7bdd03bd689716d94e82a8fcb286cafd458eaac80fe4771feb67  Play.lean
+
+f07f9b90fb8454c0661b9d99b02568a9b381bd7f478c5f5f72768fc0b0413e60  Minor.lean
+
+896f6c74ec8d88fc82f9533b10133e325297305dd755d72e9062ee78c3b81add  Fold.lean
+
+73ddc3258b4e1e33df23f21ef265ec461e9c9eb026ed3e15613f0db0cb8def4d  Safe.lean
+'Chol.safeFan' depends on axioms: [propext, Classical.choice, Quot.sound]
+af14cfe5ec7f190f9dbdb7c78f0967cf2f38e1275561e3e39acd76fa39316939  Zip.lean
+'Chol.zipChordal' depends on axioms: [propext, Classical.choice, Quot.sound]
+cfc33ae6ed0d90a13b16c49021bc5fa346b595ac36b8eb992d38c9b4d6f70e5e  Loss.lean
+'Chol.partialFan' depends on axioms: [propext, Classical.choice, Quot.sound]
+0c0ce622345c5950f2df398d5054c9a6cbd7be6abca7a03c25eac0acaa7cad30  Lower.lean
+'Chol.zipPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+c6219f43b21fe7f99acaf474210e14a4d90b52458ead6a73349d34aa78c03d6f  Bridge.lean
+
+f4931efe54863373ce15559ef180bc1d9e2ee838a9b09faf04a1090bf381010b  Upper.lean
+'Chol.zipUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ed6727bb1077e0fe4083f467674f42e52b6bd46e5e9c07b45e609f4288a670d8  Connectivity.lean
+'Chol.zipCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+c0fc105d87fbcf70a4920f1d71839e14edec517053519efc6a7f38d11e4f74f1  Optimal.lean
+'Chol.safeFan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.zipPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.zipExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.zipCompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+9b61cd6d6073b5118f9d54981a71ff6099650927fa90af3f3660e028ec05dfb4  Frontier.lean
+'Chol.Pareto.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Pareto.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Pareto.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Pareto.constrained' depends on axioms: [propext, Classical.choice, Quot.sound]
+ab9f9d3ac6b8d66af6126cbb8337c3a0a5bd1ac8e21d1a257666b67b51afe647  Sharp.lean
+'Chol.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+480fd227328ae2646e193a0f354c26affe742e510581330559408c12387420c4  Together.lean
+'Chol.readyFan' depends on axioms: [propext, Classical.choice, Quot.sound]
+3275d6ab0f122471baffdd811df6d004b4b637bc11388f53d35d4b8f0188b32a  ReplayBlock.lean
+'Chol.Cert.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Cert.sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+f4e04645172136884673a760f457924a08f2575e028967c88aa1e5822169cb17  Values.lean
+'Chol.extendCost' depends on axioms: [propext, Quot.sound]
+'Chol.partialGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+613938e16038a4be0d6c5d71b4aefa64925bc885a40206588b2071785a5b53ca  Block25.lean
+'Chol.Cert.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Cert.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Cert.port_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Cert.single_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+825b788ea281b0c43b029b112d47696b26db23c38898ae7ea2fa573055c39848  ForkTest.lean
+'Chol.Cert.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+70b1d1566d14fdebc942601001ca9a85433f9faea142fb45725f70c8f8ecb756  General.lean
+'Chol.chordalGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.lowerGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.composeGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.zipExactGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+781d003cd8a105452857df506c6d7ec01cf0db790a10cc60c5baf5b9fad25644  Universal.lean
+'Chol.Universal.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+e7ff5d9cef027229d09a3604f583c1802687c265e4948a74948f7a2f0eed62bf  Bellman.lean
+'Chol.Bellman.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Bellman.residual_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Bellman.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Bellman.base_of_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+06b73c683943015ccae08e88388582f9990c767ec332d6100e6b99626ff14ff0  Conclusion.lean
+'Chol.safeGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.sharpGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+09dde4addfb091b7a9fb0ee90df5f02a245d92350c8b351adee3cc18058bdfcc  ThreeConnected.lean
+'Chol.Cert.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+4ef4569beb78af752547e5ecc0217782b855df199320e626da5ee2478c2c11b6  Solver.lean
+'Chol.Bellman.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Bellman.row_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Bellman.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 25 source modules, 377 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Elimination 25 modules, 38 distinct explicit checks

@@ -1,0 +1,28 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+658a3e0527ab69093371616bda1b6d0ab2ebc41a9fd0aaf2ed7c32ed04f228bb  Geometry.lean
+'Ruler.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+b5fcadf4eaa104ad65aafd799c0718504530d555fa8e2c684b9a81e01beed978  Pairing.lean
+'Ruler.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+6792df3eaf898482e0dbfcf848208bc54e09dcbb4e8edd28e0e903051c9e9423  Transfer.lean
+'LiftGrid.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftGrid.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftGrid.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+c52869d2b7432744ba9362e440492343961fa37b124ccfbcd1bd786c0811edc3  BlockCross.lean
+'Ruler.crossPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+7ad3d7fccabf0b49ab2e2311c0a02b01c7971dc70d5dbe12750f30234f2ef3e5  Coefficients.lean
+'Ruler.linear_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+6d4569358a71caaef0d70dcda5a039bb6736a322742e4914714f9f8f9bd04305  Upper.lean
+'Ruler.sharpened' depends on axioms: [propext, Classical.choice, Quot.sound]
+e18b84c1cd4d80a37d0a7095f5e8b486cd34bc6a7377b345f40225670f248ebd  Energy.lean
+'Ruler.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+9dfe2b76eba366b7c417e3aca9e37cc8918cc28c1bdda45b5e7cc57b8eb1aad9  Gap.lean
+'Ruler.riskGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler.splitErr' depends on axioms: [propext, Classical.choice, Quot.sound]
+7955c2968bac1f258f4f8bf75c0c69663a52745dfdb89847fd411bed61fbfbf1  Refined.lean
+'Ruler.risk_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 9 source modules, 162 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Ruler 9 modules, 14 distinct explicit checks

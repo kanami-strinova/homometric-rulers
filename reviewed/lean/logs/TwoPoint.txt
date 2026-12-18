@@ -1,0 +1,14 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+-j2 -DwarningAsError=true
+
+967d9855f188f433fc199fcb519420604c253d8e6fbd993c0a64f870bc593fcc  Binary.lean
+'Binary.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+670bf62e28532f73e7644e0af2983c116727c87226808364d3bf725711935f3d  Density.lean
+'Binary.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+fa123512dc2d47c4ebb2778ffcfb32ea4b70460368d70802c7994cc174a7a75d  Ratio.lean
+'Binary.source_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.target_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 3 source modules, 52 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS TwoPoint 3 modules, 6 distinct explicit checks

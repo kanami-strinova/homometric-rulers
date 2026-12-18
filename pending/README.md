@@ -2,6 +2,8 @@
 
 [首页](../README.md) · [已有核验记录](../reviewed/README.md) · [历次原稿](https://github.com/kanami-strinova/homometric-rulers/blob/v18/README.md)
 
+[Lean 核验清单](../reviewed/lean/claims.tsv)标明了已完成、部分完成和未逐条认证的命题。有限先验中的 [Durfee 支撑引理](../reviewed/lean/FinitePriors/YoungFilter.lean)已经通过，矩阵球替换及其统计推论仍待完整验证。
+
 ## 信息预算与最坏风险
 
 [独立论文修订稿（19 页）](finite-priors.pdf) · [中文导读、源码、查新和复核包](../reviewed/finite-priors.zip)
