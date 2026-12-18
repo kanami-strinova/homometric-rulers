@@ -1,5 +1,13 @@
 # Homometric sampling of Toeplitz covariances
 
+## Version 17 · 18 December 2026
+
+**[中文速读 · 分块比较、混合先验与未解问题](v17/README.md)**
+
+[Block comparisons](v17/grid-comparison.md) · [Exceptional counts](v17/trim-high.md) · [Limits of the criterion](v17/grid-limits.md) · [Heterogeneous bands](v17/heterogeneous-example.md) · [Prior mixtures](v17/real-multiscale.md) · [v17 release](https://github.com/kanami-strinova/homometric-rulers/releases/tag/v17)
+
+Two coarse Gaussian experiments bound the full-ball minimax risk. A local condition on lag counts gives a constant comparison, even with some exceptional lags. A separate family shows that this condition is sufficient but not necessary. We also extend the mixture bounds under explicit hypotheses. The worst-case logarithmic gap over all tables remains open. Codex developed and checked these working proofs. They await independent human review and end-to-end formal verification.
+
 ## Version 16 · 17 December 2026
 
 **[中文速读 · 研究成果与开放问题](v16/quick-read.md)**
