@@ -1,6 +1,6 @@
 # 四项 Lean 复核
 
-2026 年 12 月 20 日。原研究与形式化均有 Codex 深度参与。对应母稿与未覆盖条目见[清单](claims.tsv)。本轮从空目录编译 Regular、Elimination、Linear、FinitePriors，其他八组保留旧记录并逐文件校验。全组计数见[汇总](summary.tsv)。
+2026 年 12 月 20 日。原研究与形式化均有 Codex 深度参与。对应母稿与未覆盖条目见[清单](claims.tsv)。[新增的两项统计复核](Measured/README.md)联合编译 142 个模块，其他组保留原记录并逐文件校验。全组计数见[汇总](summary.tsv)。
 
 ## 1　最大度四的 Cholesky 计算证书
 
@@ -23,19 +23,11 @@
 
 ## 3　三模型风险比较
 
-[uniform_separation](Linear/Nonvacuous.lean) 在论文的小样本构造中给出了严格乘法分离。每给定 C ≥ 0，存在 L，当 n ≥ 1 且 16 L² n ≤ j² 时，在同一构造的凸包上有 C × strictMax < meanRisk。均值侧只用合格的有限均匀分布作为对手就能得到下界。另一侧取两个模型中较大的值，每个模型的估计规则只使用有限算术及比较，须同时满足全部合格乘积矩泛函的风险上界。见[估计器与统一性](Linear/Conservative.lean)及[具体下界](Linear/RankRisk.lean)。
-
-[逐阶矩逼近](Linear/ScalarContract.lean) 使用有限个独立随机符号的标准化和。[单变量延拓](Linear/OneFunctional.lean) 从多项式上界定义正泛函。[有限维构造](Linear/ProductLaw.lean) 按坐标迭代。因而 [ProductMoments](Linear/GaussianExpectation.lean) 的取值范围确实非空。它规定多项式线性、独立矩和对受多项式控制的非负分段多项式的单调性。
-
-仍缺标准高斯测度的积分满足这些条件的 Lean 证明。现有构造只保证所列性质，尤其没有证明对任意损失与高斯积分相同。一般模型交换定理及稿件其他部分不在本结论中。
+[小样本分离定理](Measured/CounterTheorem.lean) 已证。取任意正整数序列 n=o(j²)，维数为 2^j(2^j−1)，r 为 j/(4√n) 的下取整。存在随 j,n 变化的紧凸集，其上一般均值风险除以两个高斯风险中的较大者，最终至少为 √(2^r)/(131136(1+r))，并趋于无穷。[可测规则](Measured/RiskSup.lean)与[实际高斯分布](Measured/Observation.lean)已接通。更一般的比较定理尚未完成。
 
 ## 4　有限先验和矩阵球替换
 
-[Schur 权重](FinitePriors/ShapeSchur.lean)、[张量收缩](FinitePriors/ShapeTensor.lean)和[双向估计](FinitePriors/ShapeEstimate.lean)接上了原有 Young 图截断。[correction](FinitePriors/ShapeSeries.lean) 证明，满足 [Piece](FinitePriors/ShapePolynomial.lean) 所列条件、每阶有单射编码且尺度充分小时，非负校正量的级数收敛，总和至多为 R × 2^(−⌊n/32⌋)。这里的 R 是该估计的尺度常数。
-
-[抽象风险界](FinitePriors/ShapeRisk.lean) 在正交、偏差、系数误差等条件下证明风险至多为 8R²。
-
-投影的具体实现、投影后张量的能量界以及列方向的分支和维数恒等式仍有假设。还需从实际解析展开证明这些输入，连接高斯似然与估计风险。两条矩阵球统计替换引理仍为部分验证。详细输入见[英文技术说明](FinitePriors/ShapeNotes.md)。
+[平滑和张量收缩](Measured/PullSmoothing.lean)、[共同可测极限](Measured/ForwardLimit.lean)及[给定展开的平移风险界](Measured/FilteredShift.lean)已通过。两条原始替换引理均有待证明。缺口包括复高斯似然、投影及平移系数的识别，以及从真实估计器实现相应输入。详见[覆盖范围](Measured/README.md)和[组合证明](Measured/BranchNotes.md)。
 
 ## 复编
 
@@ -43,7 +35,7 @@
 
 ```text
 python -X utf8 Replay.py --inventory
-python -X utf8 Replay.py Elimination Regular Linear FinitePriors
+python -X utf8 Replay.py Elimination Regular Measured
 ```
 
 各组独立编译。Lean 源码警告按错误处理，检查所有定理依赖的公理并限制在 propext、Classical.choice、Quot.sound。数据文件已随包提供，读入后仅生成自然数字面量。没有使用外部程序返回的真值作为证明。复编需要相应工具链和库，详见[总说明](README.md)。

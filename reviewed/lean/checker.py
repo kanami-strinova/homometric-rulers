@@ -31,6 +31,16 @@ def certificate(folder,filename):
         expect='bd77ea36b969973c012f56a84238284f4c54afa4309bc35e01356a1c95fa898f'
     if digest(buf)!=expect: raise ValueError('wrong certificate '+filename)
     return buf
+def sources(group):
+    # Shared dependencies are kept once in the repository.
+    folders=('Linear','FinitePriors','Measured') if group=='Measured' else (group,)
+    files={}
+    for g in folders:
+        for p in sorted((ROOT/g).glob('*.lean')):
+            if p.stem in files: raise ValueError('duplicate module '+p.stem)
+            files[p.stem]=p.read_bytes()
+    return dict(sorted(files.items()))
+
 def build(group, jobs=3):
     work=Path(tempfile.mkdtemp(prefix='proofs-',dir=ROOT/'.cache'))
     print(group,work,flush=True)
@@ -39,7 +49,7 @@ def build(group, jobs=3):
         jobs=min(jobs,2)
         for filename in ['labels.bin','short.bin']:
             (work/filename).write_bytes(certificate(folder,filename))
-    srcs={p.stem:p.read_bytes() for p in sorted(folder.glob("*.lean"))}
+    srcs=sources(group)
     if not srcs: raise ValueError('No modules in '+group)
     need={}
     for name,src in srcs.items():
@@ -77,7 +87,7 @@ def build(group, jobs=3):
     record.append(out.strip())
     if 'CHECKED ' not in out: raise ValueError('Missing kernel audit')
     print(group,out.strip().splitlines()[-1],flush=True)
-    if srcs!={p.stem:p.read_bytes() for p in sorted(folder.glob('*.lean'))}:raise ValueError('sources changed during build')
+    if srcs!=sources(group):raise ValueError('sources changed during build')
     if group=='Elimination':
         for filename in ['labels.bin','short.bin']:
             if digest((work/filename).read_bytes())!=digest(certificate(folder,filename)):raise ValueError(filename)

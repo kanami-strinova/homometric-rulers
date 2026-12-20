@@ -31,7 +31,7 @@
 
 [矩阵计数](Linear/RankCount.lean) 把单射和核的图表示配对，证明所需矩阵至少占全部矩阵的 2^(−r²−1)。[直接计数](Linear/Counting.lean) 对每种观测序列，平方误差足够小的参数至多一个，已知参数后噪声序列也唯一。配合[码距](Linear/SeparationCode.lean)，对所有观测序列计数即可给出下界。[协方差](Linear/Actual.lean) 采用实际矩阵的置换对称性、纤维大小和行块分解，未假设目标方差界成立。
 
-[严格比较](Linear/Nonvacuous.lean) 已在非空乘积矩模型中通过。仍缺实际高斯积分的对应、平滑噪声增强和一般模型交换定理。
+[严格比较](Linear/Nonvacuous.lean) 已在非空乘积矩模型中通过。[实际高斯积分与小样本分离](Measured/CounterTheorem.lean)也已验证。平滑噪声增强和一般模型交换定理仍待核验。
 
 ## 五　最大度四的 Cholesky 消元
 

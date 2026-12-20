@@ -16,7 +16,7 @@
 
 [本轮四项进展](reviewed/lean/Results.md) · [逐条核验表](reviewed/lean/claims.tsv) · [编译日志](reviewed/lean/logs)
 
-[25 点图](reviewed/lean/Elimination/Certificate25.lean)和 [18 点图](reviewed/lean/Elimination/Certificate18.lean)的 Cholesky 最优性已通过内核核验。25 点图的最少填充方案至少需 759 次运算，全局最少为 742 次。[强正则图](reviewed/lean/Regular/ShortDimension.lean)的短初段维数定理也已通过。三模型比较已证非空乘积矩模型中的严格分离，仍需对接标准高斯积分。两条矩阵球统计替换尚未完全形式化。
+[25 点图](reviewed/lean/Elimination/Certificate25.lean)和 [18 点图](reviewed/lean/Elimination/Certificate18.lean)的 Cholesky 最优性已通过内核核验。25 点图的最少填充方案至少需 759 次运算，全局最少为 742 次。[强正则图](reviewed/lean/Regular/ShortDimension.lean)的短初段维数定理也已通过。[三模型小样本分离定理](reviewed/lean/Measured/CounterTheorem.lean)已覆盖真实高斯积分和所有可测估计器。[两条矩阵球引理的进度](reviewed/lean/Measured/README.md)列明剩余假设。两条矩阵球统计替换尚未完全形式化。
 
 ## 查新和修订
 
