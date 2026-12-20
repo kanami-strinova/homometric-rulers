@@ -1,11 +1,11 @@
 # 两项统计证明的 Lean 复核
 
-2026 年 12 月 20 日。本包由 Codex 及并行进程完成。本目录补入 61 个模块，复编时同时使用 [Linear](../Linear) 与 [FinitePriors](../FinitePriors) 的 81 个已有模块。
+2026 年 12 月 20 日。本包由 Codex 及并行进程完成。本目录共 105 个模块，其中本轮新增 44 个，复编时同时使用 [Linear](../Linear) 与 [FinitePriors](../FinitePriors) 的 81 个已有模块。
 
 | 论文目标 | 结论 | 入口 |
 |---|---|---|
 | 三模型的“小样本分离” th:counter | 已从实际概率分布证明，风险对全部可测规则取下确界 | [counter](CounterTheorem.lean) |
-| 使用协方差观测 lem:fwd | 有条件地完成实高斯平滑、收缩与可测极限，尚缺协方差统计量的构造 | [pulled_hermite](PullSmoothing.lean) 与 [common_rule](ForwardLimit.lean) |
+| 使用协方差观测 lem:fwd | 有条件地完成实高斯平滑、收缩与可测极限，已得局部无偏规则的一致性，尚缺逆构造 | [pulled_hermite](PullSmoothing.lean) 与 [common_rule](ForwardLimit.lean) |
 | 使用平移观测 lem:rev | 给定满足展开条件的滤波多项式，可获得同一个可测无偏估计器和风险界。尚缺从原始统计量得到该多项式的证明 | [filtered_shift](FilteredShift.lean) |
 
 ## 一、三模型中证明了什么
@@ -34,15 +34,15 @@ $$
 - [组合分析](BranchNotes.md)和[校正级数](ConcreteSeries.lean)在明确的正交基、标签、矩阵和展开条件下给出总校正量至多 $R 2^{-\lfloor n/32\rfloor}$。[重新分组](FilterBridge.lean)按自由槽数累加。[反向估计](FilteredShift.lean)把满足 Expansion 的展开接到实际高斯积分，得到风险上界 $8R^2$。
 - [共同极限](ForwardLimit.lean)从一列已给定的可测规则得到同一个极限规则。它要求每个真实分布下有可求和的二阶矩控制和部分和的渐近风险界。
 
-**还未证明的关键步骤**包括复高斯及 Wishart 似然的 Gram 分解与逆构造、实际投影具有所需的基及交换对称展开、滤波和平移后系数与真实导数的对应。正向需构造服从上述控制的协方差统计量，反向需从任意允许的协方差估计器构造符合 Expansion 的同一个多项式。仅有这些条件定理，仍不能推出 lem:fwd 或 lem:rev。
+[本轮 44 个模块的详细核验](Kernel.md)补入了真实复高斯积分、散布多项式的局部完全性、共同规则的实际样本风险等式和张量投影的性质。仍需将逐阶似然系数接到置换算子及其谱分解，并实现正向逆构造与反向滤波的误差界。
 
 ## 三、复现
 
-从 reviewed/lean 目录运行下列命令。第一项核对文件，第二项重编全部 142 个相关模块。依赖与环境变量见[总说明](../README.md)。
+从 reviewed/lean 目录运行下列命令。第一项核对文件，第二项重编全部 186 个相关模块。依赖与环境变量见[总说明](../README.md)。
 
 ```text
 python -X utf8 Replay.py --inventory
 python -X utf8 Replay.py Measured
 ```
 
-[联合编译记录](../logs/Measured.txt)包含 268 项显式检查。对全部 1,381 个定理声明的公理扫描只见 propext、Quot.sound、Classical.choice。声明数包含自动生成项。母稿指纹见[清单](../sources.tsv)的 LinearRecovery-main 和 Priors 两行。
+[联合编译记录](../logs/Measured.txt)包含 362 项显式检查。对全部 1,703 个定理声明的公理扫描只见 propext、Quot.sound、Classical.choice。声明数包含自动生成项。母稿指纹见[清单](../sources.tsv)的 LinearRecovery-main 和 Priors 两行。

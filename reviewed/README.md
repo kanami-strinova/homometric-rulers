@@ -8,12 +8,12 @@
 
 [核验总表与复编方法](lean/README.md) · [本轮四项复核](lean/Results.md) · [稿件与命题对应表](lean/claims.tsv) · [编译汇总](lean/summary.tsv) · [文件散列](lean/SHA256SUMS.txt)
 
-同一目录收录 11 个编译组、376 个正式 Lean 源模块，另有一项独立的错误注入测试。[Measured](lean/Measured/README.md) 将 61 个新模块与两个原有组的 81 个模块联合复编，汇总去重。检查环境为 Lean 4.19.0，逐条核验表只覆盖选定稿件中列明的命题。
+同一目录收录 11 个编译组、420 个正式 Lean 源模块，另有一项独立的错误注入测试。[Measured](lean/Measured/README.md) 将 44 个新模块与 142 个已有模块联合复编，汇总去重。检查环境为 Lean 4.19.0，逐条核验表只覆盖选定稿件中列明的命题。
 
 | 研究方向 | 已核内容和边界 |
 |---|---|
 | 强正则图 | [实现定理](lean/Regular/MainProfile.lean)给出必要性、整数实现和有理基。[短初段维数公式](lean/Regular/ShortDimension.lean)已证。统一隔离阈值仍待核验。 |
-| 有限先验 | [Durfee 支撑](lean/FinitePriors/YoungFilter.lean)及[二项反演](lean/FinitePriors/YoungInverse.lean)已证。[校正级数](lean/FinitePriors/ShapeSeries.lean)给出条件界，两条实际统计替换仍缺表示论和概率推导。 |
+| 有限先验 | [Durfee 支撑](lean/FinitePriors/YoungFilter.lean)及[二项反演](lean/FinitePriors/YoungInverse.lean)已证。[校正级数](lean/FinitePriors/ShapeSeries.lean)给出条件界，[似然与估计器](lean/Measured/Kernel.md)已对接实际分布。两条替换仍缺逐阶识别、谱界和逆构造。 |
 | 风险反转 | [底尺组合与镜像](lean/Alternation/ExactPair.lean)和[有条件的增厚界](lean/Alternation/ThickStage.lean)已证。实际高斯组件和完整反转仍待核验。 |
 | 三模型比较 | [非高斯下界](lean/Linear/RankRisk.lean)覆盖均值、协方差与任意估计器。[小样本分离](lean/Measured/CounterTheorem.lean)已接通标准高斯积分。一般比较定理仍待核验。 |
 | Cholesky | [实图轨迹](lean/Elimination/Block25.lean)和[动态规划正确性](lean/Elimination/Solver.lean)已证。[两张图的内核证书](lean/external/README.md)已通过。未验证具体无限连通图族。 |
