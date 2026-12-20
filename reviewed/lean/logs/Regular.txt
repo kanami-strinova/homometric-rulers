@@ -233,5 +233,60 @@ a1f9e85c982cbca7ad474decd5804ba8964ffb3075ff6da04012d2a95527f4c7  ExactDirection
 'SRGAudit.Plant.Nec.rational_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
 96bf22bda4862345af1363c69cb7577acd89cccb17c194e9b748a47f8cef0786  MainProfile.lean
 'SRGAudit.Plant.Nec.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECKED 51 source modules, 442 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
-PASS Regular 51 modules, 156 distinct explicit checks
+7245ddbfa6f158be23a87920551724545cd0b253a390b05a9717ded362186d03  PrefixClasses.lean
+'SRGAudit.Plant.Prefix.pass_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+dec19d459eca253506d96299edf4a4d72aa710eed9eb2a0b588a0a649fb34c7d  ShortTypes.lean
+'SRGAudit.Plant.Short.orbit_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+df7de07fd2f3c558123d0ae4b89e1c728ede42847ef821114a1945af3e741f5c  PrefixAffine.lean
+'SRGAudit.Plant.Prefix.indep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+316339f97bfb23a048dc0d2e6a07e2049e31b671806b10f377865e8c682cf08a  PrefixPresent.lean
+'SRGAudit.Plant.Prefix.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Prefix.mult_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+2273d0f12b920e8bb0e4f79f0a58ea64da3dbdba7017340cbdf44a7c29762d7b  ShortElim.lean
+'SRGAudit.Plant.Short.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+562ad84cf64eca4db162dbe59802b31c8d4d8e5e6bcdafdc1a45271cab4ded85  ShortPlant.lean
+'SRGAudit.Plant.Short.no_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.planted_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+b8a3af634917e57829e5cc65978f6e3e0468b01b7d0d6fbce33f01f0f349ae8b  PrefixTransfer.lean
+'SRGAudit.Plant.Prefix.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Prefix.smaller_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+99a50c55f5dbffbdbd4788bdaf2e53107dd5e4c8627a71a2ff110cc213e6f829  ShortSigns.lean
+'SRGAudit.Plant.Short.full_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.phase_walsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+b46589e99c52d1a9551ddc55b0e29d19d4a2e8b39d2589ccaf5d6f38d182d590  PrefixReduce.lean
+'SRGAudit.Plant.Prefix.reduce_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Prefix.weighted_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+c52e7797865055fa4ee4620dbf009b85cc4e40d80001c0e5b05d51a3e858f737  ShortLow.lean
+'SRGAudit.Plant.Short.common_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ec7274670860b6467c58a71d163234cc218eea69dafe1914e5bab08b68c34f6a  PrefixComponents.lean
+'SRGAudit.Plant.Prefix.same_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Prefix.small_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+1e456eafcec43135e088b5a9557be3d3749a55135c7f378bf0f23423856258a3  PrefixInvert.lean
+'SRGAudit.Plant.Prefix.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Prefix.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+78b63765659d9ae52dc90cc8770cac78d8ab8fa9003fb561fa24d34974e52b14  ShortGate.lean
+'SRGAudit.Plant.Short.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+27a59f1cfb170ea84573525093fac2023adcae315bb1507d4d5140619fc18988  PrefixUpper.lean
+'SRGAudit.Plant.Prefix.prefix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Prefix.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+5a90df78a0775f67cbcf07dd6af51af8b0f11ecbe4cc5f83f7d2092d0afaac5e  ShortRows.lean
+'SRGAudit.Plant.Short.independent_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.select_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+9ee30590c158998a2ff3a64cb5278dff02b6a83029d2f7dcf40d15ab2448dc40  PrefixBound.lean
+'SRGAudit.Plant.Prefix.size_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Prefix.rational_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+c8a788464f86ef23c59ae2de940628bcfc60a7d6fcac98810f64f68bcb8e545e  ShortLower.lean
+'SRGAudit.Plant.Short.standard_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.size_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2adcba7e13df675d1cc849b99dc495611e9306a08c0852f7ea40b584ee738d98  ShortDimension.lean
+'SRGAudit.Plant.Short.index_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.max_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRGAudit.Plant.Short.shorter_initial_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 69 source modules, 540 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Regular 69 modules, 193 distinct explicit checks

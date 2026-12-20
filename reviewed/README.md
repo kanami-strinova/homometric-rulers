@@ -6,17 +6,17 @@
 
 ## 形式化验证
 
-[核验总表与复编方法](lean/README.md) · [五项复核](lean/five.md) · [稿件与命题对应表](lean/claims.tsv) · [编译汇总](lean/summary.tsv) · [文件散列](lean/SHA256SUMS.txt)
+[核验总表与复编方法](lean/README.md) · [本轮四项复核](lean/Results.md) · [稿件与命题对应表](lean/claims.tsv) · [编译汇总](lean/summary.tsv) · [文件散列](lean/SHA256SUMS.txt)
 
-同一目录收录 12 组、234 个 Lean 源文件。五组新增 71 个模块并从空目录重编，另外七组保留此前的源码和核验日志。检查环境为 Lean 4.19.0，逐条核验表只覆盖选定稿件中列明的命题。
+同一目录收录 12 组、315 个正式 Lean 源模块，另有一项独立的错误注入测试。四组新增 81 个模块并从空目录重编，另外八组保留此前的源码和核验日志。检查环境为 Lean 4.19.0，逐条核验表只覆盖选定稿件中列明的命题。
 
 | 研究方向 | 已核内容和边界 |
 |---|---|
-| 强正则图 | [实现定理](lean/Regular/MainProfile.lean)给出必要性、整数实现和有理基。采用较大的充分阈值，短初段的维数公式仍待核验。 |
-| 有限先验 | [Durfee 支撑](lean/FinitePriors/YoungFilter.lean)及[二项反演](lean/FinitePriors/YoungInverse.lean)已证。两条统计替换引理还需要表示论和概率部分。 |
+| 强正则图 | [实现定理](lean/Regular/MainProfile.lean)给出必要性、整数实现和有理基。[短初段维数公式](lean/Regular/ShortDimension.lean)已证。统一隔离阈值仍待核验。 |
+| 有限先验 | [Durfee 支撑](lean/FinitePriors/YoungFilter.lean)及[二项反演](lean/FinitePriors/YoungInverse.lean)已证。[校正级数](lean/FinitePriors/ShapeSeries.lean)给出条件界，两条实际统计替换仍缺表示论和概率推导。 |
 | 风险反转 | [底尺组合与镜像](lean/Alternation/ExactPair.lean)和[有条件的增厚界](lean/Alternation/ThickStage.lean)已证。实际高斯组件和完整反转仍待核验。 |
-| 三模型比较 | [非高斯下界](lean/Linear/RankRisk.lean)覆盖均值、协方差与任意估计器。风险比还需两项高斯上界。 |
-| Cholesky | [实图轨迹](lean/Elimination/Block25.lean)和[动态规划正确性](lean/Elimination/Solver.lean)已证。三个最优值只有[外部计算](lean/external/README.md)记录。 |
+| 三模型比较 | [非高斯下界](lean/Linear/RankRisk.lean)覆盖均值、协方差与任意估计器。[乘积矩形式的严格分离](lean/Linear/Nonvacuous.lean)已证，尚缺标准高斯积分的对接。 |
+| Cholesky | [实图轨迹](lean/Elimination/Block25.lean)和[动态规划正确性](lean/Elimination/Solver.lean)已证。[两张图的内核证书](lean/external/README.md)已通过。未验证具体无限连通图族。 |
 
 ## 较早的形式化记录
 

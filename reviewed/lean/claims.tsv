@@ -1,6 +1,6 @@
-﻿稿件	行	环境	标签或序号	核验状态	入口	核验范围
+稿件	行	环境	标签或序号	核验状态	入口	核验范围
 SRG	66	thm	th:real	已证对应命题	Regular/MainProfile.lean	任意 k ≥ 4 的必要条件、整数方向实现、同一基图上的有理基。维数用唯一展开表述，充分阈值较大。
-SRG	75	thm	th:dim	部分	Regular/RationalBasis.lean	只覆盖 r=k−1。较短初段的乘积项和维数尚缺。
+SRG	75	thm	th:dim	已证对应命题	Regular/ShortDimension.lean	任意 0 ≤ r < k 的仿射维数上界及充分大二幂参数下可达性，按有理仿射独立定义。
 SRG	144	lem	lem:iso	部分	Regular/Planting.lean	只证明固定有限个指定同阶块的构造所需条件，未核验稿件的统一阈值及全部外部支撑的排除。
 SRG	207	thm	th:alg	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 SRG	239	thm	th:pois	未逐条认证		可能已用另一条证明绕开，未认定本条已证
@@ -43,8 +43,8 @@ Priors	179	lemma	lem:pilot	未逐条认证		可能已用另一条证明绕开，
 Priors	228	lemma	lem:compress	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 Priors	290	corollary	cor:one	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 Priors	301	proposition	prop:tail	未逐条认证		可能已用另一条证明绕开，未认定本条已证
-Priors	376	lemma	lem:fwd	部分	FinitePriors/YoungInverse.lean	行截断的组合反演和支撑界。矩阵替换本身未证。
-Priors	382	lemma	lem:rev	部分	FinitePriors/YoungFilter.lean	列截断的组合反演和支撑界。矩阵替换本身未证。
+Priors	376	lemma	lem:fwd	部分	FinitePriors/ShapeSeries.lean	行方向组合、张量收缩与条件校正级数界。缺实际投影、似然及统计替换。
+Priors	382	lemma	lem:rev	部分	FinitePriors/ShapeSeries.lean	列方向组合、给定分支条件的张量估计与校正级数界。缺具体表示恒等式和统计替换。
 Priors	568	lemma	lem:durfee	已证对应命题	FinitePriors/YoungDurfee.lean + FinitePriors/YoungWidth.lean	按逐格增长路径定义标准表。支持任意 m，列截断采用共轭形。不包含解析投影的识别。
 SparseMean-main	75	theorem	thm:main	部分	AllMean/Unified.lean	协方差有界、均值依赖分布、严格稀疏类的全样本下界
 LinearRecovery-main	78	theorem	th:tri	未逐条认证		可能已用另一条证明绕开，未认定本条已证
@@ -53,7 +53,7 @@ LinearRecovery-main	116	theorem	th:g	未逐条认证		可能已用另一条证�
 LinearRecovery-main	172	lemma	le:pilot	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 LinearRecovery-main	188	lemma	le:coef	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 LinearRecovery-main	270	proposition	pr:entropy	未逐条认证		可能已用另一条证明绕开，未认定本条已证
-LinearRecovery-main	286	theorem	th:counter	部分	Linear/RankRisk.lean	实际二进制随机秩抽样、有限样本均值与协方差、任意估计器平方风险下界。高斯上界、完整比值和渐近推论未证。
+LinearRecovery-main	286	theorem	th:counter	部分	Linear/Nonvacuous.lean	有限均值下界、非空乘积矩模型上的严格分离，两种观测有统一估计规则。标准高斯积分的对应未证。
 ToeplitzRisk-main	87	theorem	th:main	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 ToeplitzRisk-main	117	theorem	th:transfer	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 ToeplitzRisk-main	146	lemma	lem:chaos	未逐条认证		可能已用另一条证明绕开，未认定本条已证
@@ -63,5 +63,5 @@ ToeplitzRisk-main	295	theorem	th:step	未逐条认证		可能已用另一条证�
 ToeplitzRisk-main	339	theorem	th:subset	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 ToeplitzRisk-main	373	theorem	th:local	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 Sumsets	1	研究笔记	主结论	部分	Sumsets/Main.lean	两个极限和两条构造下界。傅里叶上界有前提
-Elimination	1	研究笔记	主结论	部分	Elimination/Solver.lean + Elimination/Block25.lean	实图两条消元轨迹、三连通、端口、DP 正确性及最优性的等价判据。缺三个值的 Lean 计算证书及具体长链。
+Elimination	1	研究笔记	主结论	部分	Elimination/Certificate25.lean + Elimination/Certificate18.lean	两张实际图的三项计算证书和最优性、25 点图三连通及 759/742 比值均已证。具体任意长链未证。
 Alternation	1	研究笔记	主结论	部分	Alternation/Bands.lean + Alternation/ThickStage.lean	已证完整底尺的乘积与镜像、给定条带的点对传递和条件增厚稳定性。实际统计组件、底尺植入及高斯假设尚缺。

@@ -59,5 +59,78 @@ efeb51a321f78d3d89c46649d0ec54617aec5ce073dfd90391e034289b7c8fbb  OneRow.lean
 'LinearCode.Law.obs_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
 f2d76a5ff5fc9dec137502f1bc89491d12079c5e882e1f0795d7dc932f8f4f41  RankRisk.lean
 'LinearCode.Law.rank_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECKED 20 source modules, 178 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
-PASS Linear 20 modules, 37 distinct explicit checks
+14d354c0f4d14af0eca8dc96f4f4d6f37f76e4052a29608f04731b4f8a399ab7  GaussianPoly.lean
+'LinearCode.Gauss.Part.ibp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.Part.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+4596bc1fa1a41362b037969e99778a991aaf3b4d564962758e3e616e4d17c9dc  GaussianStein.lean
+'LinearCode.Gauss.score_ibp' depends on axioms: [propext, Classical.choice, Quot.sound]
+3f0431f81bca27c3f5553eeb71b2c29e2a38d656059f99eb26de888cb1fb2b4d  GaussianMoment.lean
+'LinearCode.Gauss.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+efbeaa8c39f6d64fbe81a890703ca9c25d72797e6a12a35d34a29a356dfdcb04  GaussianMaximum.lean
+'LinearCode.Gauss.major_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+f3c5b834ec87f22d0236ed337b1dbd308ecb3474b8c5816874974f8aae5158c6  GaussianHull.lean
+'LinearCode.Gauss.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+bd6c3907405b185046737e1af43c2151f11388d7ff9df4c495808aa218486f32  GaussianGreedy.lean
+'LinearCode.Gauss.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+d3386d29f2eaede2b1d152559738a1e58088816f73cdbf7e627559e6e9322b54  GaussianProject.lean
+'LinearCode.Gauss.prox' depends on axioms: [propext, Classical.choice, Quot.sound]
+ef1b13c6e4ca8101ca27fdde439bcc8ca5ba1a3c914cbc81333f389c046f9861  GaussianData.lean
+'LinearCode.Gauss.stat_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.weight_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+f0794a2758510ea6ad4081b53b8aaf55412d69fc8285e6bb7fcf371146198305  GaussianUpper.lean
+'LinearCode.Gauss.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b80a2152bf2029f819fe96e53419b37ee15ceaebefcb28fed2afa5886a70b4b  GaussianRank.lean
+'LinearCode.Gauss.vertex_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+d4745b57e88d3af2f67404a5c2a9a44e85536c3242d2179eccbb96de1cefc87c  GaussianZero.lean
+'LinearCode.Gauss.contains_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+bc91d078cf6572da9155b7c9e75f90207668be3cb68bff22a42325ebfbf1a044  GaussianModels.lean
+'LinearCode.Gauss.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba8d2f0168b2124ae0932b945d7c11354f9f8441dec09bc1fc71653990cff025  GaussianPieces.lean
+'LinearCode.Gauss.Piece.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+b53a184b3e824dfc18d5fb64d2cb78d6b524516ef31eeed50a3616a4dc132d02  GaussianThreshold.lean
+'LinearCode.Gauss.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.floor_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.floor_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.floor_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+71cd27c596a4f0ea757384be5cd8ce3f34ab5f1e786897898ea7837a18658aa4  GaussianExpectation.lean
+'LinearCode.Gauss.Null.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.Upper.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+8523882682a392caa7a28862d517e1efd23dd35994fda9391b57d20e76e619bb  GaussianTriple.lean
+'LinearCode.Gauss.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+9eac9edca5dea8cad698fc820d5df61caecc6a004b50795240a96b1b83273a55  GaussianMinimax.lean
+'LinearCode.Gauss.mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.normal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+3747ef0da03bfeb72cc6f3bc024a05c0e2d68535da2e5be829b6d25e1deee4b9  OneDefs.lean
+
+b741d6b695e3b431e0638b30838dcdc381dd3c2d91ca8615c72a6f82580b4e6d  Tends.lean
+'LinearCode.Gauss.Approx.Tends.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.Approx.Tends.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+98c1866568ecdf7f92560eae7f28ec9eec47d62fae647b63b5e8361597b4b3e9  GaussianDivergence.lean
+'LinearCode.Gauss.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+af7722ff8ab4226c1cbf7cab8be5a31f4133ba173ee4426d04e67cd61bdd5ff8  Iterate.lean
+
+56ea71e8a517158463feb6d90d42ab5887aaf0ef28a005e32924ddb54592da2d  ScalarFlip.lean
+'LinearCode.Gauss.Approx.mix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.Approx.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.Approx.odd_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+6a599e7cbccf19657ac45399afd7403925f2c0bd93c8adcf4c5e5e02352f5536  Conservative.lean
+'LinearCode.Gauss.rule_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.strict_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.strict_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+5598d88987fc0549a665ec8af3ef33ea2f0ccc9b8d03067aa7276082b4df8f7e  ProductLaw.lean
+'LinearCode.Gauss.Lift.lift_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.product_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+583542ab34eb602a0c5ad784b7ccfc313b0304c187beec0a3ea83255cecaf1b7  ScalarApprox.lean
+'LinearCode.Gauss.Approx.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+cce8d89b9cd39bb1ec6f05597640830a4e4a247c38d6419d1a2f1e35ee204cf7  OneFunctional.lean
+'LinearCode.Gauss.one_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.one_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+70196af7d9ed63b292a8d389a8297d3394f17f6c07ca2a50b9c5b511f4124fad  ScalarContract.lean
+'LinearCode.Gauss.Approx.finite_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f27779aa203dda950be057edf8d1d71d7fa25c888f941f9a8cebebd3f65ed3b  Nonvacuous.lean
+'LinearCode.Gauss.product_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCode.Gauss.uniform_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 48 source modules, 432 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Linear 48 modules, 80 distinct explicit checks

@@ -57,13 +57,58 @@ e79a69b4f363a8049903ceb9ca352e572e1d0a36f617d9dd9eff36f063d23f4e  PathCounting.l
 f724c3609e4aab0a3a44a735876306709854f2d8bf0190b41157e2c44419c337  YoungBounds.lean
 'PriorCheck.Walk.count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriorCheck.Walk.coeff_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+f5488a02f3546d647ccb6864ddf5a829bc5c2a55af084d48fba56f396db22efa  ShapeGen.lean
+'PriorCheck.Shape.geometric_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 b1d0b1f91f41a2e560e9a288304aa8b6b53beaaf666699965add405c1a19efd7  YoungInverse.lean
 'PriorCheck.Walk.filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+a45ff9f1bbe660fd44a321f77195d3b746938503503e9576b52324785984f461  ShapeBag.lean
+'PriorCheck.Shape.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 31c4652e46570a571f8681a050a57e4735380f11a2dfa908600ec6953068a124  YoungWidth.lean
 'PriorCheck.Walk.durfee_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+405d5c0d34726e20033fe844429a6cae9ce95277d7d5b5ed14d9adbf9a832a0f  ShapeSchur.lean
+'PriorCheck.Shape.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.schur_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 4b566a1f9260e381ec6d381d193537a0a085973df71e813a90743309339b0f08  YoungFilter.lean
 'PriorCheck.Walk.both_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriorCheck.Walk.width_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriorCheck.Walk.high_support' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECKED 17 source modules, 235 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
-PASS FinitePriors 17 modules, 36 distinct explicit checks
+cc28ecb999041699f445fc534323887baee4fc9d04068b8a8ee9bb1c365ea130  ShapeGrowth.lean
+'PriorCheck.Shape.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+e211872be8c69e9861a2ee63cab9559d227070b5ccfdc16542c1c8903f9fca0c  ShapeCodes.lean
+'PriorCheck.Shape.decode_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.code_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+50d992cd121a652be9d4593de09a49af171f09c978fc55b2ca64515b00de7406  ShapeTensor.lean
+'PriorCheck.Shape.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+a921408c90dbf9b9af387c634660df1193231d274e0aed19d918c8d1285e1c88  ShapeCount.lean
+'PriorCheck.Shape.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+7c4425bf3e5ab2b1280d6fda66c728d1e5731e76a08081c22b4286f9617223d1  ShapeWeighted.lean
+'PriorCheck.Shape.row_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.width_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+8abdd5b0d7b0057ddea7212dcc08ab422f3b636415134ea11d2e8c25fdb5c6c6  ShapeTerm.lean
+'PriorCheck.Shape.row_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.width_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+7a3d20c568730363aefcc6810864e872ec485aba8515507fcf29bd81423687c7  ShapeEstimate.lean
+'PriorCheck.Shape.both_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+5c404e58f0af727c3998a9757a9f679bf82617f5f560c5e258c7ef5e4e371ec2  ShapeTail.lean
+'PriorCheck.Shape.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+8b704bfcfdddeb8c2ce2efa7983c2ce513a81d55ca4e5b3a85650c82242422a4  ShapePolynomial.lean
+'PriorCheck.Shape.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+1b39775d971ae8e65639dea26e3b2db98a49dd19072460671b8520270212dd32  ShapeConvolution.lean
+'PriorCheck.Shape.limit_of_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+2c01f3718a691f5b87421236bf516fdd18d38b695ced1771d1c444f3c34fa557  ShapeSeries.lean
+'PriorCheck.Shape.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+490a108320803d3763fd2c3e8f2ac241ee9199c62f66c23419d3c1d9d430a11f  ShapeGram.lean
+'PriorCheck.Shape.Moment.exact_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.Moment.rule_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.Moment.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.Moment.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+99b9eae00e39e0c668d458b3e43931952df89ef57cb9894f4975be05a8213363  ShapeRisk.lean
+'PriorCheck.Shape.vector_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Shape.risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 33 source modules, 401 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS FinitePriors 33 modules, 65 distinct explicit checks

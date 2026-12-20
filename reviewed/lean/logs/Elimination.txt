@@ -71,5 +71,113 @@ e7ff5d9cef027229d09a3604f583c1802687c265e4948a74948f7a2f0eed62bf  Bellman.lean
 'Chol.Bellman.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Chol.Bellman.row_read' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Chol.Bellman.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECKED 25 source modules, 377 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
-PASS Elimination 25 modules, 38 distinct explicit checks
+271bf8f13aceb4fe1c09d91bdb1abb03fca0b08a20dc5d72fed4355f7a37b91b  Slice.lean
+
+53c04c2a77d00750802c7fb1c1c3836fa4537cc04ceaee9eb5374d8c66816718  LabelData.lean
+
+ba317a6c8be6a5977983625a96e92205ef0ee6408ad1bd3af9f04929154d1ca9  SliceArithmetic.lean
+'Chol.Packed.read_times' depends on axioms: [propext, Quot.sound]
+'Chol.Packed.bad_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+24e2d7664abb61f21ade60d4f9533eced6fb1a1381c72b9d722e214b0b4b9501  Blocks0.lean
+'Chol.Packed.chunk0' depends on axioms: [propext]
+'Chol.Packed.chunk1' depends on axioms: [propext]
+'Chol.Packed.chunk2' depends on axioms: [propext]
+'Chol.Packed.chunk3' depends on axioms: [propext]
+'Chol.Packed.chunk4' depends on axioms: [propext]
+'Chol.Packed.chunk5' depends on axioms: [propext]
+'Chol.Packed.chunk6' depends on axioms: [propext]
+'Chol.Packed.chunk7' depends on axioms: [propext]
+172e82d0d6aebe501213a66f30c46acfa7b6507696473cd88d0bc1fdb68a9f15  Blocks1.lean
+'Chol.Packed.chunk8' depends on axioms: [propext]
+'Chol.Packed.chunk9' depends on axioms: [propext]
+'Chol.Packed.chunk10' depends on axioms: [propext]
+'Chol.Packed.chunk11' depends on axioms: [propext]
+'Chol.Packed.chunk12' depends on axioms: [propext]
+'Chol.Packed.chunk13' depends on axioms: [propext]
+'Chol.Packed.chunk14' depends on axioms: [propext]
+'Chol.Packed.chunk15' depends on axioms: [propext]
+0e6f8c60cf1b4f7d3f0abeedd59425f28f37da8c5758a7da978845d15abe9a02  Blocks2.lean
+'Chol.Packed.chunk16' depends on axioms: [propext]
+'Chol.Packed.chunk17' depends on axioms: [propext]
+'Chol.Packed.chunk18' depends on axioms: [propext]
+'Chol.Packed.chunk19' depends on axioms: [propext]
+'Chol.Packed.chunk20' depends on axioms: [propext]
+'Chol.Packed.chunk21' depends on axioms: [propext]
+'Chol.Packed.chunk22' depends on axioms: [propext]
+'Chol.Packed.chunk23' depends on axioms: [propext]
+cba4cc14d7a76d7b30c3371015b6fcd9f0d289471c7d0d84114c02ca1576a64e  Blocks3.lean
+'Chol.Packed.chunk24' depends on axioms: [propext]
+'Chol.Packed.chunk25' depends on axioms: [propext]
+'Chol.Packed.chunk26' depends on axioms: [propext]
+'Chol.Packed.chunk27' depends on axioms: [propext]
+'Chol.Packed.chunk28' depends on axioms: [propext]
+'Chol.Packed.chunk29' depends on axioms: [propext]
+'Chol.Packed.chunk30' depends on axioms: [propext]
+'Chol.Packed.chunk31' depends on axioms: [propext]
+6839f251dfa101c2219cbdcdf1a48c00cc8a40e6c9fdaee6ad4cb064a8fc06a3  Blocks4.lean
+'Chol.Packed.chunk32' depends on axioms: [propext]
+'Chol.Packed.chunk33' depends on axioms: [propext]
+'Chol.Packed.chunk34' depends on axioms: [propext]
+'Chol.Packed.chunk35' depends on axioms: [propext]
+'Chol.Packed.chunk36' depends on axioms: [propext]
+'Chol.Packed.chunk37' depends on axioms: [propext]
+'Chol.Packed.chunk38' depends on axioms: [propext]
+'Chol.Packed.chunk39' depends on axioms: [propext]
+b7025237a1f3bb84274401b59631fb7672eda15de143a6a0726d35a51fe14789  Blocks5.lean
+'Chol.Packed.chunk40' depends on axioms: [propext]
+'Chol.Packed.chunk41' depends on axioms: [propext]
+'Chol.Packed.chunk42' depends on axioms: [propext]
+'Chol.Packed.chunk43' depends on axioms: [propext]
+'Chol.Packed.chunk44' depends on axioms: [propext]
+'Chol.Packed.chunk45' depends on axioms: [propext]
+'Chol.Packed.chunk46' depends on axioms: [propext]
+'Chol.Packed.chunk47' depends on axioms: [propext]
+7a620eebfe3619c1d16b9d76715ca6d2442eb7d04c08f4c0ac9269c705be1dfe  Blocks6.lean
+'Chol.Packed.chunk48' depends on axioms: [propext]
+'Chol.Packed.chunk49' depends on axioms: [propext]
+'Chol.Packed.chunk50' depends on axioms: [propext]
+'Chol.Packed.chunk51' depends on axioms: [propext]
+'Chol.Packed.chunk52' depends on axioms: [propext]
+'Chol.Packed.chunk53' depends on axioms: [propext]
+'Chol.Packed.chunk54' depends on axioms: [propext]
+'Chol.Packed.chunk55' depends on axioms: [propext]
+29a69a69dba2ac64ae2c06f7a58107a57ae5c728e5035a893f9494832645c338  Blocks7.lean
+'Chol.Packed.chunk56' depends on axioms: [propext]
+'Chol.Packed.chunk57' depends on axioms: [propext]
+'Chol.Packed.chunk58' depends on axioms: [propext]
+'Chol.Packed.chunk59' depends on axioms: [propext]
+'Chol.Packed.chunk60' depends on axioms: [propext]
+'Chol.Packed.chunk61' depends on axioms: [propext]
+'Chol.Packed.chunk62' depends on axioms: [propext]
+'Chol.Packed.chunk63' depends on axioms: [propext]
+f28c0c3311ba5ea5808866920ab190a39ca79d824ae72d1f4936567db9fe145d  SliceMask.lean
+'Chol.Packed.mask_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.Lane.flags_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.Lane.addlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b2c64859991623c7d10397d373b7aa994890ee3b34cb9042371a36954fb7c81  SliceGraph.lean
+'Chol.Packed.Lane.degree_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.Lane.read_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+13bc79c230b96122948459ab50def474569262061d4f335d1e1d9e782a32be12  SliceSound.lean
+'Chol.Packed.Lane.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.all_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+7d341a45b9b8828f47e96c1ddd9e19ca7abebbe748e7fd97dc4a35104826a2ff  ExactValues.lean
+'Chol.Packed.initial' depends on axioms: [propext, Quot.sound]
+'Chol.Packed.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+a49da3cb11273702501a2c57be715945a14261c9ad1e910319abf4ee17f4e028  SmallData.lean
+'Chol.Packed.Small.full18' depends on axioms: [propext, Quot.sound]
+c31721315467dcd118908d9bbd79997093155ac4d77e073fa3137b010ea5037d  Certificate18.lean
+'Chol.Packed.Small.parameters18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.Small.conflict18' depends on axioms: [propext, Classical.choice, Quot.sound]
+ff7e950b7ad8be94889243955a192bb770b48d73dee05e07c6d83f886f36cfbf  ExactRatio.lean
+'Chol.Packed.ratio_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+1334f012d321be71ad19c66023048a076fe16ca9fe5233ee46faf22b07974250  Certificate25.lean
+'Chol.Packed.checked25' depends on axioms: [propext]
+'Chol.Packed.base25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.values25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.frontier25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.exact_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chol.Packed.conflict25' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECKED 44 source modules, 649 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Elimination 44 modules, 125 distinct explicit checks
