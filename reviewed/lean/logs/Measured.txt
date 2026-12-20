@@ -162,6 +162,107 @@ f0794a2758510ea6ad4081b53b8aaf55412d69fc8285e6bb7fcf371146198305  GaussianUpper.
 'LinearCode.Gauss.both' depends on axioms: [propext, Classical.choice, Quot.sound]
 d4745b57e88d3af2f67404a5c2a9a44e85536c3242d2179eccbb96de1cefc87c  GaussianZero.lean
 'LinearCode.Gauss.contains_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+f1b02f4d0bf23b7a0d801a6a3387af3a2e44b3d626c9636f7e9d36483e8657b3  GramBase.lean
+'PriorCheck.Gram.coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Gram.anKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Gram.anAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+f1e743e72929ad988e5f62def26cefa57e796eb170d35fbff639239bf538fd7b  GramDifferential.lean
+'PriorCheck.Gram.deriv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Gram.aux_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+434c4e7d1964520e3281d82c0abf8cac7d12f1d56b4efa5a22880021e31348ba  GramExtend.lean
+'PriorCheck.Gram.paired.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2a1f6286d2d01afeee243da78e44fce0c2f70e1e6455528657c5ee83973900da  GramFinite.lean
+'PriorCheck.Slot.hermSpan_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.symAverage_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.symAverage_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+a26795e992d60ddd9d537997577e84c37d8ea5ea611b7c7483e75b089bb93ad2  GramHermitian.lean
+'PriorCheck.Slot.hermSpan_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+b4fad5db569b09ec2ed99ad9663ee3352574fbfe0b35faa3a7ffa3bb4c5798fd  GramJet.lean
+'PriorCheck.Gram.jet_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Gram.jet_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+773f2966b4fac094b6e5026b50bf0c0b1500003a02465151c1bcb830a006a466  GramOrbit.lean
+'PriorCheck.Slot.symmetric_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+dd9011d355f7c3cf3d4015a95e87620328151ff4f55ea3e419da1c5a0583ff9e  GramPreimage.lean
+'PriorCheck.Slot.finite_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+7e90b9c5e57fc23566465eb3b129f02ed6d50933751e1dce82ac3ce55a213e08  GramProjection.lean
+'PriorCheck.Slot.symProj_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.symProj_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+d8f336a995efa35e77f73be722bb4da9d010528843f2a885e92d1e6d9135f3da  GramReal.lean
+'PriorCheck.Slot.hermSpan_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+e074e3fa2e4ee499ff8a85d7e351b5375543b79f18add35908313346d0742fb0  GramScaling.lean
+'PriorCheck.Gram.jet_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Gram.scalar_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+43c8d3a800139f85d0e0d045a473d23a375e7520f353e0909d9609bd3bf720ed  GramSeries.lean
+'PriorCheck.Gram.jet_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+1f1b03c4db1816787d9bfc1cc3adc69d2399705c13a91cdcb40701259dc227bd  GramShift.lean
+'PriorCheck.Gram.iterated_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+392f8299031337733de9833208e3929f01222a35c3a4eab4fcf221ea3e9e3bd3  GramSlope.lean
+'PriorCheck.Gram.paired.slope_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+5ecb6394f5f44cbb9bce8fb6a26a5e1f74461a64001949eb1c3736623c1d0633  GramSpan.lean
+'PriorCheck.Slot.hermSpan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.gram_hermSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.project_hermSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+dc277ccbbf73bb448d0db49a7b8e568e369fc97d12b92729e209a08a6cea1978  GramTrace.lean
+'PriorCheck.Gram.aux_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Gram.coeff_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+f6ac5dccbb3fa9e80ce6d4cafb51c4c49fac1dfcbf9ad99eec30434acd1db03e  InverseBound.lean
+'PriorCheck.Inverse.observed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.inv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.by_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+87ec9b8652a10b0992e7159cfd9a1b832203bdfab45443b89e88a3cdc8144468  InverseComponents.lean
+'PriorCheck.Inverse.Components.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.Components.local_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+bb2b354a7dc5f55097b6b01c6bb7f4e33a70aa84a37dbe68903bdf43b91f3a87  InverseFinal.lean
+'PriorCheck.Inverse.frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.real_estimator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+9b1918171de6f97bf2c153b6c259830710647e72748371193129157d67d4f51d  InverseFrame.lean
+'PriorCheck.Inverse.basis_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.likelihood_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+821e3ade6b2b504bbec8977e19a35a12de3f508e9bffa659236a5a29b66fa847  InverseHilbert.lean
+'PriorCheck.Inverse.lvec_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.vec_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.lvec_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.lvec_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+36e4a248627a951cf915ef6170e79938169a7b17b62547f152452ff232de1321  InverseJet.lean
+'PriorCheck.Inverse.score_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.score_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.basis_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.basis_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+35eca70e0867a8c0c489e6dd0af37c72d2858bbaee143da4c5fad368a209a3a7  InverseLocal.lean
+'PriorCheck.Inverse.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.estimate_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+aec571ef44b82895617e6722ed2d204b6924bed871a572aa71ade7d16a881103  InverseLower.lean
+'PriorCheck.Inverse.lower_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.by_degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.real_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+3a574a70289afa892bd8940e3e370ce9674d768df6aac2041d381f133f4aabe2  InverseMoment.lean
+'PriorCheck.Inverse.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.shifted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+54e226ca70f9359cfd1fd4c2ab08b83fe381c86a3d0a8eb474633aa0c6cae49a  InverseObserved.lean
+'PriorCheck.Inverse.local_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.observed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+e0993c7f40842df4c33515cdf565c3e16d7c3eadaf3720bf5178c7a9b009822a  InverseRay.lean
+'PriorCheck.Inverse.ray_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.fixed_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+950086c88ace08471c42039351e89e1827e2ce10ec6cb1323607296a2f54ad55  InverseReal.lean
+'PriorCheck.Inverse.components_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.components_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+a05e43aed80bca7360723dfb5de4832a81d49e0e9bd328ca0ed592f95b4dd71f  InverseResidual.lean
+'PriorCheck.Inverse.realData_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.residual_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.residual_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+e81a3e89566b1e499caa3a828140006dd2230d2c6f7ba48ac853087691820017  InverseTransfer.lean
+'PriorCheck.Inverse.map_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.map_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.frame_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+d782e9379d8fc38c9dea4df47b01780485e24a169a87f09b09583f74646ebb18  InverseWhite.lean
+'PriorCheck.Inverse.transport_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.transport_scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Inverse.pull_scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
 af7722ff8ab4226c1cbf7cab8be5a31f4133ba173ee4426d04e67cd61bdd5ff8  Iterate.lean
 
 83eb0b86d1326c71de201945ef05b40302ff28e5ec7e09fafab484d3db9fe60a  LRRows.lean
@@ -404,6 +505,63 @@ b3eb716c2c53036ad9589b2e7764bbaee8522f7747996a092ae4871ef0e8811e  SlotSym.lean
 97ba0fe6d418418e9c5d44c3d0971f7e66afc4003a0bd74f9d17bba5a9cc4b08  SmallSample.lean
 'LinearCode.Gauss.Normal.finite_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LinearCode.Gauss.Normal.small_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+8f614dd857fa8c4d42d52d5f0698f9829a16ee61b04f71a53786100f2c376a98  SpectrumAction.lean
+'PriorCheck.Slot.raw_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.raw_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+18f91b0992190507ace4d3cf88825479bec6254880b68640953e2282ec8be908  SpectrumBounds.lean
+'PriorCheck.Slot.lower_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.upper_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+1d90273bfcdec2871de57bba5e73a4ee78b8cd309d42e16af4656a110e266566  SpectrumBridge.lean
+'PriorCheck.Slot.gram_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.gram_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.gram_contracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+295d17a84b302f4a0078fa114abc9440d90c04af33676a99d3832ba9ebbb74f9  SpectrumContract.lean
+'PriorCheck.Slot.image_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+c097ac8f2e1f0005d53584c7b9bcdc511ef483d3802b22e257e858abc4e0e2a1  SpectrumCut.lean
+'PriorCheck.Slot.raw_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+f8200fd458366d96fd429bedb8e7961d677d19fd84c9bc0a95804e9cfd0840e1  SpectrumDual.lean
+'PriorCheck.Slot.signedCoeff_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.signedCoeff_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.signedCoeff_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.signedCoeff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+0f1e6768851dce6ac89db508a7a876acda052674fe19c83199e96098ad6f6a3b  SpectrumFactors.lean
+'PriorCheck.Slot.factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.gram_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+b2427eafb0482dabda6bd9f2fde339ca0d2e9f5ba6d3641f51947abb88aa1f17  SpectrumForms.lean
+'PriorCheck.Slot.gram_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.lower_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.upper_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+79bebc2565644e02693c109edf840e489b287ed8f4ae3e512da4347d5ce8fd7c  SpectrumInclusion.lean
+'PriorCheck.Slot.range_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+8610268674389b417fbf0076ae890d3777d2665540915a0074410c4a11d03ea5  SpectrumInsert.lean
+'PriorCheck.Slot.colouring_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+718a42fd19812b138abd6107cac4c6ce8e077adbae5f06f3ae4ea6d8b72d3ec7  SpectrumInverse.lean
+'PriorCheck.Slot.inverse_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+f1eec237b947360b643de9d18b343cb5ace5ba30414669048edcfb7307270781  SpectrumJoint.lean
+'PriorCheck.Slot.chain_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.chain_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+880202be2f99a7dd96b97c8327586efa5049d8f15412909a0de3315872ecf68e  SpectrumJucys.lean
+'PriorCheck.Slot.jucys_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.jucys_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.raw_insert_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+384b2dc339f9e4ab9d3f47355521ca0a9ea7df948c1f4e72812d77288c229edc  SpectrumKernel.lean
+'PriorCheck.Slot.image_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.inverse_after_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+b7cf67bf075ed956558df0169e0649959406beefa507a20811aea6b0611f5364  SpectrumPositive.lean
+'PriorCheck.Slot.raw_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+63cff3c564a23b85520b902351fecf295e76046c7c1d556db2a11fc5ab02ce22  SpectrumProduct.lean
+'PriorCheck.Slot.raw_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+13f81f3d89a1a12508c2fd8608569d11a8540ef84c93be6e800a71ac7f75c15e  SpectrumRange.lean
+'PriorCheck.Slot.range_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.keeps_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+385e8a38ec2c0b8d6bf256030ce1c8ad67ad5d98c6d08814b429379621ae0e08  SpectrumResolve.lean
+'PriorCheck.Slot.resolve_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.split_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+1be204cf28ecabd7d312623aecbc57edaa52a1364732871e66357168be5fa1d7  SpectrumSplit.lean
+'PriorCheck.Slot.split_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+3f1c38bc25f70d2ae6f8ee3d333ff0571f1be0e615e80d652145e101d28e313d  SpectrumStable.lean
+'PriorCheck.Slot.stable_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.Slot.image_nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
 324d1c0669750d89c106841e898527c103fbce221bc2b4fd58ea1c72b5ec9457  StatCov.lean
 'PriorCheck.Stat.real_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriorCheck.Stat.real_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -458,6 +616,60 @@ b741d6b695e3b431e0638b30838dcdc381dd3c2d91ca8615c72a6f82580b4e6d  Tends.lean
 c89e73e1204c380252081a57361d0056977d58d77112e31bc8390479a601a6a8  TensorPull.lean
 'PriorCheck.Wick.pull_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PriorCheck.Wick.pull_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+e9b6449ebbde5dda5cf7419f47ab28484c1eb258f92e6631a82d4256c74d864d  TraceCoefficient.lean
+'PriorCheck.TraceGram.coefficient_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.coefficient_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.hermitian_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+04b6191265b211f008993a8dc321fcd6d22da653851e70faa933049575beebed  TraceComponents.lean
+'PriorCheck.TraceGram.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+5314929fe533c1240bab62e4a9844457bcec924650f49fd4d323b600b6d37021  TraceEdge.lean
+'PriorCheck.TraceGram.step_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.marked_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+de822534aafd84eed1fd22f83cbe25d7feb275a75ff2ca9a991f5f2199553bbd  TraceFactor.lean
+'PriorCheck.TraceGram.inverse_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+f42e98af84a2bd8615894fdaf252b250b5e14cb0b1ec453178d5265b95c5c706  TraceForward.lean
+'PriorCheck.TraceGram.finite_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.signed_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+201304e5e8bb74250ae4190248816df043da0ebc78aac3ab850288047ad684ce  TraceFrame.lean
+'PriorCheck.TraceGram.packet_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.packet_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+5021ba7edc8ea621091d5f1c091f3f2a042723735338a0547b64e8209d6a74a6  TraceInsert.lean
+'PriorCheck.TraceGram.colouring_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.colouring_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+f98fb17b64b60bfc33ad74dd6b72b1c24cfa965fbcbc423afe64c25341ec3594  TraceLift.lean
+'PriorCheck.TraceGram.pass_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+6d86f3d7c6d16d222b9262f7ea0992e57b34b25ab012800aacf6930e2a997472  TraceLikelihood.lean
+'PriorCheck.TraceGram.score_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.score_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+33cd771b381ddeb9a4c80ee8bff8879976230cc793431dccbdfcd98d9e3d8626  TraceLinear.lean
+'PriorCheck.TraceGram.jet_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+8f00a223f12c464d5b5298af85b659e76dadaa77507aebf3906174a33dbd7326  TraceObserved.lean
+'PriorCheck.TraceGram.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+8ad4fc0eac6977d8ee00aea3ce066448e6af44356b2d700722461e7f58cab04c  TracePair.lean
+'PriorCheck.TraceGram.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+06b3811751a4b48cabe414e494043ffcc356fd7a34e5a67c1afe7f58440602a8  TraceParts.lean
+'PriorCheck.TraceGram.real_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.real_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+8462b26fc52e324e35d36ebd7f8116705814c321cbc1c2870aefeeba35399d52  TraceReal.lean
+'PriorCheck.TraceGram.coeff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.packet_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+77cb550e4c674a38f071073cc7564ef0b9544ecd57bf7de20e5100fc60df4e2a  TraceRec.lean
+'PriorCheck.TraceGram.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.trace_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+5faafa1eb194978f9fb54dead67b01313705a805bd9774262bf62fb1db7d0561  TraceReverse.lean
+'PriorCheck.TraceGram.reverse_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+a764fd353fb25195be19ae49721542e9ea6650688814c9e8487963fb8d835ae0  TraceScalar.lean
+'PriorCheck.TraceGram.real_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+f339c220c3d4294c59a12d804c42ebe37400e506a454938b0028ce449c8c2555  TraceScore.lean
+'PriorCheck.TraceGram.jet_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorCheck.TraceGram.jet_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+c6b10a16be022ad2db858bccc4e35b4e29af042ff37d01fab5ae67be59bd8da1  TraceSigned.lean
+'PriorCheck.TraceGram.signed_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+3629136cbedf1e35489ac81b462c4a4f2c24702f5023cf61397e346a1e544360  TraceSmooth.lean
+'PriorCheck.TraceGram.Family.iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+2dcc0c066aad43477dacdafccd0a938f3578e0a060b2c2302fecbae608c5160c  TraceSynthesis.lean
+'PriorCheck.TraceGram.synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
 d2b9a3e684f320a2be017b6070a4e6375ae0dea0b33d06d434624d655ea1b429  Triangle.lean
 
 5d76d749ed1430b346e9c78e11248873695f296c454e34c3c5e9cde2248a0ade  WeightedDiagram.lean
@@ -563,5 +775,5 @@ b1d0b1f91f41a2e560e9a288304aa8b6b53beaaf666699965add405c1a19efd7  YoungInverse.l
 
 31c4652e46570a571f8681a050a57e4735380f11a2dfa908600ec6953068a124  YoungWidth.lean
 'PriorCheck.Walk.durfee_width' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECKED 186 source modules, 1703 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
-PASS Measured 186 modules, 362 distinct explicit checks
+CHECKED 258 source modules, 2109 theorem declarations including generated lemmas. Union of axiom dependencies #[propext, Quot.sound, Classical.choice]
+PASS Measured 258 modules, 502 distinct explicit checks

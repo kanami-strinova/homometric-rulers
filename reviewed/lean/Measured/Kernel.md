@@ -1,6 +1,6 @@
 # 矩阵球替换引理的 Lean 核验
 
-2026 年 12 月 20 日。本轮由 Codex 和三个并行进程完成。以[已公开的联合核验](https://github.com/kanami-strinova/homometric-rulers/commit/8f12f441f7dda9ca31aeba45f0f610f5c544ddc2)为起点。对应 finite-priors.tex 的 lem:fwd、lem:rev 及三个证明附录，母稿 SHA-256 为 81bbdd65779e2bb7d97089f3369dda6024469d274b330fe2359fe279abba1bd5。
+2026 年 12 月 20 日。后续进展见[逐阶核验](Degree.md)。本轮由 Codex 和三个并行进程完成。以[已公开的联合核验](https://github.com/kanami-strinova/homometric-rulers/commit/8f12f441f7dda9ca31aeba45f0f610f5c544ddc2)为起点。对应 finite-priors.tex 的 lem:fwd、lem:rev 及三个证明附录，母稿 SHA-256 为 81bbdd65779e2bb7d97089f3369dda6024469d274b330fe2359fe279abba1bd5。
 
 **两条统计替换引理仍为部分验证。** 本次把原始样本、似然密度和局部估计器的关系放进了同一套证明。现在可以明确说出，给定什么样的局部多项式，就能得到一个对所有实正定协方差通用的估计器。论文要求从任意合格的原始规则得到这些多项式，这一存在性仍然待证。
 
@@ -36,7 +36,7 @@ $$
 
 ## 复现
 
-[新增文件清单](new.tsv)列出 44 个模块及其散列。[联合编译记录](../logs/Measured.txt)涵盖全部 186 个相关模块和 362 项显式检查。全量扫描包括自动生成的引理，共 1,703 条定理声明，依赖的公理仅有 propext、Quot.sound、Classical.choice。
+[新增文件清单](new.tsv)列出 44 个模块及其散列。[当时的编译记录](https://github.com/kanami-strinova/homometric-rulers/blob/f82eb5a85f829e996be619cd894de9d32e8339a0/reviewed/lean/logs/Measured.txt)涵盖全部 186 个相关模块和 362 项显式检查。全量扫描包括自动生成的引理，共 1,703 条定理声明，依赖的公理仅有 propext、Quot.sound、Classical.choice。
 
 在 reviewed/lean 目录下运行以下命令。第一条检查记录，第二条重新调用 Lean。工具链要求见[复编说明](../README.md)。
 

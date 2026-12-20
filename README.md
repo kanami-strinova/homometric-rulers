@@ -16,7 +16,7 @@
 
 [本轮四项进展](reviewed/lean/Results.md) · [逐条核验表](reviewed/lean/claims.tsv) · [编译日志](reviewed/lean/logs)
 
-[25 点图](reviewed/lean/Elimination/Certificate25.lean)和 [18 点图](reviewed/lean/Elimination/Certificate18.lean)的 Cholesky 最优性已通过内核核验。25 点图的最少填充方案至少需 759 次运算，全局最少为 742 次。[强正则图](reviewed/lean/Regular/ShortDimension.lean)的短初段维数定理也已通过。[三模型小样本分离定理](reviewed/lean/Measured/CounterTheorem.lean)已覆盖真实高斯积分和所有可测估计器。[矩阵球替换](reviewed/lean/Measured/Kernel.md)已验证实际复高斯似然核、投影的部分性质和局部无偏规则的一致性。两条统计替换引理仍为部分验证。
+[25 点图](reviewed/lean/Elimination/Certificate25.lean)和 [18 点图](reviewed/lean/Elimination/Certificate18.lean)的 Cholesky 最优性已通过内核核验。25 点图的最少填充方案至少需 759 次运算，全局最少为 742 次。[强正则图](reviewed/lean/Regular/ShortDimension.lean)的短初段维数定理也已通过。[三模型小样本分离定理](reviewed/lean/Measured/CounterTheorem.lean)已覆盖真实高斯积分和所有可测估计器。[矩阵球替换](reviewed/lean/Measured/Degree.md)已验证逐阶似然配对、给定张量条件的正向有限阶估计器及反向单阶能量界。两条统计替换引理仍为部分验证。
 
 ## 查新和修订
 

@@ -43,8 +43,8 @@ Priors	179	lemma	lem:pilot	未逐条认证		可能已用另一条证明绕开，
 Priors	228	lemma	lem:compress	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 Priors	290	corollary	cor:one	未逐条认证		可能已用另一条证明绕开，未认定本条已证
 Priors	301	proposition	prop:tail	未逐条认证		可能已用另一条证明绕开，未认定本条已证
-Priors	376	lemma	lem:fwd	部分	Measured/ScatterObserved.lean + Measured/StatPoly.lean	已得局部无偏多项式到共同实样本规则的风险等式。仍缺逐阶逆构造、方差及级数界。
-Priors	382	lemma	lem:rev	部分	Measured/WishNearby.lean + Measured/FilteredShift.lean	已得似然核与给定滤波展开的平移估计器。仍缺逐阶识别、谱界与符合展开条件的多项式。
+Priors	376	lemma	lem:fwd	部分	Measured/TraceForward.lean + Measured/TraceObserved.lean	已从有限阶展开和保留条件得到共同估计器与风险界。仍缺原规则到滤波系数的构造和级数控制。
+Priors	382	lemma	lem:rev	部分	Measured/TraceReverse.lean + Measured/FilteredShift.lean	已得真实残差的单阶有符号投影能量界。仍缺统一各中心的滤波展开和误差界。
 Priors	568	lemma	lem:durfee	已证对应命题	FinitePriors/YoungDurfee.lean + FinitePriors/YoungWidth.lean	按逐格增长路径定义标准表。支持任意 m，列截断采用共轭形。不包含解析投影的识别。
 SparseMean-main	75	theorem	thm:main	部分	AllMean/Unified.lean	协方差有界、均值依赖分布、严格稀疏类的全样本下界
 LinearRecovery-main	78	theorem	th:tri	未逐条认证		可能已用另一条证明绕开，未认定本条已证

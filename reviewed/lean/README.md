@@ -13,7 +13,7 @@
 | 1　强正则图 | [MainProfile](Regular/MainProfile.lean) 覆盖首个实现定理。对任意 k ≥ 4，给出必要性、任意允许整数方向的实现，以及以同一基图计数差为基的有理数唯一展开 | [第二维数定理](Regular/ShortDimension.lean) 也已通过。尚缺统一隔离阈值与其余扩展定理 |
 | 2　同差尺谱退化 | [Global](MA/Global.lean) 的 `MAExtra.global_ratio` 给出 MA(1) 两种符号及整个谱参数区间的联合逆信息比上下界。[旧风险比较](Ruler/Refined.lean) 从配对核出发 | 增补稿主定理第 2 项已完成。开谱隙的线性阶、概率测度层面的得分及四阶矩推导、一般极小极大风险比较均不在这个证明中 |
 | 3　三滞后分离 | [Spectral](Geometry/Spectral.lean)、[PairCounts](Geometry/PairCounts.lean)、[Dense](Geometry/Dense.lean) 和 [ConeOrder](Geometry/ConeOrder.lean) 覆盖二次型双向间隔、最少支撑、任意大完整尺族、正密度例及等基数锥包含 | 以二次型解释谱命题。精确统一间隔要求支撑位于对角、直径和另一个长距离。统计推论还缺高斯测度实例 |
-| 4　有限先验 | [YoungFilter](FinitePriors/YoungFilter.lean) 与 [YoungInverse](FinitePriors/YoungInverse.lean) 从逐格增长证明行、列截断的支撑、二项反演及表数和系数界 | [实际似然核与共同规则](Measured/Kernel.md) 已验证。仍缺逐阶分解、投影的谱界及局部多项式构造 |
+| 4　有限先验 | [YoungFilter](FinitePriors/YoungFilter.lean) 与 [YoungInverse](FinitePriors/YoungInverse.lean) 从逐格增长证明行、列截断的支撑、二项反演及表数和系数界 | [有限阶正向风险与反向单阶界](Measured/Degree.md) 已验证。仍缺投影对应、滤波误差和极限 |
 | 5　风险多次反转 | [ExactPair](Alternation/ExactPair.lean)、[Bands](Alternation/Bands.lean) 验证完整底尺组合与特殊距离的点对。[ThickStage](Alternation/ThickStage.lean) 从未增厚风险界及统计前提推出增厚后的排序 | 还缺底尺植入、物理块和码本构造、实际高斯分布的积分与扰动界。只研究特别构造的满维凸子类 |
 | 6　三模型风险比较 | [RankRisk](Linear/RankRisk.lean) 以实际固定核大小的随机二进制矩阵为噪声，证明均值、协方差和有限方差模型下任意估计器的非渐近下界 | [小样本分离定理](Measured/CounterTheorem.lean) 已接通高斯积分和极小极大风险定义。一般比较仍待核验 |
 | 7　稀疏均值 | [Unified](AllMean/Unified.lean) 的 `AllMean.all_dimensions_all_samples` 覆盖任意样本量、所有维数、非负稀疏均值及一般估计规则的有限方差下界 | 分布允许随均值改变。未覆盖固定光滑噪声、上界、高阶矩、尾概率类及一般 ℓᵗ 球 |

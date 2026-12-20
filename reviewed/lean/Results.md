@@ -1,6 +1,6 @@
 # 四项 Lean 复核
 
-2026 年 12 月 20 日。原研究与形式化均有 Codex 深度参与。对应母稿与未覆盖条目见[清单](claims.tsv)。[新增的两项统计复核](Measured/README.md)联合编译 186 个模块，其他组保留原记录并逐文件校验。全组计数见[汇总](summary.tsv)。
+2026 年 12 月 20 日。原研究与形式化均有 Codex 深度参与。对应母稿与未覆盖条目见[清单](claims.tsv)。[新增的两项统计复核](Measured/README.md)联合编译 258 个模块，其他组保留原记录并逐文件校验。全组计数见[汇总](summary.tsv)。
 
 ## 1　最大度四的 Cholesky 计算证书
 
@@ -27,7 +27,7 @@
 
 ## 4　有限先验和矩阵球替换
 
-[平滑和张量收缩](Measured/PullSmoothing.lean)、[共同可测极限](Measured/ForwardLimit.lean)及[给定展开的平移风险界](Measured/FilteredShift.lean)已通过。两条原始替换引理均有待证明。[最新核验](Measured/Kernel.md)已接入复高斯似然与实样本，仍需识别逐阶系数、投影分型并构造局部无偏多项式。详见[覆盖范围](Measured/README.md)和[组合证明](Measured/BranchNotes.md)。
+[平滑和张量收缩](Measured/PullSmoothing.lean)、[共同可测极限](Measured/ForwardLimit.lean)及[给定展开的平移风险界](Measured/FilteredShift.lean)已通过。两条原始替换引理均有待证明。[逐阶核验](Measured/Degree.md)已证明有限阶正向风险和反向单阶界。投影分型、滤波误差和级数极限仍未完整接通。详见[覆盖范围](Measured/README.md)和[组合证明](Measured/BranchNotes.md)。
 
 ## 复编
 
